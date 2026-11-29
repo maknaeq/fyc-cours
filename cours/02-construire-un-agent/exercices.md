@@ -78,3 +78,139 @@ avez probablement trop exposé.
 **Et ensuite.** Au TP de la séquence S2.4, vous écrivez `chercher_notes` et
 `creer_tache` avec ces règles. La confirmation de l'action revient en S2.2, et
 le cas d'un texte piégé dans une note en séance 4.
+
+## Exercice 2 : Workflow ou agent ? Les comptes-rendus de réunion
+
+**Objectif :** repérer, dans une tâche en trois étapes, celle qui a vraiment besoin de l'IA, et justifier le choix entre un workflow et un agent (sections 2.1 à 2.4).
+**Durée :** 12 min
+
+### Énoncé
+
+L'outil de visioconférence de l'équipe envoie à NoteFlow chaque compte-rendu de
+réunion, par un appel à `POST /api/comptes-rendus`. Le texte est libre, écrit
+par la personne qui prenait les notes. En voici un exemple :
+
+```text
+Point avec le client pilote, jeudi 26/11/2026
+Présents : Alice, Bruno, Chloé
+- Le client veut l'export PDF avant fin janvier. Bruno chiffre le travail d'ici vendredi.
+- Alice relance le client pour les accès au serveur de test, avant le 04/12.
+- On reparlera du mode hors ligne en janvier.
+```
+
+Pour chaque compte-rendu reçu, NoteFlow doit faire trois choses :
+
+1. Trouver les actions décidées : qui fait quoi, et pour quand.
+2. Vérifier chaque action. La personne fait-elle partie du projet ? La date
+   est-elle valide et dans le futur ? Une tâche a-t-elle déjà été créée pour
+   cette action à partir du même compte-rendu ?
+3. Proposer les tâches retenues au responsable du projet, qui les confirme
+   avant qu'elles soient créées.
+
+Un collègue propose d'écrire un agent. Il lui donnerait les outils
+`lire_compte_rendu`, `lister_membres`, `lister_taches_ouvertes` et
+`creer_tache`, avec la consigne « Traite ce compte-rendu et crée les tâches
+nécessaires ».
+
+Répondez aux questions suivantes :
+
+1. Pour chacune des trois étapes, dites si elle a besoin du modèle ou si le
+   code suffit, et justifiez en une phrase.
+2. Agent ou workflow ? Si c'est un workflow, lequel des cinq patterns du
+   tableau de la section 2.1 ?
+3. Dessinez les états par lesquels passe un compte-rendu, depuis son arrivée
+   jusqu'à la fin du traitement. Pensez aussi aux cas où ça se passe mal.
+4. Pour aller plus loin. Le responsable confirme trois tâches. Les deux
+   premières sont créées, puis la base ne répond plus et la troisième échoue.
+   Que fait-on des deux premières ?
+
+### Indices
+
+1. Pour chaque étape, demandez-vous si vous pourriez l'écrire avec un `if`,
+   une requête SQL ou une règle de validation Laravel.
+2. Relisez comment la boucle de la section 2.4 s'arrête avant une écriture. Un
+   workflow peut faire la même chose.
+3. Pour la question 4, relisez l'encart 2.6 sur la saga, puis demandez-vous si
+   les trois tâches dépendent les unes des autres.
+
+### Corrigé
+
+**1. Les étapes.**
+
+| Étape | Modèle ou code | Pourquoi |
+|---|---|---|
+| 1. Trouver les actions | Modèle | Le texte est libre. « Bruno chiffre le travail d'ici vendredi » est une action, « On reparlera du mode hors ligne en janvier » n'en est pas une, et aucune règle écrite à l'avance ne fait bien la différence. On demande une sortie structurée (section 1.1), avec pour chaque action un `titre`, un `responsable` et une `echeance`. Le code donne au modèle la date de la réunion, pour qu'il puisse transformer « d'ici vendredi » en 2026-11-27. |
+| 2. Vérifier | Code | Ce sont des règles fixes : une requête sur les membres du projet, une règle de validation sur la date, une recherche des tâches déjà créées à partir de ce compte-rendu. Le modèle peut se tromper sur chacune, le code ne se trompe pas. |
+| 3. Proposer et créer | Code | On enregistre une action en attente par tâche, comme la `PendingAction` de la section 2.4, et on crée les tâches après la confirmation. Il n'y a rien à décider pour le modèle. |
+
+Le modèle ne sert qu'à une étape sur trois. C'est aussi la seule dont le
+résultat n'est pas sûr, et c'est pour ça que l'étape 2 vient juste après.
+
+**2. Un workflow, de type enchaînement (*prompt chaining*).** L'ordre des
+étapes est toujours le même, et on le connaît avant même de recevoir le
+compte-rendu. Entre l'appel au modèle et la création des tâches, le code fait
+un contrôle, comme dans la première ligne du tableau de la section 2.1.
+
+Avec l'agent du collègue, le modèle déciderait seul s'il appelle
+`lister_membres`, et à quel moment. Il pourrait oublier de vérifier les
+doublons, ou appeler `creer_tache` avant d'avoir tout vérifié. Il ferait aussi
+plusieurs appels au modèle, alors qu'un seul suffit. Et la consigne « crée les
+tâches nécessaires » laisse le modèle décider de ce qui est nécessaire, ce qui
+est justement l'étape qu'on veut contrôler.
+
+**3. Les états.** Voici une proposition :
+
+```text
+reçu ──► extraction ──► vérification ──► en attente de confirmation ──► terminé
+             │                │
+             ▼                ▼
+          échoué       terminé (aucune action retenue)
+```
+
+- `reçu` : le compte-rendu est enregistré, et l'API répond tout de suite qu'il
+  est pris en compte.
+- `extraction` : l'appel au modèle est en cours.
+- `vérification` : le code contrôle chaque action. S'il n'en reste aucune, le
+  traitement passe directement à `terminé`.
+- `en attente de confirmation` : les tâches proposées attendent le
+  responsable. Il peut toutes les confirmer, en refuser une partie ou les
+  refuser toutes.
+- `terminé` : les tâches confirmées sont créées.
+- `échoué` : le fournisseur n'a pas répondu, ou sa réponse ne respecte pas le
+  schéma, même après une nouvelle tentative.
+
+L'état est enregistré en base. Si le serveur redémarre pendant l'extraction,
+on sait où reprendre, et l'utilisateur peut voir où en est son compte-rendu.
+La façon de répondre tout de suite à l'API et de traiter le reste en
+arrière-plan est vue en S3.1, avec les files d'attente.
+
+**4. Pour aller plus loin : l'annulation.** Ici, les trois tâches ne dépendent
+pas les unes des autres. Annuler les deux premières n'apporterait rien au
+responsable. On les garde, on marque la troisième comme « à réessayer », et on
+relance sa création plus tard. Pour que ce nouvel essai ne crée pas de
+doublon, `creer_tache` doit être idempotent (clé d'idempotence, S3.1).
+
+Une saga devient utile quand les étapes dépendent les unes des autres. Par
+exemple, si chaque tâche doit être créée, puis liée à la note, puis signalée à
+la personne responsable, un échec à la dernière étape oblige à défaire les
+deux premières, avec une compensation pour chacune. Dans les deux cas, c'est
+le code qui décide de ce qu'on annule, et pas le modèle.
+
+**Erreurs fréquentes.**
+
+- Laisser la vérification au modèle « parce qu'il a déjà le texte sous les
+  yeux ». Il peut très bien accepter le 30 février, ou une personne qui ne
+  fait pas partie du projet.
+- Choisir un agent parce qu'il y a plusieurs outils. Le nombre d'outils ne
+  compte pas. La vraie question est de savoir si l'ordre des étapes est connu
+  à l'avance.
+- Oublier les états d'échec dans le dessin. Si une extraction échoue sans
+  laisser de trace, le compte-rendu est perdu sans que personne ne s'en rende
+  compte.
+- Annuler toutes les tâches dès que l'une d'elles échoue, sans se demander si
+  elles dépendent les unes des autres.
+
+**Et ensuite.** Au TP de la séquence S2.4, vous écrivez un vrai agent, pour les
+questions libres dont on ne connaît pas l'ordre des étapes. Le traitement des
+comptes-rendus en arrière-plan revient en S3.1, avec les files d'attente et
+l'idempotence.
