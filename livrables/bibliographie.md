@@ -217,7 +217,9 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   v13.44.1 au 24 novembre 2026), https://laravel.com/docs/13.x, consulté le
   24 novembre 2026 (pages citées dans les rubriques « Ressources » des chapitres
   00 et 01 consultées le 26 novembre 2026 ; page _Validation_ consultée le
-  26 novembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3, S3.1, S5.2]
+  26 novembre 2026 ; pages citées en ligne dans les énoncés des TP S1.3 et S2.4
+  consultées le 29 novembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
+  S2.4, S3.1, S5.2]
   _Documentation distincte de celle du Laravel AI SDK (`laravel.com/docs/ai-sdk`,
   package `laravel/ai` séparé)._
 - NGINX (2026), _Module ngx_http_fastcgi_module_ (directive
@@ -307,6 +309,9 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   2026. [S1.3]
   _Endpoint `/api/chat` utilisé par l'adaptateur local, et compatibilité avec le
   format OpenAI (`/v1/chat/completions`)._
+- Ollama (2026), _Context length_, Ollama Documentation,
+  https://docs.ollama.com/context-length, consulté le 29 novembre 2026. [S2.4]
+  _Taille de la fenêtre de contexte du modèle local et façon de la régler._
 - Ollama (2026), _Embeddings_ et _Generate embeddings_, Ollama
   Documentation, https://docs.ollama.com/capabilities/embeddings et
   https://docs.ollama.com/api/embed, consulté le 25 novembre 2026. [S2.4]
