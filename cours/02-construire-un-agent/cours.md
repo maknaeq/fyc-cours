@@ -259,44 +259,25 @@ ouvre les liens collés dans les notes. Qu'en pensez-vous ?
 ### 1.7 Le même outil avec un SDK
 
 Dans les sections 1.3 à 1.5, le contrat, la validation et le traitement de la
-demande sont écrits à la main. Le [Laravel AI SDK](https://laravel.com/docs/ai-sdk)
-(`laravel/ai`) gère cette partie. Voici le même outil (extrait adapté de la
-documentation, non exécuté) :
+demande sont écrits à la main. Un SDK écrit une partie de ce code à votre place.
+Avec le [Laravel AI SDK](https://laravel.com/docs/ai-sdk) (`laravel/ai`), un
+outil est une classe avec une description, un schéma et une méthode `handle()`.
+Avec [Spring AI](https://docs.spring.io/spring-ai/reference/api/tools.html),
+c'est une méthode annotée `@Tool`, et `@ToolParam` décrit chaque paramètre.
 
-```php
-class ListerTachesOuvertes implements Tool
-{
-    public function description(): Stringable|string
-    {
-        return 'Liste les tâches encore ouvertes, pour éviter un doublon.';
-    }
+Dans les deux cas, le SDK envoie les contrats au modèle, reconnaît la demande,
+appelle l'outil et renvoie le résultat. Si la validation échoue, le SDK Laravel
+renvoie les messages d'erreur au modèle pour qu'il corrige son appel, comme notre
+`InvalidToolArguments`. Spring AI transmet l'identité de l'utilisateur à l'outil
+par un `ToolContext`, sans passer par le modèle, comme le paramètre `$user` de
+`run()`. Mais aucun des deux n'applique les droits à votre place : le filtre
+reste dans la requête de l'outil, comme en 1.6.
 
-    public function schema(JsonSchema $schema): array
-    {
-        return ['projet' => $schema->string()];
-    }
-
-    public function handle(Request $request): Stringable|string
-    {
-        $valide = $request->validate(['projet' => 'nullable|string|max:100']);
-        // Les droits de l'utilisateur : à appliquer ici
-        return json_encode($this->tachesOuvertes($valide['projet'] ?? null));
-    }
-}
-```
-
-Avec [Spring AI](https://docs.spring.io/spring-ai/reference/api/tools.html), une
-méthode annotée `@Tool(description = "...")` joue le même rôle, et `@ToolParam`
-décrit chaque paramètre. Dans les deux cas, le SDK génère le schéma, envoie les
-contrats, reconnaît la demande, appelle la méthode et renvoie le résultat. Si la
-validation échoue, le SDK Laravel renvoie les messages d'erreur au modèle pour
-qu'il corrige son appel, comme notre `InvalidToolArguments`. En revanche, il ne
-connaît pas les droits de l'utilisateur : ils restent à appliquer dans le code
-de l'outil, comme en 1.6.
-
-Les trois versions côte à côte, avec l'outil qui demande une confirmation
-avant d'écrire, sont dans l'encart
-[extraits-sdk-outils.md](https://github.com/xKaan/fyc-tp/blob/fyc-tp-s2/extraits-sdk-outils.md) du dépôt du TP.
+Le même outil écrit trois fois (sans SDK, avec le Laravel AI SDK, avec Spring
+AI), puis l'outil qui demande une confirmation avant d'écrire, sont dans
+l'encart
+[extraits-sdk-outils.md](https://github.com/xKaan/fyc-tp/blob/fyc-tp-s2/extraits-sdk-outils.md)
+du dépôt du TP (5 min de lecture).
 
 Anthropic recommande de commencer par l'API directe, car les frameworks
 masquent les consignes et les réponses échangées, ce qui conduit souvent à de
