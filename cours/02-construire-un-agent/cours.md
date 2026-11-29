@@ -81,7 +81,7 @@ Un appel d'outil se déroule en cinq temps :
 5. Le modèle rédige sa réponse, ou demande un autre outil (c'est la boucle de
    S2.2).
 
-<!-- Schéma à construire par l'équipe (FYC-60) : assets/appel-d-outil.png, structure proposée dans assets/appel-d-outil.mmd -->
+<!-- Schéma à construire par l'équipe (FYC-60) : assets/appel-d-outil.png, code Mermaid dans assets/maquettes-schemas.md (schéma 1) -->
 
 Les sections 1.3 à 1.5 reprennent ces temps un par un, avec un outil réel du
 TP.
@@ -398,7 +398,7 @@ siennes. Dans le TP, l'énumération `StopReason` en prévoit quatre :
 
 La boucle ne s'arrête jamais sans indiquer l'une de ces raisons.
 
-<!-- Schéma à construire par l'équipe (FYC-60) : assets/boucle-agent.png, structure proposée dans assets/boucle-agent.mmd -->
+<!-- Schéma à construire par l'équipe (FYC-60) : assets/boucle-agent.png, code Mermaid dans assets/maquettes-schemas.md (schéma 2) -->
 
 Voici à quoi ressemble la boucle, en version simplifiée. La confirmation est
 traitée en 2.4, et vous écrirez le reste à l'étape 5 du TP S2.4.
