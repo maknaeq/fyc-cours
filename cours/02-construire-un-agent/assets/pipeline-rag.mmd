@@ -1,0 +1,29 @@
+%% Structure proposée pour le schéma « le pipeline de récupération » (S2.3, FYC-60).
+%% À redessiner par l'équipe, puis exporter en assets/pipeline-rag.png.
+%% Construite d'après livrables/scenarisation.md (S2.3) : à valider avec le support S2.3 (FYC-54) dès qu'il est écrit.
+flowchart LR
+    subgraph Indexation["Indexation (une fois par note, à l'enregistrement)"]
+        direction TB
+        N[26 notes du fil rouge] --> E1[Modèle d'embeddings]
+        E1 --> V[(PostgreSQL + pgvector<br/>texte, projet, vecteur)]
+    end
+
+    subgraph Recherche["Recherche (à chaque appel de chercher_notes)"]
+        direction TB
+        Q[Question de l'utilisateur] --> E2[Même modèle d'embeddings]
+        E2 --> S["Requête SQL<br/>WHERE projet lisible par l'utilisateur<br/>ORDER BY vecteur <=> question<br/>LIMIT 5"]
+        Q --> L["Recherche plein texte PostgreSQL<br/>(premier essai, et repli en séance 3)"]
+    end
+
+    V --> S
+    V --> L
+    S --> R[5 notes, avec leur identifiant]
+    L --> R
+    R --> M[Résultat de chercher_notes<br/>renvoyé au modèle]
+
+    subgraph Mesure["Mesure"]
+        direction TB
+        QR[5 questions de référence<br/>et les notes attendues] --> RC[recall@5 : part des notes attendues<br/>présentes dans les 5 résultats]
+    end
+
+    R -.-> RC
