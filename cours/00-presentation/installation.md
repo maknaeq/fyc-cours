@@ -10,7 +10,7 @@ Comptez 30 minutes, plus le temps de téléchargement du modèle.
   de TP les embarquent ([Laravel Sail](https://laravel.com/docs/13.x/sail)).
 - **Ollama** : fait tourner un modèle d'IA sur votre ordinateur. C'est gratuit,
   sans compte, et c'est le choix conseillé pour tous les TP.
-- **PostgreSQL avec pgvector** : la base qui stockera les « embeddings » (des
+- **PostgreSQL avec pgvector** : la base qui stockera les _embeddings_ (des
   textes transformés en listes de nombres, pour chercher par ressemblance),
   utilisée dès la séance 2.
 - **Une clé d'accès à une IA en ligne** : facultative, pour comparer avec un
@@ -25,6 +25,8 @@ Sous Windows, Docker Desktop s'appuie sur WSL 2, la couche qui fait tourner
 Linux dans Windows. Il demande Windows 10 22H2 ou Windows 11 23H2 ou plus (éditions Pro, Entreprise
 ou Éducation d'après sa page d'installation), 8 Go de RAM au moins, et la virtualisation activée dans le BIOS
 ([Docker Desktop sur Windows](https://docs.docker.com/desktop/setup/install/windows-install/)).
+Windows Famille (Home) n'est pas dans cette liste : si c'est votre édition,
+signalez-le à l'équipe sur Teams avant la séance 1.
 
 1. Ouvrez PowerShell en administrateur, puis installez WSL et redémarrez :
 
@@ -33,9 +35,8 @@ ou Éducation d'après sa page d'installation), 8 Go de RAM au moins, et la virt
    ```
 
    ([Installer WSL, Microsoft](https://learn.microsoft.com/en-us/windows/wsl/install))
-2. Installez Docker Desktop depuis la page ci-dessus, lancez-le, puis ouvrez
-   *Settings → Resources → WSL Integration* et activez l'intégration pour votre
-   distribution Ubuntu.
+2. Installez Docker Desktop depuis la page ci-dessus et lancez-le. Toutes les
+   commandes de ce guide se tapent ensuite dans PowerShell.
 3. Vérifiez :
 
    ```powershell
@@ -75,12 +76,13 @@ BIOS (voir la page Docker Desktop ci-dessus).
    ollama run llama3.2:3b "Dis bonjour en une phrase."
    ```
 
-**Le premier appel est lent.** Ollama charge le modèle à la première requête,
-ce qui peut dépasser le délai d'attente d'une application. Après 5 minutes sans
-requête, il le décharge ([FAQ Ollama](https://docs.ollama.com/faq)). Avant
-chaque TP, refaites l'appel de l'étape 4.
+**Le premier appel est lent.** Ollama charge le modèle à la première requête :
+la toute première fois, comptez jusqu'à une minute, même avec une carte
+graphique, ce qui peut dépasser le délai d'attente d'une application. Après
+5 minutes sans requête, il le décharge ([FAQ Ollama](https://docs.ollama.com/faq)).
+Avant chaque TP, refaites l'appel de l'étape 4.
 
-### Régler la fenêtre de contexte
+### 2.1 Régler la fenêtre de contexte
 
 La **fenêtre de contexte** est la quantité de texte (en *tokens*, des morceaux
 de mots) que le modèle garde en mémoire pendant un échange. Ollama la fixe à
@@ -111,7 +113,7 @@ ollama ps
 La colonne `CONTEXT` donne la taille de la fenêtre et la colonne `PROCESSOR`
 indique si le modèle tourne sur le GPU ou sur le processeur.
 
-### Machine moins puissante
+### 2.2 Machine moins puissante
 
 Sans carte graphique compatible, Ollama utilise le processeur : tout marche,
 mais plus lentement, donc davantage de premiers appels qui dépassent le délai.
@@ -123,6 +125,7 @@ ollama pull llama3.2:1b
 ```
 
 ```dotenv
+LLM_PROVIDER=ollama
 LLM_OLLAMA_MODEL=llama3.2:1b
 ```
 
@@ -170,13 +173,25 @@ convient à une base locale de test, jamais à autre chose.
 
 ```powershell
 cd fyc-env
-docker compose up -d
+docker compose up -d --wait
 docker compose exec db psql -U noteflow -d noteflow -c "CREATE EXTENSION IF NOT EXISTS vector;" -c "SELECT extversion FROM pg_extension WHERE extname = 'vector';"
 ```
 
-La requête doit renvoyer `0.8.7`. Si le port 5432 est déjà pris sur votre
-machine (une autre base), changez-le :
-`$env:FORWARD_DB_PORT = "5433"` avant `docker compose up -d`.
+L'option `--wait` attend que la base soit prête : sans elle, la commande
+`psql` part trop tôt et échoue au premier lancement. La requête doit renvoyer
+`0.8.7`.
+
+Si `docker compose up` signale `port is already allocated`, une autre base
+occupe déjà le port 5432. Créez dans `fyc-env` un fichier `.env` qui choisit un
+autre port libre, par exemple :
+
+```dotenv
+FORWARD_DB_PORT=5433
+```
+
+Docker Compose lit ce fichier à chaque lancement : le réglage reste valable
+dans une nouvelle fenêtre PowerShell. Relancez ensuite `docker compose up -d --wait`
+puis la commande `psql`.
 
 ## 4. Une clé d'accès en ligne (facultatif)
 
@@ -213,10 +228,20 @@ Quatre contrôles, un par brique. Chacun doit réussir avant la séance 1.
    Docker ne joint pas Ollama : relancez Ollama, puis Docker Desktop.
 4. **pgvector** : la requête de l'étape 3 renvoie `0.8.7`.
 
+Les quatre contrôles passés, arrêtez la base de test, depuis le dossier
+`fyc-env` :
+
+```powershell
+docker compose down
+```
+
+Les dépôts de TP lancent leur propre base pgvector, sur le même port : si
+celle-ci tourne encore, ils ne pourront pas démarrer.
+
 <!-- À brancher (FYC-38) : le script de vérification remplace ces quatre
 contrôles par une seule commande, avec un message clair par point. -->
 
-## macOS et Linux
+## 6. macOS et Linux
 
 Les étapes sont les mêmes, sans WSL. Sur macOS, installez Docker Desktop et
 Ollama depuis leurs pages de téléchargement. Sur Linux, installez Docker Engine
