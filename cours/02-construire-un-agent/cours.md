@@ -310,4 +310,302 @@ tutoriel. Ce point n'est ni manipulé en TP ni évalué.
 Un seul aller-retour ne fait pas encore un agent. En S2.2, le code rappelle le
 modèle tant qu'il demande des outils, et il faut décider quand l'arrêter.
 
-<!-- Sections à venir : 2. Workflow ou agent ? La boucle et ses arrêts (S2.2, Timothé, FYC-52) ; 3. Récupérer l'information, et le mesurer (S2.3, Erwin). -->
+## 2. Workflow ou agent ? La boucle et ses arrêts
+
+### 2.1 Ce que le code décide, ce que décide le modèle
+
+Chaque soir, NoteFlow doit relire les comptes-rendus de réunion du jour, y
+repérer les actions décidées, vérifier qu'elles n'ont pas déjà une tâche, puis
+proposer les tâches manquantes. On pourrait donner les outils de S2.1 au modèle
+et le laisser faire. On pourrait aussi écrire ces trois étapes dans le code et
+n'appeler le modèle qu'à celle qui en a besoin. Laquelle choisir ?
+
+Anthropic distingue deux familles de systèmes
+([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)).
+Dans un **workflow**, le modèle et les outils sont orchestrés « through
+predefined code paths » : l'ordre des étapes est écrit dans le code. Dans un
+**agent**, le modèle dirige lui-même ses étapes et ses appels d'outils. La
+question à se poser est donc simple : qui choisit l'étape suivante, le code ou
+le modèle ?
+
+La recommandation d'Anthropic est de chercher la solution la plus simple, et de
+n'ajouter de la complexité que si elle améliore un résultat qu'on a mesuré.
+Souvent, un seul appel au modèle bien préparé suffit. Pour les autres cas,
+Anthropic décrit cinq patterns de workflow, qui se combinent :
+
+| Pattern | Ce que le code fixe | Exemple dans NoteFlow |
+|---|---|---|
+| Enchaînement (*prompt chaining*) | l'ordre des étapes, avec une vérification par le code entre deux | extraire les actions d'un compte-rendu, vérifier les dates, puis rédiger les titres |
+| Aiguillage (*routing*) | les branches possibles | classer une demande (recherche, tâche, hors sujet) puis l'envoyer au bon traitement |
+| Parallélisation | le découpage en sous-tâches indépendantes, ou un vote entre plusieurs réponses | résumer dix notes en même temps |
+| Orchestrateur et exécutants | le cadre seulement : un modèle découpe la tâche, d'autres appels la traitent | une synthèse de projet découpée par thème |
+| Évaluateur et optimiseur | le nombre de tours | `etoffer_note` : un appel propose, un second critique, deux tours au plus |
+
+Le traitement du soir est un enchaînement : l'ordre des étapes est connu à
+l'avance. À l'inverse, pour « Qui s'occupe de l'export PDF, et a-t-on une tâche
+pour ça ? », on ne sait pas combien de recherches il faudra, ni s'il faudra
+lister les tâches : c'est là que l'agent sert. Dex Horthy fait le même constat
+sur les agents en production : la plupart « weren't that agentic at all », ce
+sont surtout des boucles courtes insérées dans du code déterministe
+([12-Factor Agents](https://github.com/humanlayer/12-factor-agents)).
+
+On voit souvent un agent là où trois appels fixes suffiraient, parce que c'est
+plus rapide à écrire. Le problème, c'est que chaque étape choisie par le modèle
+peut être mal choisie, coûte un appel, et rend le comportement plus difficile à
+tester. À la place, on commence par un workflow, et on passe à un agent quand on
+ne sait pas écrire l'ordre des étapes à l'avance.
+
+**Mini-exercice (2 min).** Workflow ou agent ? (a) Traduire chaque note en
+anglais avant un export. (b) Répondre à une question libre sur les décisions
+d'un projet.
+
+> **Réponse.** (a) Un workflow, et même un seul appel par note : les étapes ne
+> varient jamais. (b) Un agent : le nombre et l'ordre des recherches dépendent
+> de ce que l'on trouve. L'exercice 2 (étude de cas) revient sur ce choix en
+> détail.
+
+### 2.2 La boucle et ses raisons d'arrêt
+
+Reprenons la question sur l'export PDF. Le modèle demande `chercher_notes` et
+reçoit deux notes. Il demande ensuite `lister_taches_ouvertes`, puis il
+répond. Le code de S2.1 sait traiter un seul aller-retour. Combien de fois
+faut-il rappeler le modèle, et qui décide que c'est fini ?
+
+Simon Willison résume la définition sur laquelle le métier s'est accordé : un
+agent fait tourner des outils dans une boucle pour atteindre un but, et cette
+boucle doit avoir une condition d'arrêt
+([I think "agent" may finally have a widely enough agreed upon definition](https://simonwillison.net/2025/Sep/18/agents/)).
+À chaque tour, le code envoie tout l'historique au modèle. Celui-ci répond par
+des demandes d'appel ou par un texte, et le fournisseur indique pourquoi il
+s'est arrêté. Chez Anthropic, le champ `stop_reason` vaut `tool_use` quand le
+modèle demande un outil, `end_turn` quand il a fini, et d'autres valeurs comme
+`max_tokens` ou `refusal` dans les autres cas
+([Handling stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)).
+La boucle continue tant que le modèle demande des outils.
+
+La raison donnée par le fournisseur ne suffit pas : le code ajoute les siennes.
+Dans le TP, l'énumération `StopReason` en compte quatre. `Answered` : le modèle
+a répondu en citant des notes qu'il a vraiment reçues. `DontKnow` : aucune note
+ne permet de répondre. `AwaitingApproval` : le modèle propose une écriture
+(section 2.4). `StepLimit` : le plafond d'étapes est atteint. Toute sortie de la
+boucle porte une de ces raisons, jamais « on ne sait pas pourquoi ».
+
+<!-- Schéma à construire par l'équipe (FYC-60) : assets/boucle-agent.png, structure proposée dans assets/boucle-agent.mmd -->
+
+Voici la forme de la boucle, simplifiée (la confirmation est traitée en 2.4, et
+vous écrirez le détail à l'étape 5 du TP S2.4) :
+
+```php
+$messages = [Message::system($consigne), Message::user($question)];
+
+for ($step = 1; $step <= $this->maxSteps; $step++) {
+    // 1. Un tour : le modèle reçoit tout l'historique et les contrats des outils
+    $turn = $this->llm->next($messages, $this->tools->definitions());
+
+    // 2. Pas de demande d'outil : le modèle a fini, le code vérifie sa réponse
+    if (! $turn->hasToolCalls()) {
+        return $this->verifier($turn->text, $sources, $step);   // Answered ou DontKnow
+    }
+
+    // 3. Sinon, on garde la demande dans l'historique et on traite chaque appel (S2.1)
+    $messages[] = Message::assistantToolCalls($turn);
+    foreach ($turn->toolCalls as $call) {
+        $messages[] = Message::toolResult($call, $this->traiter($call, $user));
+    }
+}
+
+// 4. Plafond atteint sans réponse : c'est aussi une raison connue
+return AgentAnswer::stepLimitReached($this->maxSteps);
+```
+
+Pour la question sur l'export PDF, le journal donne (valeurs d'exemple) :
+
+```text
+étape 1   modèle → chercher_notes {"question": "export PDF responsable"}
+étape 2   modèle → lister_taches_ouvertes {"projet": "Produit"}
+étape 3   modèle → texte qui cite [note:18]          → Answered, 3 étapes
+```
+
+Le plafond n'est pas un détail. Chip Huyen fait le calcul : avec 95 % de
+réussite par étape, on tombe à environ 60 % sur dix étapes
+([Agents](https://huyenchip.com/2025/01/07/agents.html)). Un modèle peut aussi
+tourner en rond, en relançant la même recherche. Et chaque tour coûte du temps
+et des tokens (S1.2). Le **plafond d'étapes** compte donc les appels au modèle
+(`maxSteps`, réglé dans le TP par `NOTEFLOW_AGENT_MAX_STEPS`).
+
+Un plafond d'étapes ne borne pas le coût : l'historique grandit à chaque tour,
+donc le sixième appel coûte plus cher que le premier. On ajoute alors un
+**budget de tokens** : les fournisseurs renvoient le nombre de tokens consommés
+avec chaque réponse, le code les additionne et s'arrête au seuil. Les SDK ont
+les mêmes garde-fous : `#[MaxSteps]` dans le Laravel AI SDK, et dans Spring AI
+un nombre maximal d'appels d'outils, actif par défaut
+([Tool Calling](https://docs.spring.io/spring-ai/reference/api/tools.html)).
+
+On voit souvent une boucle `while (true)` qui s'arrête quand le modèle répond
+qu'il a fini. Le problème, c'est que le code confie au modèle la seule décision
+qui protège le coût et le temps de réponse : un modèle qui se répète tourne sans
+fin. À la place, on écrit une boucle bornée, et chaque sortie a sa raison.
+
+**Mini-exercice (3 min).** Le plafond est à 5. Le journal montre trois appels à
+`chercher_notes` avec la même question, puis `StepLimit`. Faut-il monter le
+plafond à 20 ?
+
+> **Réponse.** Non. Le modèle tourne en rond : avec 20 étapes, il tournerait
+> plus longtemps et coûterait plus cher. Il faut regarder ce que l'outil lui
+> renvoie (un résultat vide sans explication, par exemple) ou ce que dit la
+> consigne. Le plafond est un garde-fou, pas un réglage pour que ça marche.
+
+### 2.3 Quand un outil échoue
+
+Le modèle demande `creer_tache` avec l'échéance « vendredi prochain ». La
+validation refuse : le format attendu est `AAAA-MM-JJ`. Faut-il arrêter l'agent
+sur une exception ?
+
+Il faut distinguer deux sortes d'erreurs. Celles que le modèle peut corriger
+(un outil inconnu, un argument invalide, une recherche sans résultat) lui sont
+renvoyées comme un résultat d'outil, et il corrige au tour suivant : c'est ce
+que fait le code de la section 1.5. Celles qu'il ne peut pas corriger (le
+fournisseur ou la base de données ne répond plus) arrêtent la boucle par une
+exception, que l'application traite comme une panne : la séance 3 y revient
+avec les délais et les nouveaux essais. MCP fait la même distinction : une
+erreur d'exécution d'outil est renvoyée au modèle avec `isError: true`
+([spécification](https://modelcontextprotocol.io/specification/2026-07-28)).
+
+Le message d'erreur est écrit pour le modèle. Il dit quoi corriger :
+
+```text
+{"erreur": "echeance : format attendu AAAA-MM-JJ, reçu \"vendredi prochain\""}
+```
+
+On voit souvent un message vague (« Erreur ») ou, pire, la trace complète de
+l'exception renvoyée au modèle. Le problème, c'est que le premier ne l'aide pas
+à corriger, et que la seconde lui montre des chemins de fichiers et des
+requêtes qu'il n'a pas à connaître. À la place, une phrase qui nomme l'argument
+et la forme attendue. Le plafond d'étapes borne aussi les erreurs répétées : un
+modèle qui se trompe cinq fois de suite s'arrête sur `StepLimit`.
+
+**Mini-exercice (2 min).** La base de données ne répond plus pendant
+`chercher_notes`. Renvoie-t-on l'erreur au modèle ?
+
+> **Réponse.** Non. Il ne peut rien y corriger, et il risquerait de répondre
+> sans source. La boucle s'arrête sur une exception, et l'application affiche
+> une erreur de service.
+
+### 2.4 L'état « en attente d'approbation »
+
+Le modèle propose `creer_tache` avec le titre « Relancer le client pilote » et
+l'échéance du 04/12/2026. La section 1.6 l'a posé : une écriture demande
+l'accord de l'utilisateur, sur l'action exacte. Mais la boucle tourne pendant
+une requête HTTP, et l'utilisateur cliquera peut-être dans dix minutes, ou
+jamais. Comment attendre ce clic ?
+
+On ne l'attend pas : la boucle s'arrête sur `AwaitingApproval`. Avant de
+s'arrêter, le code vérifie les arguments et les droits, puis enregistre
+l'action en base (`PendingAction` : l'utilisateur, l'outil, les arguments
+exacts, le statut « en attente ») et affiche sa description. Le clic sur
+« Confirmer » est une nouvelle requête. Elle exécute les arguments enregistrés,
+pas une nouvelle proposition du modèle, avec les droits de l'utilisateur
+vérifiés à nouveau. C'est le facteur 6 de 12-Factor Agents : un agent qu'on
+peut mettre en pause et reprendre par une API simple.
+
+```text
+requête 1   POST /agent                  boucle → creer_tache proposé → AwaitingApproval
+            PendingAction #31, en attente : « Créer la tâche "Relancer le client pilote" pour le 04/12/2026 »
+requête 2   POST /actions/31/confirmer   droits revérifiés → tâche créée → #31 approuvée
+```
+
+La confirmation ne s'exécute qu'une fois : le passage de « en attente » à
+« approuvée » se fait en une seule requête SQL, et un double clic ne crée pas
+deux tâches. Les SDK proposent la même pause : un outil `Approvable` dans le
+Laravel AI SDK, l'attribut `requiresConfirmation` de `@Tool` dans Spring AI.
+
+On voit souvent la confirmation confiée au modèle : la consigne dit « demande
+avant de créer une tâche », et le modèle écrit « Je crée la tâche ? ». Le
+problème, c'est que rien ne l'empêche d'appeler l'outil quand même, ni de
+résumer autre chose que ce qu'il exécute. À la place, le code marque l'outil
+comme `RequiresApproval`, et la boucle ne l'exécute jamais elle-même.
+
+**Mini-exercice (3 min).** Entre la proposition et le clic, l'utilisateur a été
+retiré du projet. Que doit faire la confirmation ?
+
+> **Réponse.** Refuser. Les droits se vérifient au moment où l'on écrit, pas au
+> moment où le modèle a proposé. C'est pour cela que `ConfirmPendingAction`
+> rappelle l'outil avec l'utilisateur courant, au lieu de faire confiance à la
+> vérification faite pendant la boucle.
+
+### 2.5 Le harness et l'ingénierie du contexte
+
+En lisant de la documentation sur les agents, vous croiserez deux termes à
+chaque page : *harness* et *context engineering*. Ils désignent des choses que
+vous venez de faire.
+
+Le **harness** (le « harnais ») est tout le code qui entoure le modèle : la
+boucle, l'exécution des outils, le plafond, la vérification des citations, la
+pause pour approbation. Birgitta Böckeler le résume par « Agent = Model +
+Harness »
+([Harness engineering for coding agent users](https://martinfowler.com/articles/harness-engineering.html)).
+Le mot a un second sens, à ne pas confondre : l'outillage qu'on construit autour
+d'un agent qui écrit du code (consignes, tests, linters). Ce cours traite du
+premier sens.
+
+Un harness compense des faiblesses du modèle, et elles changent d'un modèle à
+l'autre. Nimisha Jain mesure qu'un harness à base de tests n'apporte rien à un
+modèle de pointe, mais fait passer un modèle économique de 3 réussites sur 10 à
+10 sur 10 ([Are Harnesses Worth the Cost?](https://martinfowler.com/articles/are-harnesses-worth-the-cost.html)).
+Changer de modèle, par exemple passer au modèle local de S1.3, demande donc de
+retester le harness.
+
+L'**ingénierie du contexte** (*context engineering*) consiste à choisir ce qui
+part au modèle à chaque tour : la consigne, les contrats des outils,
+l'historique, les résultats. Ce contexte est limité, et la qualité baisse quand
+il grossit. Anthropic donne pour principe « the smallest possible set of
+high-signal tokens »
+([Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)).
+Vous l'avez déjà appliqué : peu d'outils (1.6), des résultats courts
+(`limit(20)` en 1.5). Avec Ollama, la fenêtre est de 4 096 tokens par défaut
+(chapitre 00) : un historique trop long est tronqué, et l'agent oublie la
+question.
+
+**Mini-exercice (2 min).** `->limit(20)` dans `lister_taches_ouvertes`, c'est
+du harness ou de l'ingénierie du contexte ?
+
+> **Réponse.** Les deux. C'est du code du harness (l'outil), et c'est une
+> décision sur ce qui entre dans le contexte du modèle.
+
+### 2.6 Machine à états, saga et streaming (pour aller plus loin)
+
+Les raisons d'arrêt et l'action en attente forment une **machine à états** :
+appel au modèle, appel d'outil, attente d'approbation, terminé, échoué. Si l'on
+enregistre l'état en base, comme le fait déjà `PendingAction`, un agent peut
+être repris après un redémarrage du serveur (facteurs 5 et 6 de
+[12-Factor Agents](https://github.com/humanlayer/12-factor-agents)).
+
+Quand une tâche écrit en plusieurs étapes (créer la tâche, notifier
+la personne assignée, mettre à jour la note) et que la troisième échoue, il faut défaire
+les deux premières. Le pattern de référence est la **saga** : une suite de
+transactions locales, chacune avec sa transaction de compensation
+([Pattern: Saga](https://microservices.io/patterns/data/saga.html)). La
+compensation est écrite dans le code, le modèle n'en décide pas.
+
+Enfin, afficher la réponse au fur et à mesure qu'elle est produite (le
+*streaming*) réduit l'attente perçue. La séance 3 (S3.1) le compare à la
+réponse synchrone et à la file d'attente. Ces trois points ne sont ni manipulés
+en TP ni évalués.
+
+### 2.7 Ce qu'il faut retenir de S2.2
+
+- On commence par un workflow. On passe à un agent quand on ne sait pas écrire
+  l'ordre des étapes à l'avance.
+- La boucle est bornée par le code (plafond d'étapes, budget de tokens), et
+  chaque sortie a une raison connue.
+- Une erreur corrigible repart au modèle. Une écriture arrête la boucle et
+  attend la confirmation de l'action exacte.
+
+**Avant la suite (5 min).** Dessinez la boucle de l'agent NoteFlow sur une
+feuille : un tour, ses deux issues (demande d'outil ou texte), et les quatre
+sorties de `StopReason`. Gardez ce dessin pour l'étape 5 du TP S2.4.
+
+L'agent sait maintenant quand s'arrêter. Il lui reste à trouver les bonnes
+notes : c'est l'outil `chercher_notes`, construit en S2.3.
+
+<!-- Sections à venir : 3. Récupérer l'information, et le mesurer (S2.3, Erwin). -->

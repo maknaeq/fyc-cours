@@ -22,6 +22,12 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Nygard M. (2018), _Release It! Design and Deploy Production-Ready Software_,
   2e édition, Raleigh, Pragmatic Bookshelf. [S3.2]
   _Coupe-circuit, bulkhead, timeouts : les bases de la résilience._
+- Huyen C. (2025), _AI Engineering: Building Applications with Foundation
+  Models_, Sebastopol, O'Reilly Media ; chapitre 6 adapté en billet _Agents_,
+  7 janvier 2025, https://huyenchip.com/2025/01/07/agents.html, billet consulté
+  le 24 novembre 2026. [S2.2]
+  _Erreurs composées : 95 % de réussite par étape donne environ 60 % sur dix
+  étapes._
 
 # Publications scientifiques
 
@@ -127,7 +133,7 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   dont « complete mediation » ; base du point sécurité de S2.1._
 - Model Context Protocol (2026), _Specification, version 2026-07-28_,
   https://modelcontextprotocol.io/specification/2026-07-28, consulté le
-  24 novembre 2026. [S2.1]
+  24 novembre 2026. [S2.1, S2.2]
   _Révision en vigueur à la date d'écriture ; le protocole change vite._
 - OWASP GenAI Security Project (2026), _LLM01:2026 Prompt Injection_, édition
   2026, https://genai.owasp.org/llm2026/llm012026-prompt-injection/, consulté
@@ -174,7 +180,7 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Schluntz E. et Zhang B. (2024), _Building effective agents_, billet en ligne
   (Anthropic Engineering), 19 décembre 2024, mis à jour depuis,
   https://www.anthropic.com/engineering/building-effective-agents, consulté le
-  24 novembre 2026. [S2.1, S2.2, S5.3]
+  24 novembre 2026 (revu le 29 novembre 2026). [S2.1, S2.2, S5.3]
   _Distinction workflow / agent et patterns de base ; argument pour commencer
   sans framework._
 - Aizawa K. (2025), _Writing effective tools for AI agents, with AI agents_,
@@ -190,6 +196,42 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   24 novembre 2026. [S2.1, S4.2]
   _Les trois ingrédients qui rendent un agent exploitable ; base de la règle de
   deux appliquée à NoteFlow en S4.2._
+- Willison S. (2025), _I think "agent" may finally have a widely enough agreed
+  upon definition to be useful jargon now_, billet en ligne (simonwillison.net),
+  18 septembre 2025, https://simonwillison.net/2025/Sep/18/agents/, consulté le
+  24 novembre 2026. [S2.2]
+  _Un agent fait tourner des outils dans une boucle pour atteindre un but ; la
+  condition d'arrêt fait partie de la définition._
+- Horthy D. (2025), _12-Factor Agents: Principles for building reliable LLM
+  applications_, dépôt GitHub (HumanLayer), créé le 30 mars 2025, mis à jour
+  depuis, https://github.com/humanlayer/12-factor-agents, consulté le
+  24 novembre 2026. [S2.2]
+  _Posséder son flux de contrôle, pause et reprise par API, état persisté ; la
+  plupart des agents en production sont surtout du logiciel._
+- Rajasekaran P., Dixon E., Ryan C. et Hadfield J. (2025), _Effective context
+  engineering for AI agents_, billet en ligne (Anthropic Engineering),
+  29 septembre 2025,
+  https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents,
+  consulté le 24 novembre 2026. [S2.2]
+  _Définition de l'ingénierie du contexte ; la qualité baisse quand le contexte
+  grossit._
+- Böckeler B. (2026), _Harness engineering for coding agent users_, article en
+  ligne (martinfowler.com), 2 avril 2026,
+  https://martinfowler.com/articles/harness-engineering.html, consulté le
+  24 novembre 2026. [S2.2]
+  _« Agent = Model + Harness » ; second sens du mot harness (outillage d'un
+  agent de code)._
+- Jain N. (2026), _Are Harnesses Worth the Cost?_, article en ligne
+  (martinfowler.com), 13 octobre 2026,
+  https://martinfowler.com/articles/are-harnesses-worth-the-cost.html, consulté
+  le 24 novembre 2026. [S2.2]
+  _Un harness inutile pour un modèle de pointe peut être décisif pour un modèle
+  économique._
+- Richardson C. (s. d.), _Pattern: Saga_, article en ligne (microservices.io),
+  https://microservices.io/patterns/data/saga.html, consulté le 24 novembre
+  2026. [S2.2]
+  _Transactions locales et transactions de compensation : annuler proprement
+  une tâche en plusieurs étapes._
 - He H. et Thinking Machines Lab (2025), _Defeating nondeterminism in LLM
   inference_, billet de recherche (Connectionism), septembre 2025,
   doi:10.64434/tml.20250910,
@@ -209,12 +251,12 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - VMware / Broadcom (2026), _Spring AI Reference Documentation_, version 2.1.0
   (publiée le 20 novembre 2026), https://docs.spring.io/spring-ai/reference/,
   consulté le 24 novembre 2026 (pages _Tool Calling_ et _Tool Call Confirmation_
-  consultées le 29 novembre 2026). [S2.1, S2.3, S3.2, S3.3, S4.1]
+  consultées le 29 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
 - Laravel LLC (2026), _Laravel AI SDK Documentation_ (package `laravel/ai`),
   version 1.4.2 (publiée le 24 novembre 2026 ; v1.0.0 le 23 septembre 2026,
   github.com/laravel/ai/releases), https://laravel.com/docs/ai-sdk, consulté
   le 24 novembre 2026 (sections _Tools_ et _Human Tool Approval_ consultées le
-  29 novembre 2026). [S2.1, S2.3, S3.2, S4.1]
+  29 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S4.1]
 - Laravel LLC (2026), _Laravel 13 Documentation_, version 13.x (framework
   v13.44.1 au 24 novembre 2026), https://laravel.com/docs/13.x, consulté le
   24 novembre 2026 (pages citées dans les rubriques « Ressources » des chapitres
@@ -276,6 +318,11 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   consulté le 26 novembre 2026. [S2.1]
   _Contrat d'outil, blocs `tool_use` et `tool_result` : « le modèle n'exécute
   rien lui-même »._
+- Anthropic (2026), _Handling stop reasons_, Claude Platform Docs,
+  https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons,
+  consulté le 29 novembre 2026. [S2.2]
+  _Valeurs de `stop_reason` (`tool_use`, `end_turn`, `max_tokens`, `refusal`…)
+  sur lesquelles s'arrête la boucle._
 - OpenAI (2026), _Function calling_, OpenAI API documentation,
   https://platform.openai.com/docs/guides/function-calling, consulté le
   24 novembre 2026. [S2.1]
