@@ -208,11 +208,13 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 
 - VMware / Broadcom (2026), _Spring AI Reference Documentation_, version 2.1.0
   (publiée le 20 novembre 2026), https://docs.spring.io/spring-ai/reference/,
-  consulté le 24 novembre 2026. [S2.1, S2.3, S3.2, S3.3, S4.1]
+  consulté le 24 novembre 2026 (pages _Tool Calling_ et _Tool Call Confirmation_
+  consultées le 29 novembre 2026). [S2.1, S2.3, S3.2, S3.3, S4.1]
 - Laravel LLC (2026), _Laravel AI SDK Documentation_ (package `laravel/ai`),
   version 1.4.2 (publiée le 24 novembre 2026 ; v1.0.0 le 23 septembre 2026,
   github.com/laravel/ai/releases), https://laravel.com/docs/ai-sdk, consulté
-  le 24 novembre 2026. [S2.1, S2.3, S3.2, S4.1]
+  le 24 novembre 2026 (sections _Tools_ et _Human Tool Approval_ consultées le
+  29 novembre 2026). [S2.1, S2.3, S3.2, S4.1]
 - Laravel LLC (2026), _Laravel 13 Documentation_, version 13.x (framework
   v13.44.1 au 24 novembre 2026), https://laravel.com/docs/13.x, consulté le
   24 novembre 2026 (pages citées dans les rubriques « Ressources » des chapitres
