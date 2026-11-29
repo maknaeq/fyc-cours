@@ -294,6 +294,10 @@ qu'il corrige son appel, comme notre `InvalidToolArguments`. En revanche, il ne
 connaît pas les droits de l'utilisateur : ils restent à appliquer dans le code
 de l'outil, comme en 1.6.
 
+Les trois versions côte à côte, avec l'outil qui demande une confirmation
+avant d'écrire, sont dans l'encart
+[extraits-sdk-outils.md](https://github.com/xKaan/fyc-tp/blob/fyc-tp-s2/extraits-sdk-outils.md) du dépôt du TP.
+
 Anthropic recommande de commencer par l'API directe, car les frameworks
 masquent les consignes et les réponses échangées, ce qui conduit souvent à de
 fausses hypothèses sur leur fonctionnement
