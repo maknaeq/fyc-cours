@@ -279,6 +279,11 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - JSON Schema (2026), _JSON Schema reference_, json-schema.org,
   https://json-schema.org/understanding-json-schema, consulté le 26 novembre
   2026. [S2.1]
+- Mistral AI (2026), _Embeddings_, Mistral AI API Reference,
+  https://docs.mistral.ai/api/endpoint/embeddings, consulté le
+  25 novembre 2026. [S2.4]
+  _Point d'entrée `POST /v1/embeddings` au format OpenAI : vecteurs dans
+  `data[].embedding` avec leur `index`, modèle d'exemple `mistral-embed`._
 - Anthropic (2026), _Model IDs and versioning_ et _Model deprecations_, Claude
   Platform Docs,
   https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions
@@ -302,7 +307,13 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   2026. [S1.3]
   _Endpoint `/api/chat` utilisé par l'adaptateur local, et compatibilité avec le
   format OpenAI (`/v1/chat/completions`)._
+- Ollama (2026), _Embeddings_ et _Generate embeddings_, Ollama
+  Documentation, https://docs.ollama.com/capabilities/embeddings et
+  https://docs.ollama.com/api/embed, consulté le 25 novembre 2026. [S2.4]
+  _Point d'entrée `/api/embed` (`input` en liste, un vecteur par texte dans
+  `embeddings`), modèle d'exemple `embeddinggemma`, même modèle à
+  l'indexation et à la recherche._
 - pgvector (2026), _pgvector: open-source vector similarity search for
   Postgres_, version 0.8.7 (publiée le 1er octobre 2026),
   https://github.com/pgvector/pgvector, consulté le 24 novembre 2026. [00.3,
-  S2.3]
+  S2.3, S2.4]
