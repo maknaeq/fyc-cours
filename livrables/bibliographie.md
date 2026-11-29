@@ -120,9 +120,18 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   24 novembre 2026. [S4.2]
   _Grille des dix risques de S4.2. L'injection de prompt est en première place
   dans toutes les éditions (2023, 2025, 2026)._
+- OWASP GenAI Security Project (2026), _LLM03:2026 Excessive Agency_, édition
+  2026, https://genai.owasp.org/llm2026/llm032026-excessive-agency/, consulté
+  le 26 novembre 2026. [S2.1, S4.2]
+  _Trois racines (fonctionnalités, permissions, autonomie) et neuf mesures,
+  dont « complete mediation » ; base du point sécurité de S2.1._
+- Model Context Protocol (2026), _Specification, version 2026-07-28_,
+  https://modelcontextprotocol.io/specification/2026-07-28, consulté le
+  24 novembre 2026. [S2.1]
+  _Révision en vigueur à la date d'écriture ; le protocole change vite._
 - OWASP GenAI Security Project (2026), _LLM01:2026 Prompt Injection_, édition
   2026, https://genai.owasp.org/llm2026/llm012026-prompt-injection/, consulté
-  le 24 novembre 2026. [S1.2, S4.2, S4.3]
+  le 24 novembre 2026. [00.2, S1.2, S4.2, S4.3]
   _Fiche du risque n° 1 : pas de mécanisme de prévention fiable à ce jour,
   d'où la priorité aux mesures qui bornent l'impact._
 - OWASP GenAI Security Project (2025), _OWASP Top 10 for Agentic Applications
@@ -150,6 +159,11 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Fowler M. (2011), _CQRS_, article en ligne (martinfowler.com),
   https://martinfowler.com/bliki/CQRS.html, consulté le 8 septembre 2026.
   [S1.1]
+- Fowler M. (2007), _Mocks Aren't Stubs_, article en ligne (martinfowler.com),
+  2 janvier 2007, https://martinfowler.com/articles/mocksArentStubs.html,
+  consulté le 26 novembre 2026. [S1.1]
+  _Doublures de test : un spy est un stub qui enregistre aussi ce qu'il a reçu
+  (question 3 du QCM du chapitre 01)._
 - Martin R.C. (2014), _The single responsibility principle_, billet en ligne
   (The Clean Code Blog), 8 mai 2014,
   https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html,
@@ -163,6 +177,12 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   24 novembre 2026. [S2.1, S2.2, S5.3]
   _Distinction workflow / agent et patterns de base ; argument pour commencer
   sans framework._
+- Aizawa K. (2025), _Writing effective tools for AI agents, with AI agents_,
+  billet en ligne (Anthropic Engineering), 11 septembre 2025,
+  https://www.anthropic.com/engineering/writing-tools-for-agents, consulté le
+  24 novembre 2026. [S2.1, S2.4]
+  _Conception d'un outil pour un agent : nom, description, nombre d'outils,
+  réponses économes._
 - Willison S. (2025), _The lethal trifecta for AI agents: private data,
   untrusted content, and external communication_, billet en ligne
   (simonwillison.net), 16 juin 2025,
@@ -174,7 +194,7 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   inference_, billet de recherche (Connectionism), septembre 2025,
   doi:10.64434/tml.20250910,
   https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/,
-  consulté le 24 novembre 2026. [S1.2, S4.1]
+  consulté le 24 novembre 2026. [00.2, S1.2, S4.1]
   _Pourquoi température 0 ne garantit pas une réponse identique._
 - Brooker M. (2019), _Timeouts, retries, and backoff with jitter_, Amazon
   Builders' Library, 5 décembre 2019,
@@ -195,7 +215,9 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   le 24 novembre 2026. [S2.1, S2.3, S3.2, S4.1]
 - Laravel LLC (2026), _Laravel 13 Documentation_, version 13.x (framework
   v13.44.1 au 24 novembre 2026), https://laravel.com/docs/13.x, consulté le
-  24 novembre 2026. [S1.1, S1.2, S2.3, S3.1, S5.2]
+  24 novembre 2026 (pages citées dans les rubriques « Ressources » des chapitres
+  00 et 01 consultées le 26 novembre 2026 ; page _Validation_ consultée le
+  26 novembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3, S3.1, S5.2]
   _Documentation distincte de celle du Laravel AI SDK (`laravel.com/docs/ai-sdk`,
   package `laravel/ai` séparé)._
 - NGINX (2026), _Module ngx_http_fastcgi_module_ (directive
@@ -207,7 +229,24 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   [S3.2]
 - The PHP Group (2026), _PHP Manual : set_time_limit_ (note sur
   `max_execution_time`), https://www.php.net/manual/en/function.set-time-limit.php,
-  consulté le 24 novembre 2026. [S1.2]
+  consulté le 24 novembre 2026. [00.2, S1.2]
+
+## Pré-requis et prise en main
+
+- The PHP Group (2026), _PHP Manual_ (pages sur les interfaces, les
+  constructeurs, les énumérations et les propriétés en lecture seule),
+  https://www.php.net/manual/fr/, consulté le 26 novembre 2026. [00.1, 00.2,
+  S1.1]
+- Mozilla (2026), _HTTP_, MDN Web Docs (codes de réponse, méthodes, en-tête
+  `Authorization`), https://developer.mozilla.org/fr/docs/Web/HTTP, consulté le
+  26 novembre 2026. [00.1, 00.2]
+- Chacon S. et Straub B. (2014), _Pro Git_, 2e édition, Apress, version en
+  ligne en français, https://git-scm.com/book/fr/v2, consulté le 26 novembre
+  2026. [00.1, 00.2]
+- VMware / Broadcom (2026), _Spring Framework Reference Documentation_
+  (conteneur IoC et beans), version 7.0 (7.0.11 publiée le 19 novembre 2026),
+  https://docs.spring.io/spring-framework/reference/, consulté le 26 novembre
+  2026. [S1.1]
 
 ## Fournisseurs de modèles
 
@@ -217,6 +256,10 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   25 novembre 2026. [S1.1, S1.3]
   _Identifiant daté `mistral-small-2603` et alias `mistral-small-latest` ;
   `mistral-small-2506` déprécié._
+- Mistral AI (2026), _Chat Completions_, Mistral AI API Reference,
+  https://docs.mistral.ai/api/endpoint/chat, consulté le 26 novembre 2026.
+  [S1.3]
+  _Format de requête et de réponse que traduit l'adaptateur en ligne du TP._
 - Mistral AI (2026), _Function Calling_, Mistral AI Documentation,
   https://docs.mistral.ai/inference/conversations/function-calling, consulté le
   25 novembre 2026. [S2.1, S2.4]
@@ -224,6 +267,18 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   chaîne JSON, résultat renvoyé dans un message `tool` portant le
   `tool_call_id`. Mistral Small 4 (`mistral-small-latest`) figure parmi les
   modèles compatibles._
+- Anthropic (2026), _How tool use works_, Claude Platform Docs,
+  https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works,
+  consulté le 26 novembre 2026. [S2.1]
+  _Contrat d'outil, blocs `tool_use` et `tool_result` : « le modèle n'exécute
+  rien lui-même »._
+- OpenAI (2026), _Function calling_, OpenAI API documentation,
+  https://platform.openai.com/docs/guides/function-calling, consulté le
+  24 novembre 2026. [S2.1]
+  _Appel d'outil défini par un schéma JSON ; option `strict`._
+- JSON Schema (2026), _JSON Schema reference_, json-schema.org,
+  https://json-schema.org/understanding-json-schema, consulté le 26 novembre
+  2026. [S2.1]
 - Mistral AI (2026), _Embeddings_, Mistral AI API Reference,
   https://docs.mistral.ai/api/endpoint/embeddings, consulté le
   25 novembre 2026. [S2.4]
@@ -240,12 +295,18 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 
 - Ollama (2026), _Ollama Documentation_, version 0.40.18 (publiée le
   24 novembre 2026), https://docs.ollama.com/, consulté le 24 novembre 2026.
-  [00.3]
+  [00.3, S1.3]
 - Ollama (2026), _Tool calling_, Ollama Documentation, version 0.40.18,
   https://docs.ollama.com/capabilities/tool-calling, consulté le
-  25 novembre 2026. [S2.4]
+  25 novembre 2026. [S2.1, S2.4]
   _Format local des appels d'outils (arguments en objet, pas d'identifiant
   d'appel) et du résultat renvoyé (`role: "tool"`, `tool_name`)._
+- Ollama (2026), _Generate a chat message_ et _OpenAI compatibility_, Ollama
+  Documentation, version 0.40.18, https://docs.ollama.com/api/chat et
+  https://docs.ollama.com/api/openai-compatibility, consulté le 26 novembre
+  2026. [S1.3]
+  _Endpoint `/api/chat` utilisé par l'adaptateur local, et compatibilité avec le
+  format OpenAI (`/v1/chat/completions`)._
 - Ollama (2026), _Embeddings_ et _Generate embeddings_, Ollama
   Documentation, https://docs.ollama.com/capabilities/embeddings et
   https://docs.ollama.com/api/embed, consulté le 25 novembre 2026. [S2.4]
