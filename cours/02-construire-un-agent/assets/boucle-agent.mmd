@@ -1,0 +1,20 @@
+%% Structure proposée pour le schéma « la boucle d'agent et ses arrêts » (S2.2, FYC-52).
+%% À redessiner par l'équipe (FYC-60), puis exporter en assets/boucle-agent.png.
+%% Même vocabulaire que le TP S2.4 : StopReason (Answered, DontKnow, AwaitingApproval, StepLimit).
+flowchart TD
+    Q[Question de l'utilisateur] --> H[Historique : consigne + question]
+    H --> C{étape <= maxSteps ?}
+    C -- non --> SL([StepLimit : plafond atteint])
+    C -- oui --> M[Un tour : le modèle reçoit l'historique et les contrats des outils]
+    M --> T{Demande d'outil ?}
+    T -- non, texte --> V{Le code vérifie : cite des notes reçues ?}
+    V -- oui --> A([Answered])
+    V -- non --> D([DontKnow])
+    T -- oui --> K{Outil connu et arguments valides ?}
+    K -- non --> E[Erreur renvoyée au modèle comme résultat]
+    K -- oui --> W{Outil qui écrit ? RequiresApproval}
+    W -- oui --> P([AwaitingApproval : PendingAction enregistrée, la boucle s'arrête])
+    W -- non --> X[Le code exécute avec les droits de l'utilisateur]
+    X --> R[Résultat ajouté à l'historique]
+    E --> R
+    R --> C
