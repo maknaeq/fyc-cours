@@ -108,35 +108,38 @@ flowchart TD
   (FYC-54), sections 3.1 à 3.5 et 3.9, et non plus seulement la scénarisation.
   Les trois blocs sont ceux de la liste de 3.1 (indexer, chercher, mesurer) ; le
   plein texte est dessiné parce que 3.2 le construit et que 3.9 en fait le repli
-  de la séance 3 ; chaque recherche a son propre résultat (`WHERE` des droits et
-  `LIMIT 5`, comme en 3.4) et chacune est mesurée à part : le texte compare les
+  de la séance 3 ; chaque recherche a sa propre boîte « 5 notes » (le `LIMIT 5`), les droits
+  du `WHERE` de 3.4 sont rappelés dans le titre du bloc 2, et chaque recherche
+  est mesurée à part : le texte compare les
   deux, il ne les fusionne pas (la fusion n'est qu'un encart en 3.7). Valeurs à garder : 26 notes, `embeddinggemma`, 768
   dimensions (à ne pas écrire sur le schéma si Erwin change de modèle).
+- **Disposition :** les trois blocs vont de gauche à droite, chacun se lit de
+  haut en bas. Dessiné en 16 cm de large, le texte de ce rendu ferait environ
+  6 pt : au dessin, garder les mêmes boîtes mais agrandir le texte (9 pt
+  minimum) et le format.
 - **Simplifications voulues :** pas de seuil de similarité (3.6), pas d'index
   HNSW ni de fusion de rangs (3.7). Si l'équipe veut les montrer, c'est un
   ajout, pas une correction.
 
 ```mermaid
-flowchart TB
-    subgraph I["1. Indexer (à l'enregistrement d'une note)"]
-        N["Note"] --> T["Colonne tsvector<br/>(calculée par PostgreSQL)"]
-        N --> E1["Modèle d'embeddings"]
-        E1 --> V[("Table note_embeddings<br/>(pgvector)")]
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
+flowchart LR
+    subgraph I["1. Indexer"]
+        direction TB
+        N["Note"] --> T["Colonne<br/>tsvector"]
+        N --> E1["Modèle<br/>d'embeddings"] --> V[("Table<br/>pgvector")]
     end
-    subgraph S["2. Chercher (deux recherches, comparées)"]
-        Q["Question"] --> P["Plein texte<br/>racines liées par OU"]
-        Q --> E2["Même modèle<br/>d'embeddings"]
-        E2 --> W["Recherche vectorielle<br/>distance cosinus"]
-        P --> R1["5 notes<br/>WHERE droits, LIMIT 5"]
-        W --> R2["5 notes<br/>WHERE droits, LIMIT 5"]
+    subgraph S["2. Chercher (droits dans le WHERE)"]
+        direction TB
+        Q["Question"] --> P["Plein texte"] --> R1["5 notes"]
+        Q --> E2["Même modèle<br/>d'embeddings"] --> W["Recherche<br/>vectorielle"] --> R2["5 notes"]
     end
     subgraph M["3. Mesurer"]
-        QR["Questions de référence<br/>+ notes attendues"] --> RC["recall@5<br/>de chaque recherche"]
+        direction TB
+        QR["Questions de<br/>référence"] --> RC["recall@5 de<br/>chaque recherche"]
     end
-    T --> P
-    V --> W
-    R1 -.-> RC
-    R2 -.-> RC
+    I -->|"index"| S
+    S -.->|"résultats"| M
 
     classDef pres fill:#e5e7eb,stroke:#4b5563,color:#000
     classDef app fill:#dbeafe,stroke:#1d4ed8,color:#000
@@ -146,4 +149,7 @@ flowchart TB
     class P,W,RC app
     class T,E1,E2,V infra
     class R1,R2 ok
+    style I fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3
+    style S fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3
+    style M fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3
 ```
