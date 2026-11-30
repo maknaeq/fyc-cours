@@ -45,9 +45,11 @@ Quinze heures au total, à votre rythme.
 
 Il vous faut les pré-requis suivants : PHP orienté objet, bases de Laravel
 (routes, contrôleurs, Eloquent, conteneur de services), HTTP et API REST, Git.
-Le test de positionnement de ce chapitre prend une dizaine de minutes
-et n'est pas noté. La rubrique « Ressources », en fin de chapitre, donne pour
-chaque question une ressource de mise à niveau.
+Avant d'aller plus loin, faites le test de positionnement. Il est fourni à
+part, en deux documents : le test vierge, à remplir, puis son corrigé, qui
+explique chaque réponse. Comptez une dizaine de minutes ; le test n'est pas
+noté. La rubrique « Ressources », en fin de chapitre, donne pour chaque
+question une ressource de mise à niveau.
 
 Ensuite, le guide d'installation vous fait mettre en place l'environnement : un
 modèle local gratuit (Ollama) suffit pour tous les TP, et une clé chez un

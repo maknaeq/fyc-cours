@@ -43,7 +43,20 @@ COURSE_TITLE="$(sed -n 's/^title: *"\(.*\)"$/\1/p' "$ROOT/livrables/scenarisatio
 # Ordre d'export et de comptage d'un chapitre : les fichiers connus dans
 # l'ordre de lecture de l'apprenant, puis tout autre .md du dossier (ordre
 # alphabétique). Les sous-dossiers (videos/, assets/) sont ignorés.
-CHAPTER_ORDER=(accueil.md README.md positionnement.md installation.md cours.md fil-rouge.md exercices.md cas-pratique.md qcm.md test-final.md)
+CHAPTER_ORDER=(accueil.md README.md installation.md cours.md fil-rouge.md exercices.md cas-pratique.md qcm.md test-final.md)
+
+# Questionnaires exportés à part, hors du docx du chapitre, en deux versions :
+# vierge et corrigé. Paires « fichier source:nom de sortie » (préfixé par NN) ;
+# pas de tableau associatif, bash 3.2 sur macOS.
+QUESTIONNAIRES=(positionnement.md:test-positionnement)
+
+questionnaire_name() {
+  local q
+  for q in "${QUESTIONNAIRES[@]}"; do
+    [[ "${q%%:*}" == "$1" ]] && { echo "${q#*:}"; return 0; }
+  done
+  return 1
+}
 
 chapter_files() {
   local dir="$1" f known
@@ -54,6 +67,7 @@ chapter_files() {
     [[ -f "$f" ]] || continue
     known=0
     for k in "${CHAPTER_ORDER[@]}"; do [[ "$(basename "$f")" == "$k" ]] && known=1; done
+    questionnaire_name "$(basename "$f")" >/dev/null && known=1
     [[ $known -eq 0 ]] && echo "$f"
   done
   return 0
@@ -91,6 +105,30 @@ export_file() {
   postprocess "$OUT/$name.docx"
 }
 
+export_questionnaire() {
+  local src="$1"
+  local base prefix
+  base="$(questionnaire_name "$(basename "$src")")"
+  prefix="$(basename "$(dirname "$src")" | cut -c1-2)"
+  local meta=()
+  [[ -n "$COURSE_TITLE" ]] && meta+=(--metadata subtitle="$COURSE_TITLE")
+  echo "→ $src (vierge et corrigé)"
+  pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --metadata fyc-questionnaire=vierge \
+    "$src" -o "$OUT/$prefix-$base.docx"
+  postprocess "$OUT/$prefix-$base.docx"
+  pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --metadata fyc-questionnaire=corrige \
+    "$src" -o "$OUT/$prefix-$base-corrige.docx"
+  postprocess "$OUT/$prefix-$base-corrige.docx"
+}
+
+export_chapter_questionnaires() {
+  local dir="$1" q
+  for q in "${QUESTIONNAIRES[@]}"; do
+    [[ -f "$dir/${q%%:*}" ]] && export_questionnaire "$dir/${q%%:*}"
+  done
+  return 0
+}
+
 export_chapter() {
   local dir="$1"
   local name
@@ -114,7 +152,9 @@ export_chapter() {
 
 if [[ $# -eq 0 ]]; then
   for d in "$ROOT"/cours/*/; do
-    [[ -d "$d" ]] && export_chapter "${d%/}"
+    [[ -d "$d" ]] || continue
+    export_chapter "${d%/}"
+    export_chapter_questionnaires "${d%/}"
   done
   for f in "$ROOT"/livrables/*.md; do
     [[ -f "$f" ]] && export_file "$f"
@@ -124,6 +164,9 @@ else
     target="${target%/}"
     if [[ -d "$target" ]]; then
       export_chapter "$target"
+      export_chapter_questionnaires "$target"
+    elif [[ -f "$target" ]] && questionnaire_name "$(basename "$target")" >/dev/null; then
+      export_questionnaire "$target"
     elif [[ -f "$target" ]]; then
       export_file "$target"
     else

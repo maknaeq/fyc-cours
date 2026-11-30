@@ -8,6 +8,10 @@
 --   - avec la métadonnée toc-title, un sommaire déjà rempli (niveaux 1 et 2)
 --     sur sa propre page, puis le contenu sur une nouvelle page.
 --
+-- Questionnaire à part (métadonnée fyc-questionnaire, test de positionnement) :
+--   - « vierge » sans réponses ni explications, « corrige » avec la bonne
+--     réponse en gras et les explications ; pas de sommaire.
+--
 -- Export d'un chapitre (métadonnée fyc-chapitre) :
 --   - le titre du README (« 00 : … ») devient « Chapitre 0 : … » sur la page
 --     de titre, même si un autre fichier passe avant (accueil.md au 00) ;
@@ -65,8 +69,53 @@ local function toc_block(title, blocks)
   return pandoc.RawBlock('openxml', table.concat(x))
 end
 
+-- Questionnaire exporté à part (métadonnée fyc-questionnaire) :
+--   - « vierge » : aucune case cochée, explications retirées ;
+--   - « corrige » : la bonne réponse en gras, explications gardées.
+local CHECKED, UNCHECKED = '\u{2612}', '\u{2610}'
+
+local function is_explication(b)
+  return b.t == 'Para' and b.content[1] and b.content[1].t == 'Strong'
+      and pandoc.utils.stringify(b.content[1]):match('^Explications?%s*:') ~= nil
+end
+
+local function questionnaire(blocks, mode)
+  local out = pandoc.Blocks({})
+  local skip_list = false
+  for _, b in ipairs(blocks) do
+    if skip_list and b.t == 'BulletList' then
+      skip_list = false
+    elseif mode == 'vierge' and is_explication(b) then
+      -- « **Explications :** » seul annonce une liste (une ligne par option).
+      skip_list = #b.content <= 2
+    else
+      skip_list = false
+      if b.t == 'BulletList' then
+        for _, item in ipairs(b.content) do
+          local first = item[1]
+          if first and first.content and first.content[1]
+              and first.content[1].t == 'Str' and first.content[1].text == CHECKED then
+            if mode == 'vierge' then
+              first.content[1].text = UNCHECKED
+            else
+              local rest = pandoc.Inlines({})
+              for k = 3, #first.content do rest:insert(first.content[k]) end
+              first.content = pandoc.Inlines({ first.content[1], first.content[2], pandoc.Strong(rest) })
+            end
+          end
+        end
+      end
+      out:insert(b)
+    end
+  end
+  return out
+end
+
 function Pandoc(doc)
   local meta, blocks = doc.meta, doc.blocks
+  if meta['fyc-questionnaire'] then
+    blocks = questionnaire(blocks, pandoc.utils.stringify(meta['fyc-questionnaire']))
+  end
   local chapitre = meta['fyc-chapitre'] ~= nil
 
   -- Titre du document : le premier H1 quand le front matter n'en donne pas.
@@ -93,6 +142,10 @@ function Pandoc(doc)
           title = title:gsub('^(%d+)%s*:%s*', function(n)
             return 'Chapitre ' .. tonumber(n) .. ' : '
           end)
+        end
+        if meta['fyc-questionnaire']
+            and pandoc.utils.stringify(meta['fyc-questionnaire']) == 'corrige' then
+          title = title .. ' : corrigé'
         end
         meta.title = pandoc.MetaInlines(pandoc.Inlines(title))
         blocks:remove(i)
@@ -131,7 +184,11 @@ function Pandoc(doc)
     end
     out:insert(b)
   end
-  if toc_title then
+  if meta['fyc-questionnaire'] then
+    -- Pas de sommaire pour un questionnaire : les questions commencent sur
+    -- la page qui suit la page de titre.
+    out:insert(1, PAGE_BREAK)
+  elseif toc_title then
     local toc = toc_block(toc_title, out)
     if toc then
       out:insert(1, toc)
