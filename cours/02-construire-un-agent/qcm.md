@@ -169,10 +169,10 @@ L'équipe remplace le modèle d'embeddings par un autre, présenté comme meille
 Il produit lui aussi des vecteurs de 768 nombres. On ne réindexe pas les notes.
 Que se passe-t-il ?
 
-- [ ] pgvector refuse la requête
-- [ ] La recherche est meilleure, puisque le modèle l'est
-- [x] La recherche renvoie des notes sans rapport, sans erreur
-- [ ] La recherche fonctionne, mais plus lentement
+- [ ] pgvector refuse la requête, avec une erreur
+- [ ] Les résultats sont meilleurs, car le modèle l'est
+- [x] Les résultats sont sans rapport, sans erreur
+- [ ] Les résultats restent bons, mais arrivent plus lentement
 
 **Explications :**
 
@@ -183,7 +183,9 @@ Que se passe-t-il ?
 - C : juste. Aucune erreur n'apparaît, parce que les dimensions coïncident.
   Pour s'en protéger, on garde le nom du modèle avec chaque vecteur et on
   réindexe à chaque changement (section 3.3).
-- D : la vitesse ne change pas. Le problème est la qualité des résultats.
+- D : les vecteurs ont la même taille, donc la comparaison coûte autant. Le
+  problème n'est pas la vitesse, c'est que les résultats ne veulent plus rien
+  dire.
 
 ## Question 9
 <!-- obj: S2.3 / appliquer -->
@@ -198,8 +200,8 @@ ordre. Les notes pertinentes sont 11, 8, 30 et 5. Quel est le recall@5 ?
 
 **Explications :**
 
-- A : 2 / 5 divise par le nombre de résultats (5), pas par le nombre de notes
-  pertinentes. Ce calcul est une précision, pas un recall.
+- A : 2 / 5 divise par le nombre de résultats (5). Le recall se calcule
+  par rapport aux notes pertinentes : 2 notes trouvées sur 4.
 - B : juste. Les cinq premières notes sont 4, 11, 2, 30, 15. Deux sont
   pertinentes (11 et 30), sur quatre notes pertinentes au total : 2 / 4 = 0,5
   (section 3.5).

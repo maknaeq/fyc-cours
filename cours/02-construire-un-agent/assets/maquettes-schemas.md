@@ -108,8 +108,9 @@ flowchart TD
   (FYC-54), sections 3.1 à 3.5 et 3.9, et non plus seulement la scénarisation.
   Les trois blocs sont ceux de la liste de 3.1 (indexer, chercher, mesurer) ; le
   plein texte est dessiné parce que 3.2 le construit et que 3.9 en fait le repli
-  de la séance 3 ; les droits sont dans la même boîte que le `LIMIT 5`, comme
-  dans la requête de 3.4. Valeurs à garder : 26 notes, `embeddinggemma`, 768
+  de la séance 3 ; chaque recherche a son propre résultat (`WHERE` des droits et
+  `LIMIT 5`, comme en 3.4) et chacune est mesurée à part : le texte compare les
+  deux, il ne les fusionne pas (la fusion n'est qu'un encart en 3.7). Valeurs à garder : 26 notes, `embeddinggemma`, 768
   dimensions (à ne pas écrire sur le schéma si Erwin change de modèle).
 - **Simplifications voulues :** pas de seuil de similarité (3.6), pas d'index
   HNSW ni de fusion de rangs (3.7). Si l'équipe veut les montrer, c'est un
@@ -122,25 +123,27 @@ flowchart TB
         N --> E1["Modèle d'embeddings"]
         E1 --> V[("Table note_embeddings<br/>(pgvector)")]
     end
-    subgraph S["2. Chercher (à chaque question)"]
-        Q["Question"] --> P["Plein texte<br/>(racines liées par OU)<br/>repli en séance 3"]
-        Q --> E2["Même modèle d'embeddings"]
-        E2 --> W["Recherche vectorielle<br/>(distance cosinus)"]
-        P --> R["WHERE : projets lisibles<br/>par l'utilisateur<br/>LIMIT 5"]
-        W --> R
+    subgraph S["2. Chercher (deux recherches, comparées)"]
+        Q["Question"] --> P["Plein texte<br/>racines liées par OU"]
+        Q --> E2["Même modèle<br/>d'embeddings"]
+        E2 --> W["Recherche vectorielle<br/>distance cosinus"]
+        P --> R1["5 notes<br/>WHERE droits, LIMIT 5"]
+        W --> R2["5 notes<br/>WHERE droits, LIMIT 5"]
     end
     subgraph M["3. Mesurer"]
         QR["Questions de référence<br/>+ notes attendues"] --> RC["recall@5<br/>de chaque recherche"]
     end
     T --> P
     V --> W
-    R -.-> RC
+    R1 -.-> RC
+    R2 -.-> RC
 
     classDef pres fill:#e5e7eb,stroke:#4b5563,color:#000
     classDef app fill:#dbeafe,stroke:#1d4ed8,color:#000
     classDef infra fill:#ffedd5,stroke:#c2410c,color:#000
     classDef ok fill:#dcfce7,stroke:#15803d,color:#000
     class N,Q,QR pres
-    class P,W,R,RC app
+    class P,W,RC app
     class T,E1,E2,V infra
+    class R1,R2 ok
 ```
