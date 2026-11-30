@@ -93,67 +93,54 @@ flowchart TD
     class SL,D,P,E ko
 ```
 
-## Schéma 3 : le pipeline de récupération (§3, S2.3)
+## Schéma 3 : le pipeline de récupération (section 3, S2.3)
 
 - **Fichier final :** `assets/pipeline-rag.png`
-- **Où :** section 3.1 du support S2.3, juste après la définition des deux
-  phases. La scénarisation prévoit que l'apprenant « dessine le pipeline en
-  entier » (« Avant de continuer », 3.9) : le schéma sert de corrigé à ce
-  dessin.
+- **Où :** section 3.1, à la place du commentaire `<!-- Schéma à construire… -->`,
+  juste après le paragraphe qui présente les deux phases. Il sert aussi de
+  corrigé à l'exercice « Avant de continuer » de la section 3.9 (« Dessinez le
+  pipeline en entier »).
 - **Légende :** « Le pipeline de récupération : indexer, chercher, mesurer. »
-- **Message :** la récupération est un pipeline de données. À l'indexation, on
-  prépare deux représentations de chaque note (racines des mots, vecteur). À la
-  recherche, deux voies indépendantes que l'on compare, avec les droits dans le
-  `WHERE` des deux requêtes. On mesure avant d'optimiser.
-- **Structure alignée sur le support écrit (FYC-54, sections 3.2 à 3.5).** Les
-  deux recherches ne sont pas fusionnées : chacune donne ses cinq notes et c'est
-  la mesure qui les compare (la fusion RRF est en encart, 3.7). Seule la voie
-  vectorielle alimente `chercher_notes` en S2.4 ; le plein texte est le repli de
-  la séance 3.
-- **À vérifier au dessin :** les deux flèches « même modèle » (indexation et
-  question) ; le mot « droits » sur chacune des deux requêtes, pas sur le
-  résultat ; la flèche en pointillés vers la mesure, qui ne fait pas partie du
-  chemin d'une question.
+- **Message :** la récupération est un pipeline de données. On indexe avec le
+  même modèle d'embeddings que pour la recherche, les droits sont filtrés dans
+  le `WHERE`, et on mesure les deux recherches avant d'optimiser.
+- **À vérifier au dessin :** la structure suit le support S2.3 d'Erwin
+  (FYC-54), sections 3.1 à 3.5 et 3.9, et non plus seulement la scénarisation.
+  Les trois blocs sont ceux de la liste de 3.1 (indexer, chercher, mesurer) ; le
+  plein texte est dessiné parce que 3.2 le construit et que 3.9 en fait le repli
+  de la séance 3 ; les droits sont dans la même boîte que le `LIMIT 5`, comme
+  dans la requête de 3.4. Valeurs à garder : 26 notes, `embeddinggemma`, 768
+  dimensions (à ne pas écrire sur le schéma si Erwin change de modèle).
+- **Simplifications voulues :** pas de seuil de similarité (3.6), pas d'index
+  HNSW ni de fusion de rangs (3.7). Si l'équipe veut les montrer, c'est un
+  ajout, pas une correction.
 
 ```mermaid
-flowchart LR
-    subgraph Indexation["Indexation (une fois, puis à chaque modification d'une note)"]
-        direction TB
-        N["Les 26 notes"] --> T["Racines des mots : colonne tsvector + index GIN"]
+flowchart TB
+    subgraph I["1. Indexer (à l'enregistrement d'une note)"]
+        N["Note"] --> T["Colonne tsvector<br/>(calculée par PostgreSQL)"]
         N --> E1["Modèle d'embeddings"]
-        E1 --> V["Vecteur de 768 nombres + nom du modèle : colonne vector(768)"]
+        E1 --> V[("Table note_embeddings<br/>(pgvector)")]
     end
-
-    subgraph Recherche["Recherche (deux voies, comparées, pas fusionnées)"]
-        direction TB
-        Q["Question de l'utilisateur"] --> W["Plein texte : racines de la question liées par OU, classées par ts_rank"]
+    subgraph S["2. Chercher (à chaque question)"]
+        Q["Question"] --> P["Plein texte<br/>(racines liées par OU)<br/>repli en séance 3"]
         Q --> E2["Même modèle d'embeddings"]
-        E2 --> S["Vectorielle : ORDER BY vecteur <=> question LIMIT 5"]
-        D["Dans les deux requêtes : WHERE le projet est lisible par l'utilisateur"]
-        D -.-> W
-        D -.-> S
+        E2 --> W["Recherche vectorielle<br/>(distance cosinus)"]
+        P --> R["WHERE : projets lisibles<br/>par l'utilisateur<br/>LIMIT 5"]
+        W --> R
     end
-
-    T --> W
-    V --> S
-    W --> R1["5 notes (plein texte)"]
-    S --> R2["5 notes (vectorielle)"]
-    R2 --> M["Résultat de chercher_notes, renvoyé au modèle (S2.4)"]
-
-    subgraph Mesure["Mesure (hors du chemin d'une question)"]
-        direction TB
-        QR["5 questions de référence et leurs notes attendues"] --> RC["recall@5 de chaque recherche, puis comparaison"]
+    subgraph M["3. Mesurer"]
+        QR["Questions de référence<br/>+ notes attendues"] --> RC["recall@5<br/>de chaque recherche"]
     end
-
-    R1 -.-> RC
-    R2 -.-> RC
+    T --> P
+    V --> W
+    R -.-> RC
 
     classDef pres fill:#e5e7eb,stroke:#4b5563,color:#000
     classDef app fill:#dbeafe,stroke:#1d4ed8,color:#000
     classDef infra fill:#ffedd5,stroke:#c2410c,color:#000
     classDef ok fill:#dcfce7,stroke:#15803d,color:#000
-    class N,Q pres
-    class D,M,QR,RC app
-    class E1,E2,T,V,W,S infra
-    class R1,R2 ok
+    class N,Q,QR pres
+    class P,W,R,RC app
+    class T,E1,E2,V infra
 ```
