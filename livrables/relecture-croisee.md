@@ -22,21 +22,31 @@ caractères des fichiers, README compris, à titre d'ordre de grandeur
 
 | Lot | Contenu | Taille (pages) | Auteur | Relecteur |
 |---|---|---|---|---|
-| A | Chapitre 00 : accueil, positionnement, README | 19415 (4,9) | Quentin | Kaan |
-| B | Chapitre 00 : script de la vidéo de présentation (tournée) | 5430 (1,4) | Quentin | Kaan |
-| C | Chapitre 01 : support, exercices, QCM, README | 52329 (13.1) | Quentin, Kaan | Timothé |
-| D | Chapitre 01 : trois scripts vidéo | 17065 (4,3) | Quentin | Kaan |
+| A | Chapitre 00 : accueil, test de positionnement, consigne, README | 20 710 (5,2) | Quentin | Kaan |
+| B | Chapitre 00 : script de la vidéo de présentation (tournée) | 5 430 (1,4) | Quentin | Kaan |
+| C | Chapitre 01 : support, exercices, QCM, README | 52 907 (13,2) | Quentin, Kaan | Timothé |
+| D | Chapitre 01 : trois scripts vidéo | 17 065 (4,3) | Quentin | Kaan |
 | E | Chapitre 01 : TP S1.3, étude de cas S1.2 (dépôts `xKaan/fyc-tp`) | dépôts | Kaan | Erwin |
 | F | Chapitre 01 : dépôts d'exemple Laravel et Spring (`sorantino/notion-lite-*`) | dépôts | Timothé | Erwin |
-| G | Chapitre 02 : fil rouge et support S2.1 (PR en cours) | 8059 (2,0) + PR | Timothé | Quentin |
-| H | Chapitre 00 : guide d'installation (00.3) | à écrire | Erwin | Timothé |
+| G1 | Chapitre 02 : S2.1 (support, encart SDK et Spring AI, exercice 1) et fil rouge | 23 672 (5,9) | Timothé, Kaan | Quentin |
+| G2 | Chapitre 02 : S2.2 (support, étude de cas et exercice 2, script de la vidéo, maquettes des schémas) | 33 041 (8,3) | Timothé | Erwin |
+| G3 | Chapitre 02 : S2.3 (support écrit, récupérer l'information) | 18 449 (4,6) | Erwin | Timothé |
+| G4 | Chapitre 02 : QCM (dix questions S2.1, S2.2, S2.4 ; PR #58 pour S2.3) | 8 897 (2,2) | Timothé | Quentin |
+| H | Chapitre 00 : guide d'installation (00.3) | 9 935 (2,5) | Erwin | Timothé |
+
+Le fichier `exercices.md` du chapitre 02 (13 807 signes, deux exercices) n'est
+pas compté à part : l'exercice 1 va avec G1, l'exercice 2 avec G2.
 
 Pourquoi ces choix : Erwin relit les dépôts parce qu'il peut les lancer (Docker,
 Ollama) : c'est la seule façon de confirmer les valeurs que la vidéo du timeout
 réel affiche (erreur 500 à 30 s, `cURL error 28`, erreur 504 à 20 s, deux
-processus actifs à 24 s). Timothé prend le plus gros lot de texte parce qu'il n'a
-écrit aucune ligne du support du chapitre 01. Le lot H n'existe pas encore : le
-guide est dû le 30 novembre (FYC-97).
+processus actifs à 24 s). Timothé prend le plus gros lot du chapitre 01 parce
+qu'il n'a écrit aucune ligne de son support. Chaque lot du chapitre 02 est relu
+par quelqu'un qui n'en est pas l'auteur : le chapitre est écrit par Timothé,
+Kaan et Erwin, donc Quentin relit S2.1 et le QCM, Erwin relit S2.2, Timothé
+relit S2.3 (écrit par Erwin) et le guide d'installation. Le lot G ne couvre pas
+encore S2.4 (TP de Kaan) ni les schémas redessinés : ils s'ajoutent quand ils
+sont mergés.
 
 Les lots changent avec ce qui est mergé avant le 1er décembre : tout nouveau
 support du 50 % s'ajoute à cette table avec son relecteur.
@@ -102,6 +112,16 @@ Ils sont aussi listés dans les corps de PR (« À relire en priorité »).
   dans la page d'accueil et la suite des TP. Un seul nom à choisir.
 - **Test de positionnement** : distracteurs faibles aux questions 4, 9 et 10 ;
   explications par option absentes aux questions 1 à 10.
+- **Volume du cours** : `scripts/stats.sh` donne 38,8 pages au 30/11 (chapitre 00
+  : 6,5 ; chapitre 01 : 11,5 ; chapitre 02 : 20,6, S2.4 pas encore écrite) pour
+  une cible d'environ 30 pages, avec les chapitres 03 à 05 encore vides. Il
+  faut décider où couper (chapitre 02 en premier : 20,6 pages pour 180 minutes,
+  contre 11,5 pour 135 au chapitre 01), avant d'écrire la suite. C'est aussi
+  l'objet de FYC-88 (vérification des contraintes chiffrées).
+- **Ce que veut dire « 50 % »** : les chapitres 00 à 02 représentent 360 minutes
+  sur 900, soit 40 % du cours à la durée apprenant. Le plan et l'avancement
+  parlent de « chapitres 00, 01 et 02 complets (50 %) » : un des deux chiffres
+  est à corriger, ou une partie du chapitre 03 doit être prête à la séance 3.
 - **Ton des scripts vidéo** : jugé trop peu parlé (FYC-127). À régler après le
   premier tournage.
 
@@ -111,11 +131,14 @@ Ils sont aussi listés dans les corps de PR (« À relire en priorité »).
 
 | Lot | Relecteur | Date | Verdict | Corrections |
 |---|---|---|---|---|
-| A | Kaan | | | |
+| A | Kaan | 30/11 | | Retouches déjà sur `main` : 63c6ab3, 418e341, f82656d (reprise de remarques de Timothé sur l'accueil). Le verdict reste à écrire par Kaan |
 | B | Kaan | | | |
 | C | Timothé | | | |
 | D | Kaan | | | |
 | E | Erwin | | | |
 | F | Erwin | | | |
-| G | Quentin | | | |
+| G1 | Quentin | | | |
+| G2 | Erwin | | | |
+| G3 | Timothé | | | |
+| G4 | Quentin | | | |
 | H | Timothé | | | |
