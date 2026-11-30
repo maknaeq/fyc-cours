@@ -8,9 +8,11 @@
 --   - avec --toc, le contenu commence sur une nouvelle page après le sommaire.
 --
 -- Export d'un chapitre (métadonnée fyc-chapitre) :
---   - le titre du README devient « Chapitre NN : … » sur la page de titre ;
---   - le reste du README (durée, séquences, objectifs, auteurs) devient la
---     « Fiche du chapitre » sous le titre ;
+--   - le titre du README (« NN : … ») devient « Chapitre NN : … » sur la page
+--     de titre, même si un autre fichier passe avant (accueil.md au 00) ;
+--   - la fiche de suivi du README (durée, séquences, objectifs, auteurs) n'est
+--     pas exportée ; ses sections (« Ressources ») passent en fin de
+--     chapitre, en niveau 1 ;
 --   - chaque fichier (cours, fil rouge, exercices, QCM) commence sur une
 --     nouvelle page.
 
@@ -29,26 +31,44 @@ function Pandoc(doc)
   local chapitre = meta['fyc-chapitre'] ~= nil
 
   -- Titre du document : le premier H1 quand le front matter n'en donne pas.
+  -- Chapitre : le H1 du README (« NN : … »), même s'il n'est pas le premier
+  -- (au chapitre 00, accueil.md passe avant le README).
+  local title_index
   if meta.title == nil then
     for i, b in ipairs(blocks) do
       if b.t == 'Header' and b.level == 1 then
+        if not chapitre then title_index = i; break end
+        title_index = title_index or i
+        if pandoc.utils.stringify(b.content):match('^%d+%s*:') then
+          title_index = i
+          break
+        end
+      end
+    end
+  end
+  if title_index then
+    for i, b in ipairs(blocks) do
+      if i == title_index then
         local title = pandoc.utils.stringify(b.content)
         if chapitre then
           title = title:gsub('^(%d+)%s*:%s*', 'Chapitre %1 : ')
         end
         meta.title = pandoc.MetaInlines(pandoc.Inlines(title))
         blocks:remove(i)
-        -- Chapitre : ce qui suit le titre du README, jusqu'au H1 suivant,
-        -- devient la fiche du chapitre sur la page de titre.
+        -- Chapitre : la fiche de suivi du README (ce qui précède son premier
+        -- sous-titre) est interne et n'est pas exportée. Ses sections
+        -- (« Ressources ») passent en fin de chapitre, en niveau 1.
         if chapitre then
-          local fiche = pandoc.Blocks({})
+          while #blocks >= i and blocks[i].t ~= 'Header' do
+            blocks:remove(i)
+          end
+          local sections = pandoc.Blocks({})
           while #blocks >= i and not (blocks[i].t == 'Header' and blocks[i].level == 1) do
-            fiche:insert(blocks:remove(i))
+            local s = blocks:remove(i)
+            if s.t == 'Header' then s.level = s.level - 1 end
+            sections:insert(s)
           end
-          if #fiche > 0 then
-            meta.abstract = pandoc.MetaBlocks(fiche)
-            meta['abstract-title'] = pandoc.MetaInlines(pandoc.Inlines('Fiche du chapitre'))
-          end
+          blocks:extend(sections)
         end
         break
       end
