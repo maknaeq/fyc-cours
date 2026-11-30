@@ -272,4 +272,4 @@ réponse non acquise.
   commencer, prenez le temps de revoir les bases de PHP objet et de Laravel
   (routes, contrôleurs, Eloquent, conteneur), et de refaire un premier
   projet simple avec Git. Une ressource par question est indiquée
-  dans la rubrique « Ressources » de la fiche du chapitre 00.
+  dans la rubrique « Ressources », en fin de chapitre.
