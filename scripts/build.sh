@@ -43,7 +43,7 @@ COURSE_TITLE="$(sed -n 's/^title: *"\(.*\)"$/\1/p' "$ROOT/livrables/scenarisatio
 # Ordre d'export et de comptage d'un chapitre : les fichiers connus dans
 # l'ordre de lecture de l'apprenant, puis tout autre .md du dossier (ordre
 # alphabétique). Les sous-dossiers (videos/, assets/) sont ignorés.
-CHAPTER_ORDER=(accueil.md README.md installation.md cours.md fil-rouge.md exercices.md cas-pratique.md qcm.md test-final.md)
+CHAPTER_ORDER=(accueil.md README.md consigne-positionnement.md installation.md cours.md fil-rouge.md exercices.md cas-pratique.md qcm.md test-final.md)
 
 # Questionnaires exportés à part, hors du docx du chapitre, en deux versions :
 # vierge et corrigé. Paires « fichier source:nom de sortie » (préfixé par NN) ;
