@@ -8,6 +8,10 @@ dans `assets/`, et le commentaire `<!-- Schéma à construire… -->` de
 `cours.md` est remplacé par l'image et sa légende :
 `![Légende](assets/nom.png)`.
 
+Les trois schémas finaux (`appel-d-outil.png`, `boucle-agent.png`,
+`pipeline-rag.png`) sont dans ce dossier depuis le 30/11/2026 et insérés dans
+`cours.md`. Ce fichier garde le code des maquettes pour les modifier.
+
 Ce fichier est un document de travail. Il n'est pas exporté (le build ignore
 `assets/`) et n'est pas livré sur Teams. C'est la seule source des trois
 schémas : on le modifie ici, pas ailleurs.
