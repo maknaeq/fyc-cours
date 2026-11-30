@@ -6,15 +6,21 @@ ce guide couvre le fond et la structure Markdown.
 ## Charte graphique
 
 Décidée le 08/09/2026 avec la page « Charte FYC », reportée dans `reference.docx`.
+Accent passé du bleu pétrole au violet foncé et police passée d'Arial à Calibri le
+29/11/2026. La structure (page de
+titre, sauts de page, numérotation) vient du filtre `scripts/docx.lua`.
 
 | Élément | Valeur |
 |---|---|
-| Police titres et corps | Arial, corps 11 pt, interligne 1,3 |
+| Police titres et corps | Calibri, corps 11 pt, interligne 1,4, aligné à gauche (jamais justifié) |
 | Police code | Consolas (présente dans Word) |
-| Titres | Noir `#111111`, gras, numérotés, niveau 1 en capitales, sans filet |
-| Accent | Bleu pétrole `#14526D` : liens, filet gauche des citations |
-| Tableaux | Bordures `#999999`, en-tête fond `#EFEFEF` en gras, lignes alternées `#F5F7F9`, texte 9 pt |
-| Page de titre | Alignée à gauche, sans bandeau |
+| Titres | Noir `#111111`, gras, numérotés, sans capitales, sans filet |
+| Accent | Violet foncé `#4B2C6F` : liens, sous-titre, filet sous le titre, filet gauche des citations et du code |
+| Tableaux | Bordures `#999999`, en-tête fond `#EFEFEF` en gras, lignes alternées `#F4F1F8`, texte 9 pt, ligne d'en-tête répétée à chaque page |
+| Page de titre | Alignée à gauche, sans bandeau ; titre 24 pt, sous-titre violet, puis la fiche du chapitre (corps du README) |
+| Code | Consolas 9 pt sur fond `#F4F1F8`, code en ligne `#3B2556` |
+| Page | A4, marges 2,5 cm ; en-tête : titre du document, sans filet ; pied : « page / total » ; rien sur la page de titre |
+| Découpage | Sommaire sur sa propre page ; dans un chapitre, chaque fichier (cours, fil rouge, exercices, QCM) commence sur une nouvelle page |
 | Logos | `charte/logos/` (à ajouter) |
 
 Pour changer une valeur : rouvrir la page Charte FYC, enregistrer, puis
