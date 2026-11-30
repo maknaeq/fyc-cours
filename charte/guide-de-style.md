@@ -12,7 +12,7 @@ titre, sauts de page, numérotation) vient du filtre `scripts/docx.lua`.
 
 | Élément | Valeur |
 |---|---|
-| Police titres et corps | Calibri, corps 11 pt, interligne 1,4, aligné à gauche (jamais justifié) |
+| Police titres et corps | Calibri, corps 11 pt, interligne 1,4 ; paragraphes de texte justifiés, titres, listes, tableaux et page de titre alignés à gauche |
 | Police code | Consolas (présente dans Word) |
 | Titres | Noir `#111111`, gras, numérotés, sans capitales, sans filet |
 | Accent | Violet foncé `#4B2C6F` : liens, sous-titre, filet gauche des citations et du code |
