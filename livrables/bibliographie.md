@@ -78,6 +78,11 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   157-173. [S2.3]
   _Plus de contexte n'est pas mieux : l'information placée au milieu d'un long
   contexte est moins bien exploitée._
+- Cormack G.V., Clarke C.L.A. et Büttcher S. (2009), _Reciprocal Rank Fusion
+  outperforms Condorcet and individual Rank Learning Methods_, SIGIR '09, ACM,
+  https://cormack.uwaterloo.ca/cormacksigir09-rrf, consulté le 30 novembre 2026. [S2.3]
+  _Fusion de deux classements par la somme de 1 / (k + rang) ; k = 60 proche de
+  l'optimum, sans que le choix soit critique._
 
 ## Injections de prompt
 
@@ -131,6 +136,12 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   le 26 novembre 2026. [S2.1, S4.2]
   _Trois racines (fonctionnalités, permissions, autonomie) et neuf mesures,
   dont « complete mediation » ; base du point sécurité de S2.1._
+- OWASP GenAI Security Project (2025), _LLM08:2025 Vector and Embedding
+  Weaknesses_, OWASP Top 10 for LLM Applications 2025,
+  https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/,
+  consulté le 30 novembre 2026. [S2.3, S4.2]
+  _Contrôles d'accès fins et partitionnement des données d'un index vectoriel,
+  conflit entre sources, empoisonnement des données._
 - Model Context Protocol (2026), _Specification, version 2026-07-28_,
   https://modelcontextprotocol.io/specification/2026-07-28, consulté le
   24 novembre 2026. [S2.1, S2.2]
@@ -245,18 +256,35 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Fowler M. (2014), _CircuitBreaker_, article en ligne (martinfowler.com),
   6 mars 2014, https://martinfowler.com/bliki/CircuitBreaker.html, consulté le
   24 novembre 2026. [S3.2]
+- Anthropic (2024), _Introducing Contextual Retrieval_, billet en ligne
+  (Anthropic), 19 septembre 2024,
+  https://www.anthropic.com/news/contextual-retrieval, consulté le 30 novembre 2026. [S2.3]
+  _Ordre de grandeur sous lequel on peut mettre toute la base de connaissances
+  dans le prompt : 200 000 tokens, environ 500 pages._
+- Husain H. et Shankar S. (2025), _Q: How should I approach evaluating my RAG
+  system?_, AI Evals FAQ, billet en ligne (hamel.dev), publié le 10 juin 2025,
+  mis à jour le 1er septembre 2026,
+  https://hamel.dev/blog/posts/evals-faq/how-should-i-approach-evaluating-my-rag-system.html,
+  consulté le 30 novembre 2026. [S2.3, S4.1]
+  _La récupération est un problème de recherche, évaluée par recall@k, precision@k
+  et MRR ; définition du recall@k._
 
 ## Frameworks et SDK
 
 - VMware / Broadcom (2026), _Spring AI Reference Documentation_, version 2.1.0
   (publiée le 20 novembre 2026), https://docs.spring.io/spring-ai/reference/,
   consulté le 24 novembre 2026 (pages _Tool Calling_ et _Tool Call Confirmation_
-  consultées le 29 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
+  consultées le 29 novembre 2026, page _PGvector_ le 30 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
 - Laravel LLC (2026), _Laravel AI SDK Documentation_ (package `laravel/ai`),
   version 1.4.2 (publiée le 24 novembre 2026 ; v1.0.0 le 23 septembre 2026,
   github.com/laravel/ai/releases), https://laravel.com/docs/ai-sdk, consulté
   le 24 novembre 2026 (sections _Tools_ et _Human Tool Approval_ consultées le
-  29 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S4.1]
+  29 novembre 2026, section _Similarity Search_ le 30 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S4.1]
+- Laravel LLC (2026), _Query Builder_ (clauses de similarité vectorielle),
+  Laravel 13.x, https://laravel.com/docs/13.x/queries#vector-similarity-clauses,
+  consulté le 30 novembre 2026. [S2.3]
+  _`whereVectorSimilarTo` : filtre par similarité cosinus et trie ; une chaîne
+  passée à la place d'un vecteur est vectorisée par le Laravel AI SDK._
 - Laravel LLC (2026), _Laravel 13 Documentation_, version 13.x (framework
   v13.44.1 au 24 novembre 2026), https://laravel.com/docs/13.x, consulté le
   24 novembre 2026 (pages citées dans les rubriques « Ressources » des chapitres
@@ -381,10 +409,22 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   _Taille de la fenêtre de contexte du modèle local et façon de la régler._
 - Ollama (2026), _Embeddings_ et _Generate embeddings_, Ollama
   Documentation, https://docs.ollama.com/capabilities/embeddings et
-  https://docs.ollama.com/api/embed, consulté le 25 novembre 2026. [S2.4]
+  https://docs.ollama.com/api/embed, consulté le 25 novembre 2026 (relu le 30 novembre 2026). [S2.3, S2.4]
   _Point d'entrée `/api/embed` (`input` en liste, un vecteur par texte dans
   `embeddings`), modèle d'exemple `embeddinggemma`, même modèle à
   l'indexation et à la recherche._
+- Google (2026), _EmbeddingGemma model card_, Google AI for Developers,
+  https://ai.google.dev/gemma/docs/embeddinggemma/model_card, consulté le 30 novembre 2026.
+  [S2.3]
+  _Préfixes recommandés : `task: search result | query:` pour la question,
+  `title: … | text:` pour le document._
+- The PostgreSQL Global Development Group (2026), _PostgreSQL 18 Documentation,
+  chapitre 12 « Full Text Search », sections 12.2 « Tables and Indexes » et 12.3
+  « Controlling Text Search »_, https://www.postgresql.org/docs/18/textsearch-tables.html
+  et https://www.postgresql.org/docs/18/textsearch-controls.html, consulté le
+  30 novembre 2026. [S2.3]
+  _Configuration par défaut du serveur, `websearch_to_tsquery` (texte non
+  guillemeté lié par `&`), `ts_rank` (fréquence des lexèmes trouvés)._
 - pgvector (2026), _pgvector: open-source vector similarity search for
   Postgres_, version 0.8.7 (publiée le 1er octobre 2026),
   https://github.com/pgvector/pgvector, consulté le 24 novembre 2026. [00.3,
