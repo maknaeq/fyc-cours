@@ -6,7 +6,7 @@
 - Mots : 549 (140 mots par minute). La voix tient en 3 min 55, le reste est le temps de dessin et un silence de trois secondes.
 - Place dans le parcours : tout début de S2.2, avant le support écrit. L'apprenant sort de S2.1 : il sait ce qu'est un appel d'outil (le modèle demande, le code vérifie et exécute), sur un seul aller-retour. La vidéo lui montre ce qui se passe quand on rappelle le modèle plusieurs fois, et pourquoi la boucle doit avoir des sorties. Le support (sections 2.2 à 2.4) reprend chaque point par écrit, le TP S2.4 lui fait écrire la boucle.
 - Ce que le spectateur doit retenir : une boucle d'agent ne s'arrête jamais par hasard. Elle sort sur une raison connue (répondu, ne sait pas, plafond atteint, attente de l'utilisateur), et c'est le code qui la choisit.
-- Source : le squelette du TP S2.4 ([xKaan/fyc-tp](https://github.com/xKaan/fyc-tp), branche `fyc-tp-s2`), `app/Application/Agent/StopReason.php` pour les quatre raisons et `NoteAgent.php` pour le plafond d'étapes. Les noms dits à voix haute sont ceux du code. Aucun chiffre ni affirmation sourcée en dehors du code n'est donné dans la vidéo.
+- Source : le squelette du TP S2.4 (archive `fyc-tp.zip` du dossier du chapitre, branche `fyc-tp-s2`), `app/Application/Agent/StopReason.php` pour les quatre raisons et `NoteAgent.php` pour le plafond d'étapes. Les noms dits à voix haute sont ceux du code. Aucun chiffre ni affirmation sourcée en dehors du code n'est donné dans la vidéo.
 
 ## Script
 

@@ -4,14 +4,14 @@
 
 Ce support couvre les séquences S1.1 et S1.2. Chaque section se termine par un
 mini-exercice : faites-le avant de lire la réponse. Le TP de la séquence S1.3
-(« un port, trois adaptateurs ») a son propre énoncé, dans le dépôt
-[xKaan/fyc-tp](https://github.com/xKaan/fyc-tp) (branche `fyc-tp-s1`, corrigé
-sur `fyc-tp-s1-correction`). Il se termine par une grille comparative de 5 minutes :
-vous remplissez la colonne « Mon code » de la
-[grille vierge](https://github.com/xKaan/fyc-tp/blob/fyc-tp-s1/grille-comparative.md),
-puis vous lisez la
-[grille remplie](https://github.com/xKaan/fyc-tp/blob/fyc-tp-s1-correction/grille-comparative.md)
-pour voir ce que le Laravel AI SDK et Spring AI imposent. L'installation de
+(« un port, trois adaptateurs ») a son propre énoncé, `TP-S1-enonce.md`, dans
+le dépôt du TP : l'archive `fyc-tp.zip`, dans le dossier de ce chapitre.
+Dézippez-la, puis placez-vous sur la branche `fyc-tp-s1` (corrigé sur
+`fyc-tp-s1-correction`). Le TP se termine par une grille comparative de
+5 minutes : vous remplissez la colonne « Mon code » de la grille vierge
+(`grille-comparative.md` sur `fyc-tp-s1`), puis vous lisez la grille remplie
+(le même fichier sur `fyc-tp-s1-correction`) pour voir ce que le Laravel AI SDK
+et Spring AI imposent. L'installation de
 l'environnement (Ollama, Docker) se fait avant, au chapitre 00.
 
 ## 1. Architectures web : les bases
@@ -479,9 +479,8 @@ réponse. Les utilisateurs recliquent. Chaque clic relance un appel qui
 échouera et peut être facturé.
 
 Ces deux premiers incidents se reproduisent sur votre machine : le dossier
-`etude/` de la branche `fyc-etude-s1-2` du dépôt
-[xKaan/fyc-tp](https://github.com/xKaan/fyc-tp/tree/fyc-etude-s1-2/etude)
-fait tourner ce contrôleur derrière nginx et huit processus PHP-FPM, face à un
+`etude/` de la branche `fyc-etude-s1-2` du dépôt du TP (l'archive
+`fyc-tp.zip`, dans le dossier de ce chapitre) fait tourner ce contrôleur derrière nginx et huit processus PHP-FPM, face à un
 faux fournisseur dont on règle la lenteur. La vidéo « Le timeout réel d'un
 appel d'IA dans un contrôleur » en montre l'exécution.
 

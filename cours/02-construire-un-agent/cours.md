@@ -3,8 +3,9 @@
 > Durée estimée : 3 h (dont 65 min de TP) · Objectifs : concevoir la boucle d'un agent (contrat d'outils, conditions d'arrêt, budget, validation humaine) et justifier quand un workflow suffit, puis construire un pipeline de récupération sur pgvector et en mesurer la qualité par le recall@5.
 
 Ce support couvre les séquences S2.1 à S2.3. Les mini-exercices sont à faire
-avant de lire la réponse. Le TP de la séquence S2.4 a son propre énoncé, dans
-le dépôt [xKaan/fyc-tp](https://github.com/xKaan/fyc-tp) (branche `fyc-tp-s2`).
+avant de lire la réponse. Le TP de la séquence S2.4 a son propre énoncé,
+`TP-S2-enonce.md`, dans le dépôt du TP : l'archive `fyc-tp.zip`, dans le
+dossier de ce chapitre (branche `fyc-tp-s2`).
 Le cas qui sert de fil rouge, NoteFlow, est présenté dans `fil-rouge.md`.
 
 ## 1. Le contrat d'outil
@@ -275,9 +276,8 @@ reste dans la requête de l'outil, comme en 1.6.
 
 Le même outil écrit trois fois (sans SDK, avec le Laravel AI SDK, avec Spring
 AI), puis l'outil qui demande une confirmation avant d'écrire, sont dans
-l'encart
-[extraits-sdk-outils.md](https://github.com/xKaan/fyc-tp/blob/fyc-tp-s2/extraits-sdk-outils.md)
-du dépôt du TP (5 min de lecture).
+l'encart `extraits-sdk-outils.md` du dépôt du TP, sur la branche `fyc-tp-s2`
+(5 min de lecture).
 
 Anthropic recommande de commencer par l'API directe, car les frameworks
 masquent les consignes et les réponses échangées, ce qui conduit souvent à de

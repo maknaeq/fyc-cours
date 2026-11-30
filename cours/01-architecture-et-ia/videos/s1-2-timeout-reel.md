@@ -6,7 +6,7 @@
 - Mots : 356 (140 mots par minute)
 - Place dans le parcours : section 2.1 du chapitre 01 (S1.2, étude de cas). L'apprenant a déjà lu « Lundi, 9 h » et « Lundi, 9 h 01 » : il connaît l'explication par écrit (le texte renvoie à cette vidéo juste après). La vidéo la lui fait **voir** et lui laisse **parier** avant. Il a fini S1.1, il connaît PHP et Laravel, il n'a encore rien vu sur l'IA.
 - Ce que le spectateur doit retenir : le délai qui coupe un appel d'IA lent n'est pas celui qu'on attend (PHP), et un utilisateur parti ne libère pas le processus. Le tableau des trois délais est dans le support (2.1) et dans le README de `etude/`.
-- Source : dépôt de l'étude de cas ([xKaan/fyc-tp](https://github.com/xKaan/fyc-tp/tree/fyc-etude-s1-2/etude), branche `fyc-etude-s1-2`, scénarios 2 et 3). Les affirmations (PHP ne compte pas l'attente réseau, délai de 30 s du client HTTP de Laravel, 60 s de nginx) sont sourcées dans la section 2.1 et dans `livrables/bibliographie.md`. La facturation d'un appel abandonné n'est volontairement pas dite dans la vidéo : le support l'explique avec la prudence qu'il faut.
+- Source : dépôt de l'étude de cas (archive `fyc-tp.zip` du dossier du chapitre, dossier `etude/`, branche `fyc-etude-s1-2`, scénarios 2 et 3). Les affirmations (PHP ne compte pas l'attente réseau, délai de 30 s du client HTTP de Laravel, 60 s de nginx) sont sourcées dans la section 2.1 et dans `livrables/bibliographie.md`. La facturation d'un appel abandonné n'est volontairement pas dite dans la vidéo : le support l'explique avec la prudence qu'il faut.
 
 ## Script
 
@@ -57,7 +57,7 @@ Donc pour résumer, on a trois délais, posés par trois couches différentes, e
 
 ## À faire au tournage
 
-- Prérequis : Docker, dépôt `xKaan/fyc-tp` sur la branche `fyc-etude-s1-2`, application démarrée (`docker compose -f etude/compose.yaml up -d --build`, puis la migration indiquée dans le README de `etude/`). Le script suppose le faux fournisseur réglé à 90 s avant la prise (première commande à l'écran).
+- Prérequis : Docker, dépôt du TP (archive `fyc-tp.zip` du dossier du chapitre) sur la branche `fyc-etude-s1-2`, application démarrée (`docker compose -f etude/compose.yaml up -d --build`, puis la migration indiquée dans le README de `etude/`). Le script suppose le faux fournisseur réglé à 90 s avant la prise (première commande à l'écran).
 - Le script n'a pas été tourné : les sorties citées (500 à 30 s, `cURL error 28`, 504 à 20 s, deux processus actifs 4 s après) viennent du README de `etude/`, à confirmer sur la première prise. Si une valeur diffère, corriger le script, pas la prise.
 - Le texte est écrit pour être dit **pendant** que les commandes tournent : pendant les attentes accélérées, continuer à parler (« alors, on attend… ») plutôt que laisser le silence. Seule vraie pause : celle du pari.
 - Relire à voix haute en chronométrant. Toute phrase où l'on bute est réécrite. Si la prise dépasse 3 min, couper la phrase sur « une minute et demie » et la phrase de récapitulatif avant les explications.
