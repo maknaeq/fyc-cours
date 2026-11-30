@@ -50,6 +50,19 @@ CHAPTER_ORDER=(accueil.md README.md consigne-positionnement.md installation.md c
 # pas de tableau associatif, bash 3.2 sur macOS.
 QUESTIONNAIRES=(positionnement.md:test-positionnement)
 
+# Fichiers gardés dans le dépôt mais retirés du docx de leur chapitre, en
+# chemin « dossier du chapitre/fichier ». Le QCM du chapitre 01 est passé
+# dans un Microsoft Forms.
+BUILD_EXCLUDE=(01-architecture-et-ia/qcm.md)
+
+excluded() {
+  local e
+  for e in "${BUILD_EXCLUDE[@]}"; do
+    [[ "$e" == "$1" ]] && return 0
+  done
+  return 1
+}
+
 questionnaire_name() {
   local q
   for q in "${QUESTIONNAIRES[@]}"; do
@@ -59,12 +72,15 @@ questionnaire_name() {
 }
 
 chapter_files() {
-  local dir="$1" f known
+  local dir="$1" f known chap
+  chap="$(basename "$dir")"
   for f in "${CHAPTER_ORDER[@]}"; do
+    excluded "$chap/$f" && continue
     [[ -f "$dir/$f" ]] && echo "$dir/$f"
   done
   for f in "$dir"/*.md; do
     [[ -f "$f" ]] || continue
+    excluded "$chap/$(basename "$f")" && continue
     known=0
     for k in "${CHAPTER_ORDER[@]}"; do [[ "$(basename "$f")" == "$k" ]] && known=1; done
     questionnaire_name "$(basename "$f")" >/dev/null && known=1
