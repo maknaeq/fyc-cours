@@ -6,8 +6,13 @@ Ce support couvre les séquences S1.1 et S1.2. Chaque section se termine par un
 mini-exercice : faites-le avant de lire la réponse. Le TP de la séquence S1.3
 (« un port, trois adaptateurs ») a son propre énoncé, dans le dépôt
 [xKaan/fyc-tp](https://github.com/xKaan/fyc-tp) (branche `fyc-tp-s1`, corrigé
-sur `fyc-tp-s1-correction`). L'installation de l'environnement (Ollama, Docker)
-se fait avant, au chapitre 00.
+sur `fyc-tp-s1-correction`). Il se termine par une grille comparative de 5 minutes :
+vous remplissez la colonne « Mon code » de la
+[grille vierge](https://github.com/xKaan/fyc-tp/blob/fyc-tp-s1/grille-comparative.md),
+puis vous lisez la
+[grille remplie](https://github.com/xKaan/fyc-tp/blob/fyc-tp-s1-correction/grille-comparative.md)
+pour voir ce que le Laravel AI SDK et Spring AI imposent. L'installation de
+l'environnement (Ollama, Docker) se fait avant, au chapitre 00.
 
 ## 1. Architectures web : les bases
 

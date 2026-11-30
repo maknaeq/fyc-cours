@@ -4,9 +4,10 @@ Quatorze questions, en deux parties. Les questions 1 à 10 vérifient que vous
 avez les pré-requis du cours : PHP orienté objet, bases de Laravel, HTTP et API
 REST, Git. Les questions 11 à 14 portent sur le contenu du cours : il est normal
 de ne pas savoir y répondre, elles servent à amorcer ce que vous allez
-apprendre. Une seule bonne réponse par question, correction automatique, aucune
-note enregistrée. Comptez dix minutes pour la première partie, deux de plus pour
-la seconde.
+apprendre. Une seule bonne réponse par question, aucune note enregistrée :
+répondez à toutes les questions, puis corrigez-vous avec le corrigé, qui
+explique chaque réponse. Comptez dix minutes pour la première partie, deux de
+plus pour la seconde.
 
 Chaque question propose « Je ne sais pas » : choisissez-la plutôt que de
 deviner. Elle compte comme une notion non acquise, ce qui est une information
@@ -272,4 +273,4 @@ réponse non acquise.
   commencer, prenez le temps de revoir les bases de PHP objet et de Laravel
   (routes, contrôleurs, Eloquent, conteneur), et de refaire un premier
   projet simple avec Git. Une ressource par question est indiquée
-  dans la rubrique « Ressources » de la fiche du chapitre 00.
+  dans la rubrique « Ressources », en fin du chapitre 0.

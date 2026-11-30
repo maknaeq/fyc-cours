@@ -107,7 +107,8 @@ donne le choix, l'alternative écartée et la raison).
 
 # Environnement nécessaire à la formation
 
-- Un IDE, Git, PHP 8.3+ et Composer, Docker pour PostgreSQL. Aucune
+- Un IDE, Git et Docker : PHP et Composer tournent dans les conteneurs des
+  TP (Laravel Sail), comme PostgreSQL. Aucune
   connaissance de Java n'est nécessaire : les extraits Spring AI se lisent,
   ils ne s'exécutent pas.
 - Une clé d'accès chez un fournisseur d'IA en ligne (lequel sera précisé dans
@@ -189,7 +190,7 @@ indicatives.
 
 | Durée | Contenu | Point d'attention | Ce que fait l'apprenant | Ressources |
 |-----|------------------------|------------------|------------------|----------|
-| 20 min | Installer PHP 8.3+, Composer, Docker avec pgvector (image dont la version est épinglée), Ollama et un petit modèle ; configurer en parallèle une clé d'accès à une IA en ligne si on en veut une | La fenêtre de contexte d'Ollama est de 4096 tokens par défaut : la régler (`OLLAMA_CONTEXT_LENGTH`). Prévoir un modèle de secours pour les machines moins puissantes | Installe, télécharge un modèle, lance un premier appel | Guide d'installation pas à pas, docker-compose pgvector |
+| 20 min | Installer Docker (PHP et Composer sont fournis par les conteneurs des TP) avec pgvector (image dont la version est épinglée), Ollama et un petit modèle ; configurer en parallèle une clé d'accès à une IA en ligne si on en veut une | La fenêtre de contexte d'Ollama est de 4096 tokens par défaut : la régler (`OLLAMA_CONTEXT_LENGTH`). Prévoir un modèle de secours pour les machines moins puissantes | Installe, télécharge un modèle, lance un premier appel | Guide d'installation pas à pas, docker-compose pgvector |
 | 10 min | Vérifier que tout est en place avec un script, un message clair par point | Un script vert est la condition d'entrée en séance 1 | Lance le script et corrige ce qui est rouge | Script de vérification, modèle de secours pour machines faibles |
 
 ## Séance 1 (135 min) : Les bases de l'architecture web, et pourquoi l'IA les bouscule
@@ -226,7 +227,7 @@ indicatives.
 |-----|------------------------|------------------|------------------|----------|
 | 12 min | Sortie structurée et schéma JSON, puis tool calling : un contrat entre l'IA et le code (nom, description, schéma) ; le modèle propose, le code décide ; les formats d'appel diffèrent d'un fournisseur à l'autre | Insister : l'IA n'exécute rien elle-même, elle demande. Moindre privilège et validation par du code | Prend des notes sur le déroulement d'un appel | Support écrit S2.1, schéma d'un appel d'outil |
 | 3 min | Encart MCP : un standard pour transporter des outils d'une application à l'autre | MCP ne remplace pas votre contrat d'outil, il le transporte. Approfondissement, non évalué | Lit | Support écrit S2.1 |
-| 15 min | Un outil entièrement écrit (interface PHP, schéma JSON, dispatch), un second à trous à compléter ; comparaison avec la méthode `tools()` du Laravel AI SDK et les annotations de Spring AI (5 min au plus) | Mettre les trois versions côte à côte sur le même outil | Complète le second outil, le teste, repère ce que le SDK ajoute | Squelette du contrat et adaptateur de tool calling, extraits SDK et Spring AI |
+| 15 min | Un outil entièrement écrit (interface PHP, schéma JSON, dispatch) ; comparaison avec la méthode `tools()` du Laravel AI SDK et les annotations de Spring AI (5 min au plus). Le second outil (`chercher_notes`) est écrit et testé au TP S2.4 | Mettre les trois versions côte à côte sur le même outil | Lit l'outil écrit, repère ses quatre temps et ce que le SDK ajoute | Squelette du contrat et adaptateur de tool calling, extraits SDK et Spring AI |
 | 10 min | Point sécurité : un outil, c'est une porte ouverte vers le code métier ; donner le minimum de droits nécessaire | Annonce la séance 4 sans trop en dire | Classe une liste d'outils et justifie ceux qu'il n'exposerait pas | Liste d'outils à classer (exercice), corrigé |
 
 ### S2.2 : Workflow ou agent ? La boucle et ses arrêts (30 min)

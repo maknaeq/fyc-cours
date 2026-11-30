@@ -30,16 +30,33 @@ PANDOC_OPTS=(
   --to docx
   --reference-doc "$REF"
   --resource-path "$ROOT"
-  --toc --toc-depth 2
-  --number-sections
+  --lua-filter "$ROOT/scripts/docx.lua"
   --metadata lang=fr-FR
+  # Sommaire (niveaux 1 et 2) écrit par le filtre, déjà rempli : celui de
+  # --toc reste vide hors de Word (aperçu Drive, Google Docs).
   --metadata toc-title="Sommaire"
 )
+
+# Intitulé du cours, en sous-titre de la page de titre des chapitres.
+COURSE_TITLE="$(sed -n 's/^title: *"\(.*\)"$/\1/p' "$ROOT/livrables/scenarisation.md" | head -1)"
 
 # Ordre d'export et de comptage d'un chapitre : les fichiers connus dans
 # l'ordre de lecture de l'apprenant, puis tout autre .md du dossier (ordre
 # alphabétique). Les sous-dossiers (videos/, assets/) sont ignorés.
-CHAPTER_ORDER=(accueil.md README.md positionnement.md installation.md cours.md fil-rouge.md exercices.md cas-pratique.md qcm.md test-final.md)
+CHAPTER_ORDER=(accueil.md README.md consigne-positionnement.md installation.md cours.md fil-rouge.md exercices.md cas-pratique.md qcm.md test-final.md)
+
+# Questionnaires exportés à part, hors du docx du chapitre, en deux versions :
+# vierge et corrigé. Paires « fichier source:nom de sortie » (préfixé par NN) ;
+# pas de tableau associatif, bash 3.2 sur macOS.
+QUESTIONNAIRES=(positionnement.md:test-positionnement)
+
+questionnaire_name() {
+  local q
+  for q in "${QUESTIONNAIRES[@]}"; do
+    [[ "${q%%:*}" == "$1" ]] && { echo "${q#*:}"; return 0; }
+  done
+  return 1
+}
 
 chapter_files() {
   local dir="$1" f known
@@ -50,9 +67,59 @@ chapter_files() {
     [[ -f "$f" ]] || continue
     known=0
     for k in "${CHAPTER_ORDER[@]}"; do [[ "$(basename "$f")" == "$k" ]] && known=1; done
+    questionnaire_name "$(basename "$f")" >/dev/null && known=1
     [[ $known -eq 0 ]] && echo "$f"
   done
   return 0
+}
+
+# Retouches que pandoc ne prend pas dans reference.docx :
+#   - pas de trait au-dessus des notes de bas de page (séparateurs vidés dans
+#     footnotes.xml) ;
+#   - tableaux sur toute la largeur du texte : pandoc calcule les colonnes
+#     pour une page plus étroite que l'A4 de la charte, on les met à l'échelle.
+postprocess() {
+  python3 - "$1" <<'PY'
+import sys, zipfile, shutil, os, re
+path = sys.argv[1]
+tmp = path + '.tmp'
+empty = '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr></w:p>'
+
+def full_width_tables(x):
+    sect = re.findall(r'<w:sectPr\b.*?</w:sectPr>', x, re.S)
+    if not sect:
+        return x
+    page = re.search(r'<w:pgSz [^>]*w:w="(\d+)"', sect[-1])
+    left = re.search(r'<w:pgMar [^>]*w:left="(\d+)"', sect[-1])
+    right = re.search(r'<w:pgMar [^>]*w:right="(\d+)"', sect[-1])
+    if not (page and left and right):
+        return x
+    text_width = int(page.group(1)) - int(left.group(1)) - int(right.group(1))
+
+    def scale(grid):
+        cols = [int(w) for w in re.findall(r'<w:gridCol w:w="(\d+)"', grid.group(0))]
+        if not cols or sum(cols) == 0:
+            return grid.group(0)
+        new = [round(w * text_width / sum(cols)) for w in cols]
+        new[-1] += text_width - sum(new)
+        return '<w:tblGrid>' + ''.join('<w:gridCol w:w="%d" />' % w for w in new) + '</w:tblGrid>'
+
+    return re.sub(r'<w:tblGrid>.*?</w:tblGrid>', scale, x, flags=re.S)
+
+with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
+    for item in zin.infolist():
+        data = zin.read(item.filename)
+        if item.filename == 'word/footnotes.xml':
+            x = data.decode('utf-8')
+            for sep in ('<w:p><w:r><w:separator /></w:r></w:p>',
+                        '<w:p><w:r><w:continuationSeparator /></w:r></w:p>'):
+                x = x.replace(sep, empty)
+            data = x.encode('utf-8')
+        elif item.filename == 'word/document.xml':
+            data = full_width_tables(data.decode('utf-8')).encode('utf-8')
+        zout.writestr(item, data)
+shutil.move(tmp, path)
+PY
 }
 
 export_file() {
@@ -60,7 +127,33 @@ export_file() {
   local name
   name="$(basename "${src%.md}")"
   echo "→ $src"
-  pandoc "${PANDOC_OPTS[@]}" "$src" -o "$OUT/$name.docx"
+  # Livrables : titres numérotés automatiquement (sauf ceux déjà numérotés à la main).
+  pandoc "${PANDOC_OPTS[@]}" --number-sections "$src" -o "$OUT/$name.docx"
+  postprocess "$OUT/$name.docx"
+}
+
+export_questionnaire() {
+  local src="$1"
+  local base prefix
+  base="$(questionnaire_name "$(basename "$src")")"
+  prefix="$(basename "$(dirname "$src")" | cut -c1-2)"
+  local meta=()
+  [[ -n "$COURSE_TITLE" ]] && meta+=(--metadata subtitle="$COURSE_TITLE")
+  echo "→ $src (vierge et corrigé)"
+  pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --metadata fyc-questionnaire=vierge \
+    "$src" -o "$OUT/$prefix-$base.docx"
+  postprocess "$OUT/$prefix-$base.docx"
+  pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --metadata fyc-questionnaire=corrige \
+    "$src" -o "$OUT/$prefix-$base-corrige.docx"
+  postprocess "$OUT/$prefix-$base-corrige.docx"
+}
+
+export_chapter_questionnaires() {
+  local dir="$1" q
+  for q in "${QUESTIONNAIRES[@]}"; do
+    [[ -f "$dir/${q%%:*}" ]] && export_questionnaire "$dir/${q%%:*}"
+  done
+  return 0
 }
 
 export_chapter() {
@@ -76,12 +169,19 @@ export_chapter() {
     return
   fi
   echo "→ $dir (${#files[@]} fichiers)"
-  pandoc "${PANDOC_OPTS[@]}" --resource-path "$dir:$ROOT" "${files[@]}" -o "$OUT/$name.docx"
+  # Chapitres : les titres sont numérotés à la main (guide de style), pas de
+  # --number-sections. Le filtre fait la page de titre à partir du README.
+  local meta=(--metadata fyc-chapitre=true)
+  [[ -n "$COURSE_TITLE" ]] && meta+=(--metadata subtitle="$COURSE_TITLE")
+  pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --resource-path "$dir:$ROOT" "${files[@]}" -o "$OUT/$name.docx"
+  postprocess "$OUT/$name.docx"
 }
 
 if [[ $# -eq 0 ]]; then
   for d in "$ROOT"/cours/*/; do
-    [[ -d "$d" ]] && export_chapter "${d%/}"
+    [[ -d "$d" ]] || continue
+    export_chapter "${d%/}"
+    export_chapter_questionnaires "${d%/}"
   done
   for f in "$ROOT"/livrables/*.md; do
     [[ -f "$f" ]] && export_file "$f"
@@ -91,6 +191,9 @@ else
     target="${target%/}"
     if [[ -d "$target" ]]; then
       export_chapter "$target"
+      export_chapter_questionnaires "$target"
+    elif [[ -f "$target" ]] && questionnaire_name "$(basename "$target")" >/dev/null; then
+      export_questionnaire "$target"
     elif [[ -f "$target" ]]; then
       export_file "$target"
     else

@@ -30,7 +30,7 @@ et Spring AI.
 
 ## Le plan
 
-Quinze heures au total, à votre rythme.
+Quinze heures au total réparties en plusieurs séances.
 
 - **Chapitre 00 (45 min)** : présentation, test de positionnement, installation.
 - **Séance 1 (2 h 15)** : les bases de l'architecture web, et pourquoi l'IA les
@@ -45,13 +45,17 @@ Quinze heures au total, à votre rythme.
 
 Il vous faut les pré-requis suivants : PHP orienté objet, bases de Laravel
 (routes, contrôleurs, Eloquent, conteneur de services), HTTP et API REST, Git.
-Le test de positionnement de ce chapitre prend une dizaine de minutes
-et n'est pas noté. La fiche du chapitre 00 donne, pour chaque question, une
-ressource de mise à niveau.
+Avant d'aller plus loin, faites le test de positionnement. Il est fourni à
+part, en deux documents : le test vierge, à remplir, puis son corrigé, qui
+explique chaque réponse. Comptez une dizaine de minutes, le test n'est pas
+noté, il est surtout là pour faire l'état des lieux. La rubrique « Ressources », en fin de chapitre, donne pour chaque
+question une ressource de mise à niveau.
 
-Ensuite, le guide d'installation vous fait mettre en place l'environnement : un
-modèle local gratuit (Ollama) suffit pour tous les TP, et une clé chez un
-fournisseur en ligne est facultative. Un script vérifie que tout fonctionne :
+Ensuite, le guide d'installation vous fait mettre en place l'environnement.
+Pour les TP, un modèle d'IA gratuit qui tourne sur votre machine suffit :
+Llama, Qwen ou tout autre modèle que votre ordinateur peut faire tourner, lancé
+avec Ollama. Vous pouvez aussi brancher une IA en ligne, comme Mistral, pour
+comparer, mais ce n'est pas obligatoire. Un script vérifie que tout fonctionne :
 c'est la condition d'entrée en séance 1.
 
 ## Comment suivre le cours
@@ -61,7 +65,7 @@ Chaque séance suit le même rythme : un support écrit et quelques vidéos cour
 
 - **Les mini-exercices.** Chaque section du support se termine par un
   mini-exercice. Répondez avant de lire la réponse, qui se trouve juste en
-  dessous.
+  dessous, afin d'aider à la compréhension.
 - **Les TP.** Chaque TP a un énoncé, un dépôt de départ et un corrigé. Essayez
   avant d'ouvrir le corrigé. Les dépôts sont cités dans la fiche de chaque
   chapitre.
@@ -71,5 +75,5 @@ Chaque séance suit le même rythme : un support écrit et quelques vidéos cour
   elle renvoie vers la documentation officielle des notions qu'on manipule sans
   les enseigner.
 - **L'évaluation.** Des questions et au moins un exercice par séance, un cas
-  pratique et un test final d'environ 40 questions en séance 5. Les corrigés
-  expliquent chaque réponse, pas seulement la bonne.
+  pratique et un test final d'environ 40 questions en séance 5, avec les
+  corrigés.
