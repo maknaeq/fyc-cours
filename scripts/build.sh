@@ -30,11 +30,14 @@ PANDOC_OPTS=(
   --to docx
   --reference-doc "$REF"
   --resource-path "$ROOT"
+  --lua-filter "$ROOT/scripts/docx.lua"
   --toc --toc-depth 2
-  --number-sections
   --metadata lang=fr-FR
   --metadata toc-title="Sommaire"
 )
+
+# Intitulé du cours, en sous-titre de la page de titre des chapitres.
+COURSE_TITLE="$(sed -n 's/^title: *"\(.*\)"$/\1/p' "$ROOT/livrables/scenarisation.md" | head -1)"
 
 # Ordre d'export et de comptage d'un chapitre : les fichiers connus dans
 # l'ordre de lecture de l'apprenant, puis tout autre .md du dossier (ordre
@@ -60,7 +63,8 @@ export_file() {
   local name
   name="$(basename "${src%.md}")"
   echo "→ $src"
-  pandoc "${PANDOC_OPTS[@]}" "$src" -o "$OUT/$name.docx"
+  # Livrables : titres numérotés automatiquement (sauf ceux déjà numérotés à la main).
+  pandoc "${PANDOC_OPTS[@]}" --number-sections "$src" -o "$OUT/$name.docx"
 }
 
 export_chapter() {
@@ -76,7 +80,11 @@ export_chapter() {
     return
   fi
   echo "→ $dir (${#files[@]} fichiers)"
-  pandoc "${PANDOC_OPTS[@]}" --resource-path "$dir:$ROOT" "${files[@]}" -o "$OUT/$name.docx"
+  # Chapitres : les titres sont numérotés à la main (guide de style), pas de
+  # --number-sections. Le filtre fait la page de titre à partir du README.
+  local meta=(--metadata fyc-chapitre=true)
+  [[ -n "$COURSE_TITLE" ]] && meta+=(--metadata subtitle="$COURSE_TITLE")
+  pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --resource-path "$dir:$ROOT" "${files[@]}" -o "$OUT/$name.docx"
 }
 
 if [[ $# -eq 0 ]]; then
