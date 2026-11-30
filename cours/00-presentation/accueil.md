@@ -51,9 +51,11 @@ explique chaque réponse. Comptez une dizaine de minutes ; le test n'est pas
 noté. La rubrique « Ressources », en fin de chapitre, donne pour chaque
 question une ressource de mise à niveau.
 
-Ensuite, le guide d'installation vous fait mettre en place l'environnement : un
-modèle local gratuit (Ollama) suffit pour tous les TP, et une clé chez un
-fournisseur en ligne est facultative. Un script vérifie que tout fonctionne :
+Ensuite, le guide d'installation vous fait mettre en place l'environnement.
+Pour les TP, un modèle d'IA gratuit qui tourne sur votre machine suffit :
+Llama, Qwen ou tout autre modèle que votre ordinateur peut faire tourner, lancé
+avec Ollama. Vous pouvez aussi brancher une IA en ligne, comme Mistral, pour
+comparer, mais ce n'est pas obligatoire. Un script vérifie que tout fonctionne :
 c'est la condition d'entrée en séance 1.
 
 ## Comment suivre le cours
@@ -74,4 +76,4 @@ Chaque séance suit le même rythme : un support écrit et quelques vidéos cour
   les enseigner.
 - **L'évaluation.** Des questions et au moins un exercice par séance, un cas
   pratique et un test final d'environ 40 questions en séance 5. Les corrigés
-  expliquent chaque réponse, pas seulement la bonne.
+  expliquent chaque réponse.

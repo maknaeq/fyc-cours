@@ -8,8 +8,12 @@ trouve dans le dossier du chapitre 0, en deux documents :
 - son corrigé, intitulé « Test de positionnement : corrigé », qui donne pour
   chaque question la bonne réponse et son explication.
 
-Répondez à toutes les questions avant d'ouvrir le corrigé, et choisissez « Je
-ne sais pas » plutôt que de deviner. Comptez une dizaine de minutes ; le test
-n'est pas noté. Si une question vous a posé problème, la rubrique
-« Ressources », en fin de chapitre, donne une ressource pour vous remettre à
-niveau.
+Le test prend une dizaine de minutes et n'est pas noté. Il sert à repérer ce
+que vous maîtrisez déjà et ce qu'il vous faut revoir.
+
+1. Répondez à toutes les questions. Si vous ne connaissez pas la réponse,
+   cochez « Je ne sais pas » au lieu de deviner : le résultat sera plus
+   fidèle.
+2. Ouvrez ensuite le corrigé et comparez vos réponses.
+3. Pour chaque question ratée, la rubrique « Ressources », à la fin de ce
+   chapitre, indique quoi lire pour vous remettre à niveau.
