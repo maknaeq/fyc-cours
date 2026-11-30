@@ -15,9 +15,9 @@ titre, sauts de page, numérotation) vient du filtre `scripts/docx.lua`.
 | Police titres et corps | Calibri, corps 11 pt, interligne 1,4, aligné à gauche (jamais justifié) |
 | Police code | Consolas (présente dans Word) |
 | Titres | Noir `#111111`, gras, numérotés, sans capitales, sans filet |
-| Accent | Violet foncé `#4B2C6F` : liens, sous-titre, filet sous le titre, filet gauche des citations et du code |
+| Accent | Violet foncé `#4B2C6F` : liens, sous-titre, filet gauche des citations et du code |
 | Tableaux | Bordures `#999999`, en-tête fond `#EFEFEF` en gras, lignes alternées `#F4F1F8`, texte 9 pt, ligne d'en-tête répétée à chaque page |
-| Page de titre | Alignée à gauche, sans bandeau ; titre 24 pt, sous-titre violet, puis la fiche du chapitre (corps du README) |
+| Page de titre | Alignée à gauche, sans bandeau ni filet, centrée verticalement ; titre 24 pt (« Chapitre 1 : … » pour un chapitre), sous-titre violet ; sommaire déjà rempli sur la page suivante |
 | Code | Consolas 9 pt sur fond `#F4F1F8`, code en ligne `#3B2556` |
 | Page | A4, marges 2,5 cm ; en-tête : titre du document, sans filet ; pied : « page / total » ; rien sur la page de titre |
 | Découpage | Sommaire sur sa propre page ; dans un chapitre, chaque fichier (cours, fil rouge, exercices, QCM) commence sur une nouvelle page |

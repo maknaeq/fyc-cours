@@ -5,10 +5,11 @@
 --     du document (page de titre) ;
 --   - un titre déjà numéroté à la main (« 1. », « 2.3 », « Chapitre 02 : »,
 --     « 02 : ») n'est pas renuméroté par --number-sections ;
---   - avec --toc, le contenu commence sur une nouvelle page après le sommaire.
+--   - avec la métadonnée toc-title, un sommaire déjà rempli (niveaux 1 et 2)
+--     sur sa propre page, puis le contenu sur une nouvelle page.
 --
 -- Export d'un chapitre (métadonnée fyc-chapitre) :
---   - le titre du README (« NN : … ») devient « Chapitre NN : … » sur la page
+--   - le titre du README (« 00 : … ») devient « Chapitre 0 : … » sur la page
 --     de titre, même si un autre fichier passe avant (accueil.md au 00) ;
 --   - la fiche de suivi du README (durée, séquences, objectifs, auteurs) n'est
 --     pas exportée ; ses sections (« Ressources ») passent en fin de
@@ -24,6 +25,44 @@ local function is_hand_numbered(text)
   return text:match('^%d+[%.%s:]') ~= nil
       or text:match('^%d+%.%d') ~= nil
       or text:match('^Chapitre%s+%d') ~= nil
+end
+
+local function xml_escape(s)
+  return (s:gsub('&', '&amp;'):gsub('<', '&lt;'):gsub('>', '&gt;'):gsub('"', '&quot;'))
+end
+
+-- Sommaire : champ TOC de Word déjà rempli avec les titres de niveaux 1 et 2.
+-- Word le met à jour à l'ouverture (numéros de page) ; l'aperçu Drive et
+-- Google Docs affichent les entrées telles quelles.
+local function toc_block(title, blocks)
+  local entries = {}
+  for _, b in ipairs(blocks) do
+    if b.t == 'Header' and b.level <= 2 then
+      entries[#entries + 1] = { level = b.level, text = pandoc.utils.stringify(b.content) }
+    end
+  end
+  if #entries == 0 then return nil end
+  local x = {
+    '<w:sdt><w:sdtPr><w:docPartObj><w:docPartGallery w:val="Table of Contents"/>'
+    .. '<w:docPartUnique/></w:docPartObj></w:sdtPr><w:sdtContent>',
+    '<w:p><w:pPr><w:pStyle w:val="TOCHeading"/></w:pPr><w:r><w:t xml:space="preserve">'
+    .. xml_escape(title) .. '</w:t></w:r></w:p>',
+  }
+  for n, e in ipairs(entries) do
+    local p = '<w:p><w:pPr><w:pStyle w:val="TOC' .. e.level .. '"/></w:pPr>'
+    if n == 1 then
+      p = p .. '<w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r>'
+        .. '<w:r><w:instrText xml:space="preserve">TOC \\o "1-2" \\h \\z \\u</w:instrText></w:r>'
+        .. '<w:r><w:fldChar w:fldCharType="separate"/></w:r>'
+    end
+    p = p .. '<w:r><w:t xml:space="preserve">' .. xml_escape(e.text) .. '</w:t></w:r>'
+    if n == #entries then
+      p = p .. '<w:r><w:fldChar w:fldCharType="end"/></w:r>'
+    end
+    x[#x + 1] = p .. '</w:p>'
+  end
+  x[#x + 1] = '</w:sdtContent></w:sdt>'
+  return pandoc.RawBlock('openxml', table.concat(x))
 end
 
 function Pandoc(doc)
@@ -51,7 +90,9 @@ function Pandoc(doc)
       if i == title_index then
         local title = pandoc.utils.stringify(b.content)
         if chapitre then
-          title = title:gsub('^(%d+)%s*:%s*', 'Chapitre %1 : ')
+          title = title:gsub('^(%d+)%s*:%s*', function(n)
+            return 'Chapitre ' .. tonumber(n) .. ' : '
+          end)
         end
         meta.title = pandoc.MetaInlines(pandoc.Inlines(title))
         blocks:remove(i)
@@ -76,9 +117,7 @@ function Pandoc(doc)
   end
 
   local out = pandoc.Blocks({})
-  if PANDOC_WRITER_OPTIONS.table_of_contents then
-    out:insert(PAGE_BREAK)
-  end
+  local toc_title = meta['toc-title'] and pandoc.utils.stringify(meta['toc-title'])
   local first_h1 = true
   for _, b in ipairs(blocks) do
     if b.t == 'Header' then
@@ -91,6 +130,13 @@ function Pandoc(doc)
       end
     end
     out:insert(b)
+  end
+  if toc_title then
+    local toc = toc_block(toc_title, out)
+    if toc then
+      out:insert(1, toc)
+      out:insert(2, PAGE_BREAK)
+    end
   end
   doc.blocks = out
   doc.meta = meta

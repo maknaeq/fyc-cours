@@ -31,8 +31,9 @@ PANDOC_OPTS=(
   --reference-doc "$REF"
   --resource-path "$ROOT"
   --lua-filter "$ROOT/scripts/docx.lua"
-  --toc --toc-depth 2
   --metadata lang=fr-FR
+  # Sommaire (niveaux 1 et 2) écrit par le filtre, déjà rempli : celui de
+  # --toc reste vide hors de Word (aperçu Drive, Google Docs).
   --metadata toc-title="Sommaire"
 )
 
@@ -58,6 +59,28 @@ chapter_files() {
   return 0
 }
 
+# Retouches que pandoc ne prend pas dans reference.docx : pas de trait
+# au-dessus des notes de bas de page (séparateurs vidés dans footnotes.xml).
+postprocess() {
+  python3 - "$1" <<'PY'
+import sys, zipfile, shutil, os
+path = sys.argv[1]
+tmp = path + '.tmp'
+empty = '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr></w:p>'
+with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
+    for item in zin.infolist():
+        data = zin.read(item.filename)
+        if item.filename == 'word/footnotes.xml':
+            x = data.decode('utf-8')
+            for sep in ('<w:p><w:r><w:separator /></w:r></w:p>',
+                        '<w:p><w:r><w:continuationSeparator /></w:r></w:p>'):
+                x = x.replace(sep, empty)
+            data = x.encode('utf-8')
+        zout.writestr(item, data)
+shutil.move(tmp, path)
+PY
+}
+
 export_file() {
   local src="$1"
   local name
@@ -65,6 +88,7 @@ export_file() {
   echo "→ $src"
   # Livrables : titres numérotés automatiquement (sauf ceux déjà numérotés à la main).
   pandoc "${PANDOC_OPTS[@]}" --number-sections "$src" -o "$OUT/$name.docx"
+  postprocess "$OUT/$name.docx"
 }
 
 export_chapter() {
@@ -85,6 +109,7 @@ export_chapter() {
   local meta=(--metadata fyc-chapitre=true)
   [[ -n "$COURSE_TITLE" ]] && meta+=(--metadata subtitle="$COURSE_TITLE")
   pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --resource-path "$dir:$ROOT" "${files[@]}" -o "$OUT/$name.docx"
+  postprocess "$OUT/$name.docx"
 }
 
 if [[ $# -eq 0 ]]; then
