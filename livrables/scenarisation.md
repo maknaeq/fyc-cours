@@ -107,7 +107,8 @@ donne le choix, l'alternative écartée et la raison).
 
 # Environnement nécessaire à la formation
 
-- Un IDE, Git, PHP 8.3+ et Composer, Docker pour PostgreSQL. Aucune
+- Un IDE, Git et Docker : PHP et Composer tournent dans les conteneurs des
+  TP (Laravel Sail), comme PostgreSQL. Aucune
   connaissance de Java n'est nécessaire : les extraits Spring AI se lisent,
   ils ne s'exécutent pas.
 - Une clé d'accès chez un fournisseur d'IA en ligne (lequel sera précisé dans
@@ -189,7 +190,7 @@ indicatives.
 
 | Durée | Contenu | Point d'attention | Ce que fait l'apprenant | Ressources |
 |-----|------------------------|------------------|------------------|----------|
-| 20 min | Installer PHP 8.3+, Composer, Docker avec pgvector (image dont la version est épinglée), Ollama et un petit modèle ; configurer en parallèle une clé d'accès à une IA en ligne si on en veut une | La fenêtre de contexte d'Ollama est de 4096 tokens par défaut : la régler (`OLLAMA_CONTEXT_LENGTH`). Prévoir un modèle de secours pour les machines moins puissantes | Installe, télécharge un modèle, lance un premier appel | Guide d'installation pas à pas, docker-compose pgvector |
+| 20 min | Installer Docker (PHP et Composer sont fournis par les conteneurs des TP) avec pgvector (image dont la version est épinglée), Ollama et un petit modèle ; configurer en parallèle une clé d'accès à une IA en ligne si on en veut une | La fenêtre de contexte d'Ollama est de 4096 tokens par défaut : la régler (`OLLAMA_CONTEXT_LENGTH`). Prévoir un modèle de secours pour les machines moins puissantes | Installe, télécharge un modèle, lance un premier appel | Guide d'installation pas à pas, docker-compose pgvector |
 | 10 min | Vérifier que tout est en place avec un script, un message clair par point | Un script vert est la condition d'entrée en séance 1 | Lance le script et corrige ce qui est rouge | Script de vérification, modèle de secours pour machines faibles |
 
 ## Séance 1 (135 min) : Les bases de l'architecture web, et pourquoi l'IA les bouscule
