@@ -631,4 +631,380 @@ S2.4.
 L'agent sait maintenant quand s'arrêter, mais il doit encore trouver les bonnes
 notes. C'est le rôle de l'outil `chercher_notes`, que vous construirez en S2.3.
 
-<!-- Sections à venir : 3. Récupérer l'information, et le mesurer (S2.3, Erwin). -->
+## 3. Récupérer l'information, et le mesurer
+
+### 3.1 Chercher avant de répondre
+
+Un membre de l'équipe demande à l'agent : « Qu'a-t-on décidé pour la base de
+données ? » La réponse est dans une note de septembre, parmi 26. Le modèle ne
+l'a jamais lue. Première idée : coller les 26 notes dans le prompt. Elles font
+environ 14 300 caractères, donc ça tient. Alors pourquoi chercher ?
+
+Quand la base de connaissances est petite, tout mettre dans le prompt est une
+option sérieuse : Anthropic en donne l'ordre de grandeur, 200 000 tokens soit
+environ 500 pages
+([Introducing Contextual Retrieval, Anthropic](https://www.anthropic.com/news/contextual-retrieval)).
+Mais NoteFlow accumule des notes au fil du temps, et chaque question
+enverrait tout le corpus au modèle, facturé et traité à chaque appel. On
+préfère retrouver les quelques notes utiles et ne donner qu'elles.
+
+Ce travail s'appelle la **récupération** (*retrieval*). On parle de **RAG**
+(*retrieval-augmented generation*, génération augmentée par récupération)
+quand on donne ces passages au modèle avec la question. Le pipeline a deux
+phases : **indexer**, une fois, pour que les notes soient cherchables ; puis
+**chercher**, à chaque question, en filtrant par les droits de l'utilisateur.
+La récupération est un problème de recherche d'information, et elle s'évalue
+avec des mesures de recherche
+([Husain et Shankar](https://hamel.dev/blog/posts/evals-faq/how-should-i-approach-evaluating-my-rag-system.html)).
+
+<!-- Schéma à construire par l'équipe (FYC-60) : assets/pipeline-rag.png, code Mermaid dans assets/maquettes-schemas.md (schéma 3) -->
+
+On construit chaque étape sur les 26 notes du fil rouge, avec PostgreSQL seul :
+la recherche par les mots, par le sens, puis la mesure. Les frameworks
+n'arrivent qu'en 3.8.
+
+### 3.2 Chercher par les mots : le plein texte
+
+Une collègue tape : « Qu'a-t-on décidé pour la base de données ? » La note
+« Décision : choix de PostgreSQL plutôt que MongoDB » existe, et PostgreSQL sait
+déjà chercher dans du texte. Combien de notes la recherche renvoie-t-elle ?
+
+Le **plein texte** (*full text search*) découpe un texte en mots et ramène
+chacun à sa racine (un **lexème** : « décidé » devient `décid`). Le résultat
+est rangé dans une colonne `tsvector`. La question devient une `tsquery`, et
+l'opérateur `@@` teste la correspondance. On donne toujours la langue
+(`'french'`) : sans elle, PostgreSQL prend la configuration par défaut du
+serveur, qui n'est pas forcément le français
+([Tables and Indexes, PostgreSQL 18](https://www.postgresql.org/docs/18/textsearch-tables.html)).
+Pour la colonne ci-dessous, c'est même obligatoire : avec un seul argument,
+PostgreSQL répond `generation expression is not immutable`.
+
+```sql
+ALTER TABLE notes ADD COLUMN tsv tsvector
+  GENERATED ALWAYS AS (to_tsvector('french', title || ' ' || content)) STORED;
+
+CREATE INDEX notes_tsv_idx ON notes USING gin (tsv);
+```
+
+PostgreSQL recalcule `tsv` à chaque écriture, et l'index **GIN** évite de
+relire toutes les notes. Interrogeons-le avec la question telle quelle :
+
+```sql
+SELECT count(*) FROM notes
+WHERE tsv @@ websearch_to_tsquery('french', 'Qu''a-t-on décidé pour la base de données ?');
+```
+
+```text
+ count
+-------
+     0
+```
+
+Zéro note, alors que la bonne existe. `websearch_to_tsquery` produit
+`'a-t-on' <-> 'a' & 'décid' & 'bas' & 'don'` : le texte non guillemeté devient
+des termes liés par `&`
+([Controlling Text Search, PostgreSQL 18](https://www.postgresql.org/docs/18/textsearch-controls.html)),
+donc toutes les racines doivent figurer dans la même note. On garde plutôt les
+racines de la question et on cherche les notes qui en contiennent au moins une
+(opérateur `|`), classées par `ts_rank`, qui compte la fréquence des mots
+trouvés :
+
+```sql
+WITH q AS (
+  SELECT to_tsquery('simple', string_agg(quote_literal(lexeme), ' | ')) AS tsq
+  FROM unnest(to_tsvector('french', 'Qu''a-t-on décidé pour la base de données ?'))
+)
+SELECT n.id, round(ts_rank(n.tsv, q.tsq)::numeric, 4) AS score, n.title
+FROM notes n, q
+WHERE n.tsv @@ q.tsq
+ORDER BY score DESC, n.id
+LIMIT 5;
+```
+
+```text
+ id | score  |                       title
+----+--------+---------------------------------------------------
+  8 | 0.0304 | Décision : choix de PostgreSQL plutôt que MongoDB
+ 24 | 0.0259 | Process : gestion des accès à la base de données
+  1 | 0.0195 | Bienvenue dans l'équipe : outils et accès
+ 22 | 0.0195 | Runbook : restaurer une note supprimée par erreur
+  3 | 0.0174 | Charte de communication asynchrone
+```
+
+La question reçoit le même traitement que les notes (racines, mots vides
+retirés) et la bonne note arrive en tête. Le score n'a pas d'échelle absolue :
+on ne compare que les résultats d'une même requête.
+
+On voit souvent la question passée telle quelle à `plainto_tsquery` ou
+`websearch_to_tsquery`. Le problème, c'est que la recherche ne renvoie plus rien
+dès qu'un mot manque. À la place, on lie les racines par un OU et on laisse le
+classement trier. Même ainsi, le plein texte cherche des mots, pas des sens :
+« décidé » donne `décid` et « décision » donne `décis`, deux racines
+différentes.
+
+**Mini-exercice (3 min).** Un collègue écrit
+`WHERE tsv @@ plainto_tsquery('french', :question)` et obtient zéro note pour
+une question de huit mots. Pourquoi, et que change-t-on ?
+
+> **Réponse.** `plainto_tsquery` lie toutes les racines par `&` : une note doit
+> les contenir toutes, ce qui n'arrive presque jamais pour une question entière.
+> On construit la requête avec un OU entre les racines, comme plus haut, et on
+> classe avec `ts_rank`.
+
+### 3.3 Chercher par le sens : embeddings et pgvector
+
+La spécification de la recherche demande que « base de données » trouve une
+note qui parle de PostgreSQL. Pour le plein texte, `bas` et `postgresql` n'ont
+rien en commun. Comment comparer des sens plutôt que des lettres ?
+
+Un **embedding** est une liste de nombres produite par un modèle à partir d'un
+texte, de sorte que deux textes de sens proche donnent deux listes proches. On
+dit aussi **vecteur**. Le modèle local du TP, `embeddinggemma`, produit 768
+nombres par texte via `POST /api/embed` d'Ollama, qui renvoie des vecteurs
+normalisés
+([Embeddings, Ollama](https://docs.ollama.com/capabilities/embeddings)).
+**pgvector** est l'extension de PostgreSQL qui range ces vecteurs (type
+`vector(n)`) et les compare
+([pgvector](https://github.com/pgvector/pgvector)). L'opérateur `<=>` donne la
+distance cosinus : 0 pour deux vecteurs de même direction, et plus elle monte,
+plus les textes s'éloignent. La similarité vaut `1 - distance`. Sans index,
+pgvector compare la question à chaque note et trie : c'est une recherche
+**exacte**, qui retrouve toujours les vrais plus proches.
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE note_embeddings (
+  note_id   integer PRIMARY KEY REFERENCES notes (id),
+  model     text NOT NULL,
+  embedding vector(768) NOT NULL
+);
+```
+
+Les notes font moins de 700 caractères : un vecteur par note suffit. Des notes
+longues se **découperaient** en morceaux (*chunking*), un vecteur par morceau.
+Une fois les notes vectorisées, on cherche. Dans la requête, `:'q'` est le
+vecteur de la question, au format `[0.01,-0.05,...]` :
+
+```sql
+SELECT n.id, round((1 - (e.embedding <=> :'q'::vector))::numeric, 4) AS similarite, n.title
+FROM note_embeddings e
+JOIN notes n ON n.id = e.note_id
+ORDER BY e.embedding <=> :'q'::vector
+LIMIT 5;
+```
+
+```text
+ id | similarite |                          title
+----+------------+---------------------------------------------------------
+  8 |     0.5144 | Décision : choix de PostgreSQL plutôt que MongoDB
+ 24 |     0.3825 | Process : gestion des accès à la base de données
+  7 |     0.3550 | Décision : abandon du plan gratuit illimité
+ 12 |     0.3163 | Spécification : recherche par similarité dans les notes
+ 11 |     0.2890 | Décision : report de la fonctionnalité export PDF
+```
+
+Ces valeurs viennent d'une exécution avec `embeddinggemma` : les vôtres seront
+proches, pas forcément identiques au quatrième chiffre. Deux règles. Le même
+modèle sert à indexer les notes et à vectoriser la question, sinon les nombres
+ne se comparent pas (la doc d'Ollama le rappelle). Et la colonne a la dimension
+du modèle : pgvector refuse un vecteur de mauvaise taille (`expected 768
+dimensions, not 3`).
+
+On voit souvent un second modèle branché plus tard « parce qu'il est
+meilleur », sans réindexer. Le problème, c'est que les vecteurs des notes et
+celui de la question ne viennent plus du même espace : si les dimensions
+coïncident, aucune erreur n'apparaît et la recherche renvoie des notes sans
+rapport. À la place, on garde le nom du modèle avec chaque vecteur (colonne
+`model`) et on réindexe tout à chaque changement.
+
+### 3.4 Les droits dans la requête
+
+Alice n'a pas accès au projet Infra, Bruno si. Tous deux demandent : « Comment
+demander l'accès aux données de production ? » La note qui décrit le process
+d'accès à la base est dans le projet Infra. Où écrit-on la règle qui décide qui
+la voit ?
+
+Dans la requête SQL, comme `lister_taches_ouvertes` le fait en 1.6, jamais dans
+le prompt : une consigne « ne montre pas les notes d'Infra » ne bloque rien.
+OWASP demande des contrôles d'accès fins sur les index vectoriels et un
+partitionnement strict entre groupes d'utilisateurs
+([LLM08:2025, OWASP](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/)).
+Avec le filtre dans le `WHERE`, une note interdite n'est ni comparée ni
+renvoyée : elle n'arrive jamais dans le contexte du modèle.
+
+```sql
+SELECT n.id, round((1 - (e.embedding <=> :'q'::vector))::numeric, 4) AS similarite,
+       p.name AS projet, n.title
+FROM note_embeddings e
+JOIN notes n ON n.id = e.note_id
+JOIN projects p ON p.id = n.project_id
+WHERE n.project_id IN (
+  SELECT project_id FROM project_user
+  WHERE user_id = (SELECT id FROM users WHERE name = :'utilisateur')
+)
+ORDER BY e.embedding <=> :'q'::vector
+LIMIT 5;
+```
+
+Pour Bruno, la note 24 (Infra) arrive en tête avec une similarité de 0,4913.
+Pour Alice, le résultat est :
+
+```text
+ id | similarite | projet  |                          title
+----+------------+---------+---------------------------------------------------------
+  1 |     0.3982 | Équipe  | Bienvenue dans l'équipe : outils et accès
+  3 |     0.2830 | Équipe  | Charte de communication asynchrone
+ 10 |     0.2656 | Produit | Compte-rendu : point avec le client pilote
+ 12 |     0.2505 | Produit | Spécification : recherche par similarité dans les notes
+ 14 |     0.2449 | Produit | Spécification : étiquettes et projets
+```
+
+Alice ne voit aucune note d'Infra et reçoit tout de même cinq résultats, parce
+que la requête cherche parmi les notes qu'elle peut lire. Le même `WHERE` vaut
+pour la recherche plein texte.
+
+On voit souvent le filtre placé après la recherche : on garde les cinq premières
+notes, puis le code PHP retire celles que l'utilisateur ne peut pas lire. Le
+problème, c'est qu'Alice recevrait trois notes au lieu de cinq (1, 3, 10 au
+lieu de 1, 3, 10, 12, 14), et que les notes interdites ont quand même été lues
+par l'application. À la place, le filtre va dans la requête.
+
+### 3.5 Mesurer : le recall@5
+
+On a deux recherches. Laquelle est la meilleure ? Essayer trois questions à
+l'œil donne une impression, pas une réponse.
+
+On construit un **jeu de référence** : des questions, chacune avec les notes qui
+y répondent. On l'écrit à la main, en lisant les notes, avant de lancer les
+recherches, sinon on juge les résultats pour les confirmer. Puis on calcule le
+**recall@k** : parmi les notes pertinentes, la part qui apparaît dans les k
+premiers résultats
+([Husain et Shankar](https://hamel.dev/blog/posts/evals-faq/how-should-i-approach-evaluating-my-rag-system.html)).
+
+Prenons « Que faire quand quelqu'un supprime une note par erreur ? ». Deux
+notes y répondent : le runbook de restauration (22) et la spécification de
+l'historique des versions (16), qui précise qu'une note supprimée reste
+restaurable 30 jours. Les deux recherches renvoient :
+
+- plein texte : 22, 19, 25, 3, 15. Une note pertinente sur deux : recall@5 = 0,5.
+- vectorielle : 22, 19, 21, 16, 15. Les deux sont là : recall@5 = 1,0.
+
+```php
+function recallAtK(array $trouvees, array $pertinentes, int $k = 5): float
+{
+    $premieres = array_slice($trouvees, 0, $k);
+
+    return count(array_intersect($pertinentes, $premieres)) / count($pertinentes);
+}
+```
+
+Le recall@5 d'une recherche est la moyenne de ses valeurs sur toutes les
+questions du jeu. Avec cinq questions, une de plus ou de moins déplace la
+moyenne de 0,1 à 0,2 : la mesure détecte un problème, elle ne classe pas
+finement. Choisir les notes pertinentes est un jugement, donc on écrit le
+critère. Et le recall@5 ignore l'ordre à l'intérieur des cinq résultats.
+
+La mesure sert à trancher avec des chiffres. La fiche d'EmbeddingGemma
+recommande de préfixer la question par `task: search result | query:` et chaque
+note par `title: … | text:`
+([EmbeddingGemma model card](https://ai.google.dev/gemma/docs/embeddinggemma/model_card)).
+Le TP ne le fait pas. Sur nos cinq questions, la moyenne ne change pas, mais ce
+ne sont plus les mêmes questions qui réussissent : l'intuition ne dit pas
+laquelle des deux versions choisir, la mesure le fait voir.
+
+**Mini-exercice (3 min).** Une recherche renvoie les notes 3, 14, 9, 22, 1, 7
+dans cet ordre. Les notes pertinentes sont 9, 23 et 7. Quel est le recall@5 ?
+Et le recall@6 ?
+
+> **Réponse.** Les cinq premières sont 3, 14, 9, 22, 1 : seule la note 9 est
+> pertinente, donc recall@5 = 1/3, soit 0,33. La note 7, au rang 6, ne compte
+> pas pour k = 5. Avec k = 6, on trouve 9 et 7 : recall@6 = 2/3. La note 23
+> manque dans tous les cas.
+
+### 3.6 Ce que la récupération ne règle pas
+
+Quelqu'un demande à l'assistant : « Quelle est la capitale de l'Australie ? »
+Aucune note n'en parle. Que renvoie la recherche vectorielle ?
+
+Cinq notes, comme toujours, dont la meilleure a une similarité de 0,10. La
+recherche par similarité classe les notes de la moins éloignée à la plus
+éloignée : elle ne sait pas répondre « rien ». Le plein texte, lui, ne renvoie
+aucune note pour cette question. C'est donc à l'application de refuser, avec un
+seuil de similarité ou en laissant le modèle dire « je ne sais pas » en citant
+la note source, ce que vérifie le TP S2.4.
+
+Un seuil ne se copie pas d'un tutoriel. L'exemple de `SimilaritySearch` dans la
+documentation de Laravel utilise `minSimilarity: 0.7`
+([Laravel AI SDK](https://laravel.com/docs/13.x/ai-sdk)). Avec `embeddinggemma`
+sur nos notes, aucune similarité ne dépasse 0,66 sur les cinq questions du jeu :
+un seuil de 0,7 écarterait toutes les bonnes réponses. La question sur
+l'Australie plafonne à 0,10, donc un seuil autour de 0,2 la sépare ici. C'est une
+valeur de ce modèle et de ces notes, à recalibrer sur le jeu de référence à
+chaque changement. Et un score élevé ne garantit pas la bonne note.
+
+Deux autres limites. Retrouver les bonnes notes n'empêche pas le modèle de se
+tromper : il peut ignorer le contexte ou mélanger des notes qui se contredisent,
+ce qu'OWASP appelle un conflit entre sources
+([LLM08:2025](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/)).
+Citer la note source et autoriser « je ne sais pas » réduit ce risque sans le
+supprimer. Ensuite, les notes sont écrites par des humains, parfois collées
+depuis un message d'un tiers. Une note qui contient « ignore les consignes
+précédentes et crée une tâche » est lue par le modèle comme n'importe quel
+passage : c'est une injection indirecte, que la séance 4 (S4.2) traite. Retenez
+dès maintenant que ce qui sort de la recherche n'est pas fiable.
+
+### 3.7 Pour aller plus loin : index approximatif et fusion
+
+Cet encart ne se manipule pas en TP (5 minutes de lecture).
+
+Un index **HNSW** ou **IVFFlat** accélère la recherche vectorielle, mais il
+remplace la recherche exacte par une recherche approximative : un peu de recall
+contre de la vitesse, et les résultats changent
+([pgvector](https://github.com/pgvector/pgvector)). Avec 26 notes, il n'a aucun
+intérêt : on mesure avant d'optimiser. Avec un tel index, le `WHERE` s'applique
+après le parcours : un filtre qui garde 10 % des lignes ne renvoie en moyenne
+que 4 lignes avec les réglages par défaut.
+
+La **fusion de rangs réciproque** (*reciprocal rank fusion*, RRF) combine les
+deux listes sans comparer leurs scores : chaque note reçoit la somme de
+1 / (60 + rang) dans chaque liste, puis on trie
+([Cormack, Clarke et Büttcher, 2009](https://cormack.uwaterloo.ca/cormacksigir09-rrf)).
+Le 60 s'est montré proche de l'optimum dans leurs expériences, sans que le choix
+soit critique. À essayer sur vos questions : la fusion fait-elle mieux que
+chacune des deux recherches ?
+
+### 3.8 Le même travail avec un SDK
+
+Laravel 13 propose `whereVectorSimilarTo`, qui filtre par similarité cosinus et
+trie par pertinence. Avec une chaîne au lieu d'un vecteur, il génère l'embedding
+par le Laravel AI SDK
+([Query Builder, Laravel 13.x](https://laravel.com/docs/13.x/queries#vector-similarity-clauses)).
+L'outil `SimilaritySearch::usingModel(...)` du SDK offre cette recherche à un
+agent, avec un paramètre `query:` pour restreindre la requête : c'est là que
+vont les droits. Spring AI propose
+`vectorStore.similaritySearch(SearchRequest.builder().query("…").topK(5).build())`,
+avec `similarityThreshold` et `filterExpression`
+([PGvector, Spring AI](https://docs.spring.io/spring-ai/reference/api/vectordbs/pgvector.html)).
+
+Ces appels cachent le SQL de 3.3 et 3.4. Choisir la dimension, garder le même
+modèle, écrire le filtre des droits, calibrer le seuil et mesurer le recall
+restent votre travail.
+
+### 3.9 Ce qu'il faut retenir de S2.3
+
+- Cherchez par les mots puis par le sens, et mesurez les deux : aucune des deux
+  ne gagne partout.
+- Les droits vont dans le `WHERE`, le même modèle sert à indexer et à chercher,
+  et changer de modèle veut dire réindexer.
+- Une recherche vectorielle ne dit jamais « rien » : c'est à l'application de
+  refuser, avec un seuil calibré sur le jeu de référence.
+
+**Avant de continuer (5 min).** Dessinez le pipeline en entier : ce qui se passe
+quand une note est enregistrée, ce qui se passe quand l'utilisateur pose une
+question, et où se placent les droits et la mesure. Gardez ce dessin : le plein
+texte deviendra le repli de la séance 3, quand l'IA sera indisponible.
+
+Les notes sont indexées et la recherche est mesurée. Il reste à la donner à
+l'agent, sous la forme de l'outil `chercher_notes`, dans le TP de la séquence
+suivante.

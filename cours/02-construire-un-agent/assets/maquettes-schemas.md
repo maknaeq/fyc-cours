@@ -96,52 +96,64 @@ flowchart TD
 ## Schéma 3 : le pipeline de récupération (§3, S2.3)
 
 - **Fichier final :** `assets/pipeline-rag.png`
-- **Où :** dans le support S2.3, à l'endroit choisi par Erwin (FYC-54). La
-  scénarisation prévoit que l'apprenant « dessine le pipeline en entier » :
-  le schéma sert de corrigé à ce dessin.
+- **Où :** section 3.1 du support S2.3, juste après la définition des deux
+  phases. La scénarisation prévoit que l'apprenant « dessine le pipeline en
+  entier » (« Avant de continuer », 3.9) : le schéma sert de corrigé à ce
+  dessin.
 - **Légende :** « Le pipeline de récupération : indexer, chercher, mesurer. »
-- **Message :** la récupération est un pipeline de données. On indexe avec le
-  même modèle d'embeddings que pour la recherche, les droits sont filtrés dans
-  le `WHERE`, et on mesure avant d'optimiser.
-- **À vérifier au dessin :** la structure est construite d'après
-  `livrables/scenarisation.md`, pas d'après le support, qui n'est pas encore
-  écrit. Elle est à valider avec Erwin (ordre des deux recherches, nombre de
-  résultats, place de la mesure) avant de dessiner.
+- **Message :** la récupération est un pipeline de données. À l'indexation, on
+  prépare deux représentations de chaque note (racines des mots, vecteur). À la
+  recherche, deux voies indépendantes que l'on compare, avec les droits dans le
+  `WHERE` des deux requêtes. On mesure avant d'optimiser.
+- **Structure alignée sur le support écrit (FYC-54, sections 3.2 à 3.5).** Les
+  deux recherches ne sont pas fusionnées : chacune donne ses cinq notes et c'est
+  la mesure qui les compare (la fusion RRF est en encart, 3.7). Seule la voie
+  vectorielle alimente `chercher_notes` en S2.4 ; le plein texte est le repli de
+  la séance 3.
+- **À vérifier au dessin :** les deux flèches « même modèle » (indexation et
+  question) ; le mot « droits » sur chacune des deux requêtes, pas sur le
+  résultat ; la flèche en pointillés vers la mesure, qui ne fait pas partie du
+  chemin d'une question.
 
 ```mermaid
 flowchart LR
-    subgraph Indexation["Indexation (une fois par note, à l'enregistrement)"]
+    subgraph Indexation["Indexation (une fois, puis à chaque modification d'une note)"]
         direction TB
-        N["26 notes du fil rouge"] --> E1["Modèle d'embeddings"]
-        E1 --> DB[("PostgreSQL + pgvector : texte, projet, vecteur")]
+        N["Les 26 notes"] --> T["Racines des mots : colonne tsvector + index GIN"]
+        N --> E1["Modèle d'embeddings"]
+        E1 --> V["Vecteur de 768 nombres + nom du modèle : colonne vector(768)"]
     end
 
-    subgraph Recherche["Recherche (à chaque appel de chercher_notes)"]
+    subgraph Recherche["Recherche (deux voies, comparées, pas fusionnées)"]
         direction TB
-        Q["Question de l'utilisateur"] --> E2["Même modèle d'embeddings"]
-        E2 --> S["Requête SQL : WHERE projet lisible par l'utilisateur, ORDER BY vecteur <=> question, LIMIT 5"]
-        Q --> L["Recherche plein texte PostgreSQL (premier essai, et repli en séance 3)"]
+        Q["Question de l'utilisateur"] --> W["Plein texte : racines de la question liées par OU, classées par ts_rank"]
+        Q --> E2["Même modèle d'embeddings"]
+        E2 --> S["Vectorielle : ORDER BY vecteur <=> question LIMIT 5"]
+        D["Dans les deux requêtes : WHERE le projet est lisible par l'utilisateur"]
+        D -.-> W
+        D -.-> S
     end
 
-    DB --> S
-    DB --> L
-    S --> R["5 notes, avec leur identifiant"]
-    L --> R
-    R --> M["Résultat de chercher_notes, renvoyé au modèle"]
+    T --> W
+    V --> S
+    W --> R1["5 notes (plein texte)"]
+    S --> R2["5 notes (vectorielle)"]
+    R2 --> M["Résultat de chercher_notes, renvoyé au modèle (S2.4)"]
 
-    subgraph Mesure["Mesure"]
+    subgraph Mesure["Mesure (hors du chemin d'une question)"]
         direction TB
-        QR["5 questions de référence et leurs notes attendues"] --> RC["recall@5 : part des notes attendues présentes dans les 5 résultats"]
+        QR["5 questions de référence et leurs notes attendues"] --> RC["recall@5 de chaque recherche, puis comparaison"]
     end
 
-    R -.-> RC
+    R1 -.-> RC
+    R2 -.-> RC
 
     classDef pres fill:#e5e7eb,stroke:#4b5563,color:#000
     classDef app fill:#dbeafe,stroke:#1d4ed8,color:#000
     classDef infra fill:#ffedd5,stroke:#c2410c,color:#000
     classDef ok fill:#dcfce7,stroke:#15803d,color:#000
     class N,Q pres
-    class S,M,QR,RC app
-    class E1,E2,DB,L infra
-    class R ok
+    class D,M,QR,RC app
+    class E1,E2,T,V,W,S infra
+    class R1,R2 ok
 ```
