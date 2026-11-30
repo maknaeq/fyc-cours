@@ -2,7 +2,7 @@
 
 Au premier TP, un appel au modèle échoue. Est-ce votre code, ou votre machine ?
 Impossible de le savoir si l'environnement n'a jamais été vérifié. Ce guide vous
-fait installer quatre choses, puis les contrôler une par une, avant la séance 1.
+fait installer quatre choses, puis les contrôle une par une, avant la séance 1.
 Comptez 30 minutes, plus le temps de téléchargement du modèle.
 
 - **Docker Desktop** : fait tourner les TP et la base de données dans des
@@ -22,11 +22,9 @@ Linux, les étapes sont les mêmes sans WSL : voir la fin de ce guide.
 ## 1. Docker Desktop
 
 Sous Windows, Docker Desktop s'appuie sur WSL 2, la couche qui fait tourner
-Linux dans Windows. Il demande Windows 10 22H2 ou Windows 11 23H2 ou plus (éditions Pro, Entreprise
-ou Éducation d'après sa page d'installation), 8 Go de RAM au moins, et la virtualisation activée dans le BIOS
+Linux dans Windows. Il demande une version à jour de Windows 10 ou de
+Windows 11, 8 Go de RAM au moins, et la virtualisation activée dans le BIOS
 ([Docker Desktop sur Windows](https://docs.docker.com/desktop/setup/install/windows-install/)).
-Windows Famille (Home) n'est pas dans cette liste : si c'est votre édition,
-signalez-le à l'équipe sur Teams avant la séance 1.
 
 1. Ouvrez PowerShell en administrateur, puis installez WSL et redémarrez :
 
@@ -80,7 +78,7 @@ BIOS (voir la page Docker Desktop ci-dessus).
 la toute première fois, comptez jusqu'à une minute, même avec une carte
 graphique, ce qui peut dépasser le délai d'attente d'une application. Après
 5 minutes sans requête, il le décharge ([FAQ Ollama](https://docs.ollama.com/faq)).
-Avant chaque TP, refaites l'appel de l'étape 4.
+Avant chaque TP, refaites un appel de test, comme au point 4 ci-dessus.
 
 ### 2.1 Régler la fenêtre de contexte
 
@@ -118,7 +116,7 @@ indique si le modèle tourne sur le GPU ou sur le processeur.
 Sans carte graphique compatible, Ollama utilise le processeur : tout marche,
 mais plus lentement, donc davantage de premiers appels qui dépassent le délai.
 Sur une machine de moins de 16 Go de RAM, prenez le modèle plus léger
-`llama3.2:1b` (1,3 Go), et dites-le aux TP dans le fichier `.env` :
+`llama3.2:1b` (1,3 Go), et renseignez-le dans le `.env` des TP :
 
 ```powershell
 ollama pull llama3.2:1b
@@ -243,11 +241,16 @@ contrôles par une seule commande, avec un message clair par point. -->
 
 ## 6. macOS et Linux
 
-Les étapes sont les mêmes, sans WSL. Sur macOS, installez Docker Desktop et
-Ollama depuis leurs pages de téléchargement. Sur Linux, installez Docker Engine
-et Ollama selon leurs pages officielles. Ce guide a été vérifié sur Windows
-uniquement : le contrôle 3 n'a pas été éprouvé sous Linux, où un service local
-n'est pas forcément joignable depuis un conteneur.
+Les étapes sont les mêmes, sans WSL :
+
+- **macOS** : installez Docker Desktop et Ollama depuis leurs pages de
+  téléchargement ;
+- **Linux** : installez Docker Engine et Ollama en suivant leurs pages
+  officielles.
+
+Sous Linux, le contrôle 3 peut échouer alors que le contrôle 2 réussit : selon
+la configuration de la machine, un conteneur ne voit pas toujours les services
+qui tournent en dehors de Docker.
 
 ## Pour aller plus loin
 

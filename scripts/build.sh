@@ -73,14 +73,39 @@ chapter_files() {
   return 0
 }
 
-# Retouches que pandoc ne prend pas dans reference.docx : pas de trait
-# au-dessus des notes de bas de page (séparateurs vidés dans footnotes.xml).
+# Retouches que pandoc ne prend pas dans reference.docx :
+#   - pas de trait au-dessus des notes de bas de page (séparateurs vidés dans
+#     footnotes.xml) ;
+#   - tableaux sur toute la largeur du texte : pandoc calcule les colonnes
+#     pour une page plus étroite que l'A4 de la charte, on les met à l'échelle.
 postprocess() {
   python3 - "$1" <<'PY'
-import sys, zipfile, shutil, os
+import sys, zipfile, shutil, os, re
 path = sys.argv[1]
 tmp = path + '.tmp'
 empty = '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr></w:p>'
+
+def full_width_tables(x):
+    sect = re.findall(r'<w:sectPr\b.*?</w:sectPr>', x, re.S)
+    if not sect:
+        return x
+    page = re.search(r'<w:pgSz [^>]*w:w="(\d+)"', sect[-1])
+    left = re.search(r'<w:pgMar [^>]*w:left="(\d+)"', sect[-1])
+    right = re.search(r'<w:pgMar [^>]*w:right="(\d+)"', sect[-1])
+    if not (page and left and right):
+        return x
+    text_width = int(page.group(1)) - int(left.group(1)) - int(right.group(1))
+
+    def scale(grid):
+        cols = [int(w) for w in re.findall(r'<w:gridCol w:w="(\d+)"', grid.group(0))]
+        if not cols or sum(cols) == 0:
+            return grid.group(0)
+        new = [round(w * text_width / sum(cols)) for w in cols]
+        new[-1] += text_width - sum(new)
+        return '<w:tblGrid>' + ''.join('<w:gridCol w:w="%d" />' % w for w in new) + '</w:tblGrid>'
+
+    return re.sub(r'<w:tblGrid>.*?</w:tblGrid>', scale, x, flags=re.S)
+
 with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
     for item in zin.infolist():
         data = zin.read(item.filename)
@@ -90,6 +115,8 @@ with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATE
                         '<w:p><w:r><w:continuationSeparator /></w:r></w:p>'):
                 x = x.replace(sep, empty)
             data = x.encode('utf-8')
+        elif item.filename == 'word/document.xml':
+            data = full_width_tables(data.decode('utf-8')).encode('utf-8')
         zout.writestr(item, data)
 shutil.move(tmp, path)
 PY
