@@ -8,6 +8,10 @@ dans `assets/`, et le commentaire `<!-- Schéma à construire… -->` de
 `cours.md` est remplacé par l'image et sa légende :
 `![Légende](assets/nom.png)`.
 
+Les trois schémas finaux (`appel-d-outil.png`, `boucle-agent.png`,
+`pipeline-rag.png`) sont dans ce dossier depuis le 30/11/2026 et insérés dans
+`cours.md`. Ce fichier garde le code des maquettes pour les modifier.
+
 Ce fichier est un document de travail. Il n'est pas exporté (le build ignore
 `assets/`) et n'est pas livré sur Teams. C'est la seule source des trois
 schémas : on le modifie ici, pas ailleurs.
@@ -93,67 +97,63 @@ flowchart TD
     class SL,D,P,E ko
 ```
 
-## Schéma 3 : le pipeline de récupération (§3, S2.3)
+## Schéma 3 : le pipeline de récupération (section 3, S2.3)
 
 - **Fichier final :** `assets/pipeline-rag.png`
-- **Où :** section 3.1 du support S2.3, juste après la définition des deux
-  phases. La scénarisation prévoit que l'apprenant « dessine le pipeline en
-  entier » (« Avant de continuer », 3.9) : le schéma sert de corrigé à ce
-  dessin.
+- **Où :** section 3.1, à la place du commentaire `<!-- Schéma à construire… -->`,
+  juste après le paragraphe qui présente les deux phases. Il sert aussi de
+  corrigé à l'exercice « Avant de continuer » de la section 3.9 (« Dessinez le
+  pipeline en entier »).
 - **Légende :** « Le pipeline de récupération : indexer, chercher, mesurer. »
-- **Message :** la récupération est un pipeline de données. À l'indexation, on
-  prépare deux représentations de chaque note (racines des mots, vecteur). À la
-  recherche, deux voies indépendantes que l'on compare, avec les droits dans le
-  `WHERE` des deux requêtes. On mesure avant d'optimiser.
-- **Structure alignée sur le support écrit (FYC-54, sections 3.2 à 3.5).** Les
-  deux recherches ne sont pas fusionnées : chacune donne ses cinq notes et c'est
-  la mesure qui les compare (la fusion RRF est en encart, 3.7). Seule la voie
-  vectorielle alimente `chercher_notes` en S2.4 ; le plein texte est le repli de
-  la séance 3.
-- **À vérifier au dessin :** les deux flèches « même modèle » (indexation et
-  question) ; le mot « droits » sur chacune des deux requêtes, pas sur le
-  résultat ; la flèche en pointillés vers la mesure, qui ne fait pas partie du
-  chemin d'une question.
+- **Message :** la récupération est un pipeline de données. On indexe avec le
+  même modèle d'embeddings que pour la recherche, les droits sont filtrés dans
+  le `WHERE`, et on mesure les deux recherches avant d'optimiser.
+- **À vérifier au dessin :** la structure suit le support S2.3 d'Erwin
+  (FYC-54), sections 3.1 à 3.5 et 3.9, et non plus seulement la scénarisation.
+  Les trois blocs sont ceux de la liste de 3.1 (indexer, chercher, mesurer) ; le
+  plein texte est dessiné parce que 3.2 le construit et que 3.9 en fait le repli
+  de la séance 3 ; chaque recherche a sa propre boîte « 5 notes » (le `LIMIT 5`), les droits
+  du `WHERE` de 3.4 sont rappelés dans le titre du bloc 2, et chaque recherche
+  est mesurée à part : le texte compare les
+  deux, il ne les fusionne pas (la fusion n'est qu'un encart en 3.7). Valeurs à garder : 26 notes, `embeddinggemma`, 768
+  dimensions (à ne pas écrire sur le schéma si Erwin change de modèle).
+- **Disposition :** les trois blocs vont de gauche à droite, chacun se lit de
+  haut en bas. Dessiné en 16 cm de large, le texte de ce rendu ferait environ
+  6 pt : au dessin, garder les mêmes boîtes mais agrandir le texte (9 pt
+  minimum) et le format.
+- **Simplifications voulues :** pas de seuil de similarité (3.6), pas d'index
+  HNSW ni de fusion de rangs (3.7). Si l'équipe veut les montrer, c'est un
+  ajout, pas une correction.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 6}}}%%
 flowchart LR
-    subgraph Indexation["Indexation (une fois, puis à chaque modification d'une note)"]
+    subgraph I["1. Indexer"]
         direction TB
-        N["Les 26 notes"] --> T["Racines des mots : colonne tsvector + index GIN"]
-        N --> E1["Modèle d'embeddings"]
-        E1 --> V["Vecteur de 768 nombres + nom du modèle : colonne vector(768)"]
+        N["Note"] --> T["Colonne<br/>tsvector"]
+        N --> E1["Modèle<br/>d'embeddings"] --> V[("Table<br/>pgvector")]
     end
-
-    subgraph Recherche["Recherche (deux voies, comparées, pas fusionnées)"]
+    subgraph S["2. Chercher (droits dans le WHERE)"]
         direction TB
-        Q["Question de l'utilisateur"] --> W["Plein texte : racines de la question liées par OU, classées par ts_rank"]
-        Q --> E2["Même modèle d'embeddings"]
-        E2 --> S["Vectorielle : ORDER BY vecteur <=> question LIMIT 5"]
-        D["Dans les deux requêtes : WHERE le projet est lisible par l'utilisateur"]
-        D -.-> W
-        D -.-> S
+        Q["Question"] --> P["Plein texte"] --> R1["5 notes"]
+        Q --> E2["Même modèle<br/>d'embeddings"] --> W["Recherche<br/>vectorielle"] --> R2["5 notes"]
     end
-
-    T --> W
-    V --> S
-    W --> R1["5 notes (plein texte)"]
-    S --> R2["5 notes (vectorielle)"]
-    R2 --> M["Résultat de chercher_notes, renvoyé au modèle (S2.4)"]
-
-    subgraph Mesure["Mesure (hors du chemin d'une question)"]
+    subgraph M["3. Mesurer"]
         direction TB
-        QR["5 questions de référence et leurs notes attendues"] --> RC["recall@5 de chaque recherche, puis comparaison"]
+        QR["Questions de<br/>référence"] --> RC["recall@5 de<br/>chaque recherche"]
     end
-
-    R1 -.-> RC
-    R2 -.-> RC
+    I -->|"index"| S
+    S -.->|"résultats"| M
 
     classDef pres fill:#e5e7eb,stroke:#4b5563,color:#000
     classDef app fill:#dbeafe,stroke:#1d4ed8,color:#000
     classDef infra fill:#ffedd5,stroke:#c2410c,color:#000
     classDef ok fill:#dcfce7,stroke:#15803d,color:#000
-    class N,Q pres
-    class D,M,QR,RC app
-    class E1,E2,T,V,W,S infra
+    class N,Q,QR pres
+    class P,W,RC app
+    class T,E1,E2,V infra
     class R1,R2 ok
+    style I fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3
+    style S fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3
+    style M fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3
 ```

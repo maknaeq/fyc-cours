@@ -1,10 +1,8 @@
 # QCM : chapitre 02
 
-Dix questions sur les séquences S2.1, S2.2 et S2.4. Une seule bonne réponse
+Douze questions sur les séquences S2.1 à S2.4. Une seule bonne réponse
 par question. Chaque question part d'une situation concrète, et l'explication
 revient sur chaque option.
-
-<!-- Suivi interne, non exporté : les 2 questions de S2.3 (recherche plein texte et vectorielle, recall@5) s'ajoutent quand le support S2.3 (FYC-54) sera écrit. Les insérer entre les questions 7 et 8, renuméroter, et mettre à jour la phrase d'introduction. -->
 
 ## Question 1
 <!-- obj: S2.1 / comprendre -->
@@ -165,6 +163,52 @@ appel au tour suivant ?
   format est attendu.
 
 ## Question 8
+<!-- obj: S2.3 / analyser -->
+
+L'équipe remplace le modèle d'embeddings par un autre, présenté comme meilleur.
+Il produit lui aussi des vecteurs de 768 nombres. On ne réindexe pas les notes.
+Que se passe-t-il ?
+
+- [ ] pgvector refuse la requête, avec une erreur
+- [ ] Les résultats sont meilleurs, car le modèle l'est
+- [x] Les résultats sont sans rapport, sans erreur
+- [ ] Les résultats restent bons, mais arrivent plus lentement
+
+**Explications :**
+
+- A : pgvector ne refuse un vecteur que si sa taille ne correspond pas à la
+  colonne. Ici les tailles sont les mêmes.
+- B : le modèle n'y est pour rien. Les vecteurs des notes viennent de l'ancien
+  modèle et celui de la question du nouveau : ils ne se comparent pas.
+- C : juste. Aucune erreur n'apparaît, parce que les dimensions coïncident.
+  Pour s'en protéger, on garde le nom du modèle avec chaque vecteur et on
+  réindexe à chaque changement (section 3.3).
+- D : les vecteurs ont la même taille, donc la comparaison coûte autant. Le
+  problème n'est pas la vitesse, c'est que les résultats ne veulent plus rien
+  dire.
+
+## Question 9
+<!-- obj: S2.3 / appliquer -->
+
+Pour une question, la recherche renvoie les notes 4, 11, 2, 30, 15, 8 dans cet
+ordre. Les notes pertinentes sont 11, 8, 30 et 5. Quel est le recall@5 ?
+
+- [ ] 0,4
+- [x] 0,5
+- [ ] 0,75
+- [ ] 1,0
+
+**Explications :**
+
+- A : 2 / 5 divise par le nombre de résultats (5). Le recall se calcule
+  par rapport aux notes pertinentes : 2 notes trouvées sur 4.
+- B : juste. Les cinq premières notes sont 4, 11, 2, 30, 15. Deux sont
+  pertinentes (11 et 30), sur quatre notes pertinentes au total : 2 / 4 = 0,5
+  (section 3.5).
+- C : ce calcul compte la note 8, qui est au rang 6. Ce serait le recall@6.
+- D : la note 5 n'est jamais renvoyée, donc le recall ne peut pas valoir 1.
+
+## Question 10
 <!-- obj: S2.4 / appliquer -->
 
 Pendant une exécution, `chercher_notes` a renvoyé les notes 8 et 12. Le modèle
@@ -183,7 +227,7 @@ répond en citant les notes 8 et 24. Que doit faire la boucle ?
 - C : juste. Le TP n'accepte une réponse que si toutes ses citations
   viennent des résultats de cette exécution (TP S2.4, étape 5).
 
-## Question 9
+## Question 11
 <!-- obj: S2.4 / analyser -->
 
 Alice demande une tâche liée à la note 31, qui existe dans le projet Infra,
@@ -202,7 +246,7 @@ pas. Quel message `creer_tache` renvoie-t-il au modèle ?
   différence suffit à faire fuiter une information.
 - C : le titre d'une note protégée est déjà une donnée protégée.
 
-## Question 10
+## Question 12
 <!-- obj: S2.4 / appliquer -->
 
 À la fin du TP, vous écrivez un cas de référence pour la question « Qu'a-t-on

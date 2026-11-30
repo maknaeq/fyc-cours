@@ -81,7 +81,7 @@ Un appel d'outil se déroule en cinq temps :
 5. Le modèle rédige sa réponse, ou demande un autre outil (c'est la boucle de
    S2.2).
 
-<!-- Schéma à construire par l'équipe (FYC-60) : assets/appel-d-outil.png, code Mermaid dans assets/maquettes-schemas.md (schéma 1) -->
+![Un appel d'outil : le modèle demande, l'application vérifie et exécute.](assets/appel-d-outil.png){width=100%}
 
 Les sections 1.3 à 1.5 reprennent ces temps un par un, avec un outil réel du
 TP.
@@ -398,7 +398,7 @@ siennes. Dans le TP, l'énumération `StopReason` en prévoit quatre :
 
 La boucle ne s'arrête jamais sans indiquer l'une de ces raisons.
 
-<!-- Schéma à construire par l'équipe (FYC-60) : assets/boucle-agent.png, code Mermaid dans assets/maquettes-schemas.md (schéma 2) -->
+![La boucle de l'agent NoteFlow et ses quatre sorties.](assets/boucle-agent.png){width=13cm}
 
 Voici à quoi ressemble la boucle, en version simplifiée. La confirmation est
 traitée en 2.4, et vous écrirez le reste à l'étape 5 du TP S2.4.
@@ -657,7 +657,7 @@ La récupération est un problème de recherche d'information, et elle s'évalue
 avec des mesures de recherche
 ([Husain et Shankar](https://hamel.dev/blog/posts/evals-faq/how-should-i-approach-evaluating-my-rag-system.html)).
 
-<!-- Schéma à construire par l'équipe (FYC-60) : assets/pipeline-rag.png, code Mermaid dans assets/maquettes-schemas.md (schéma 3) -->
+![Le pipeline de récupération : indexer, chercher, mesurer.](assets/pipeline-rag.png){width=100%}
 
 On construit chaque étape sur les 26 notes du fil rouge, avec PostgreSQL seul :
 la recherche par les mots, par le sens, puis la mesure. Les frameworks
