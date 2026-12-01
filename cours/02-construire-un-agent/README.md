@@ -4,7 +4,7 @@
 - Séquences (trame V2, `livrables/scenarisation.md`) :
   - S2.1 Le contrat d'outil (40 min) : squelette du contrat et adaptateur de tool calling dans le dépôt du TP (archive `fyc-tp.zip` du dossier du chapitre, branche `fyc-tp-s2`), encart `extraits-sdk-outils.md` (le même outil avec le Laravel AI SDK et Spring AI)
   - S2.2 Workflow ou agent ? La boucle et ses arrêts (30 min)
-  - S2.3 Récupérer l'information, et le mesurer (45 min)
+  - S2.3 Récupérer l'information, et le mesurer (45 min) : matériel dans `tp-s2-3/` (26 notes, schéma, squelette d'indexation PHP et corrigé, questions de référence et squelette de mesure, encart `extraits-sdk-recherche.md`), à lancer sur la base pgvector du chapitre 00
   - S2.4 TP : l'agent NoteFlow (65 min) : énoncé `TP-S2-enonce.md` du dépôt du TP (archive `fyc-tp.zip` du dossier du chapitre), branche `fyc-tp-s2` (dépôt de départ NoteFlow, 26 notes, squelette de l'agent, tests), modèles `journal-comportements.md` et `cas-de-reference.md` ; corrigé « état fin S2 » sur la branche `fyc-tp-s2-correction` (`TP-S2-corrige.md`, recherche par similarité sur pgvector, 5 cas de référence remplis)
 - Objectifs pédagogiques :
   - Concevoir la boucle d'un agent (contrat d'outils, conditions d'arrêt, budget, validation humaine) et justifier quand un workflow suffit (O2)

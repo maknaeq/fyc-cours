@@ -244,3 +244,121 @@ faudrait un modèle, ou la recherche par similarité de S2.3.
 questions libres dont on ne connaît pas l'ordre des étapes. Le traitement des
 comptes-rendus en arrière-plan revient en S3.1, avec les files d'attente et
 l'idempotence.
+
+## Exercice 3 : Quelle recherche choisir pour NoteFlow ?
+
+**Objectif :** comparer la recherche plein texte et la recherche vectorielle avec le recall@5, et décider avec des chiffres (sections 3.2 à 3.5).
+**Durée :** 20 min
+
+### Énoncé
+
+La spécification de la recherche (la note « Spécification : recherche par
+similarité dans les notes ») demande de comparer les deux recherches avant de
+choisir. Vous avez indexé les 26 notes (colonne `tsv` et table
+`note_embeddings`). Le jeu de référence est écrit : cinq questions, chacune avec
+les notes qui y répondent.
+
+| N° | Question | Notes pertinentes | Pourquoi |
+|---|---|---|---|
+| 1 | Qu'a-t-on décidé pour la base de données ? | 8 | La décision PostgreSQL plutôt que MongoDB |
+| 2 | Que faire quand quelqu'un supprime une note par erreur ? | 22, 16 | Le runbook de restauration, et la règle des 30 jours de l'historique des versions |
+| 3 | Quand a-t-on le droit de mettre en production ? | 9, 23 | La décision de la rétrospective, et le process de revue de code qui la reprend |
+| 4 | Comment demander l'accès aux données de production ? | 24, 1 | Le process d'accès à la base, et la note de bienvenue qui y renvoie |
+| 5 | Pourquoi les utilisateurs ne trouvent-ils pas leurs notes ? | 6, 10 | Le point hebdo (recherche dans les titres seulement) et le point client (question entière sans résultat) |
+
+Une sixième question, « Quelle est la capitale de l'Australie ? », n'a aucune
+note pertinente : elle sert à la question 3 ci-dessous. `mesure-squelette.sql`
+l'écarte du calcul.
+
+1. Générez la table des questions : `php questions.php`, puis envoyez
+   `questions.sql` à la base (même démarche que pour `embeddings.sql`).
+2. Ouvrez `mesure-squelette.sql`. Il calcule, pour chaque question, les cinq
+   premières notes de chaque recherche et le recall@5, puis la moyenne. Il
+   manque dans chacune des deux requêtes le cœur de la recherche : écrivez-le.
+3. Reportez dans un tableau le recall@5 de chaque question pour les deux
+   recherches, et la moyenne.
+
+Répondez ensuite :
+
+1. Quelle recherche choisiriez-vous pour NoteFlow sur ces chiffres ? Un écart
+   de cet ordre suffit-il pour trancher ?
+2. Pour chaque note pertinente que l'une des recherches manque, cherchez son
+   rang : est-elle absente des résultats, ou juste après la cinquième place ?
+   Qu'en concluez-vous sur la mesure ?
+3. Lancez les deux recherches sur la question 6. Que renvoie chacune ? Que
+   doit faire l'application ?
+
+### Indices
+
+1. Plein texte : reprenez la requête « OU » avec `ts_rank` de la section 3.2.
+   La question est `q.texte`.
+2. Vectoriel : reprenez la requête de la section 3.3. Le score est une
+   similarité, donc `1 - distance` : plus il est haut, mieux la note est
+   classée. La distance, elle, se trie dans l'autre sens.
+3. Commencez par une seule question (ajoutez `WHERE q.id = 1`) avant de lancer
+   les cinq.
+4. Pour la question 3, écrivez une requête plus simple que `mesure-squelette.sql` :
+   pas de recall, seulement les notes renvoyées et leur score, avec
+   `WHERE q.id = 6`.
+
+### Corrigé
+
+**Les mesures.** Avec `embeddinggemma` sur ces 26 notes, les cinq premières
+notes de chaque recherche et le recall@5 sont :
+
+| N° | Plein texte (cinq premières) | Recall@5 | Vectoriel (cinq premières) | Recall@5 |
+|---|---|---|---|---|
+| 1 | 8, 24, 1, 22, 3 | 1,00 | 8, 24, 7, 12, 11 | 1,00 |
+| 2 | 22, 19, 25, 3, 15 | 0,50 | 22, 19, 21, 16, 15 | 1,00 |
+| 3 | 22, 9, 18, 3, 14 | 0,50 | 23, 24, 3, 14, 9 | 1,00 |
+| 4 | 24, 1, 23, 2, 26 | 1,00 | 24, 1, 23, 3, 10 | 1,00 |
+| 5 | 7, 6, 12, 5, 13 | 0,50 | 21, 22, 12, 14, 15 | 0,00 |
+| Moyenne | | **0,70** | | **0,80** |
+
+Vos valeurs doivent être très proches : l'ordre des notes de score égal peut
+différer, et les similarités varient au quatrième chiffre selon la machine.
+
+**1. Le choix.** Le vectoriel gagne sur la moyenne (0,80 contre 0,70), mais
+l'écart est d'une demi-note sur une seule question. Chaque question compte deux
+notes au plus : manquer une note coûte 0,5 sur la question et 0,1 sur la
+moyenne. Cinq questions montrent qu'il y a un problème, pas qu'une recherche est
+meilleure. On remarque surtout que les deux ne se trompent pas aux mêmes
+endroits : sur la question 5, le plein texte trouve la note 6 en deuxième place
+et le vectoriel obtient 0. Une décision défendable : garder les deux, le plein
+texte étant de toute façon le repli de la séance 3, et mesurer leur fusion
+(encart 3.7) avant de trancher.
+
+**2. Les rangs.** Les notes manquées, avec leur rang dans la recherche
+complète (les 26 notes classées) :
+
+- Plein texte : la note 16 au rang 6, la note 23 au rang 9, la note 10 au
+  rang 9. Aucune n'est absente : le OU les trouve toutes, mais le classement par
+  fréquence des mots les range derrière des notes plus bavardes.
+- Vectoriel : la note 6 au rang 6, la note 10 au rang 17. La note 6 est juste
+  après la cinquième place.
+
+Le recall@5 est donc un seuil brutal : une note au rang 6 compte comme ratée,
+une note au rang 5 comme trouvée. Mesurer avec un autre k (@10) changerait le
+verdict, c'est pourquoi on annonce le k avant de lancer la mesure. La note 10
+(« la recherche ne trouve rien quand ils tapent une question entière ») est
+mal classée par les deux : le sens de la question « pourquoi ne trouvent-ils
+pas » est éloigné des mots de la note.
+
+**3. La question hors corpus.** Le plein texte ne renvoie aucune note. Le
+vectoriel en renvoie cinq, comme toujours, avec une meilleure similarité de
+0,10 (la note 8). La recherche vectorielle ne sait pas répondre « rien » : c'est
+l'application qui doit refuser, par exemple sous un seuil de similarité
+calibré sur ces mêmes questions (section 3.6), ou en laissant le modèle dire
+« je ne sais pas » en citant sa source.
+
+**Les erreurs les plus probables.**
+
+- Passer la question à `plainto_tsquery` ou `websearch_to_tsquery` : zéro note,
+  recall de 0 pour toutes les questions (section 3.2).
+- Trier le vectoriel par `score DESC` avec la distance au lieu de la
+  similarité : on obtient les notes les plus éloignées.
+- Inclure la question 6 dans la moyenne : elle n'a pas de notes pertinentes, le
+  calcul divise par zéro.
+- Retoucher la liste des notes pertinentes après avoir vu les résultats : le jeu
+  de référence ne se corrige plus une fois les recherches lancées, sinon on
+  juge pour confirmer.

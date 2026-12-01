@@ -443,3 +443,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Ollama (2026), _llama3.2_, Ollama Library, https://ollama.com/library/llama3.2,
   consulté le 26 novembre 2026. [00.3]
   _Tailles des variantes 1b (1,3 Go) et 3b (2,0 Go), prise en charge des outils._
+- Ollama (2026), _embeddinggemma_, Ollama Library,
+  https://ollama.com/library/embeddinggemma, consulté le 30 novembre 2026.
+  [00.3, S2.3]
+  _Modèle d'embeddings de 300 millions de paramètres, 622 Mo, fenêtre de 2 000
+  tokens, Ollama 0.11.10 ou plus récent._
