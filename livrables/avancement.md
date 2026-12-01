@@ -139,6 +139,7 @@ sous-titrer les trois vidéos.
 | Renvois vers la documentation dans les TP (FYC-35) | 29/11/2026 | https://github.com/maknaeq/fyc-cours/pull/46 |
 | Squelette du contrat d'outil et extraits SDK et Spring AI (FYC-50) | 29/11/2026 | https://github.com/maknaeq/fyc-cours/pull/47 |
 | Séquence S2.4 : TP « l'agent NoteFlow » (FYC-106) | 30/11/2026 | Séquence clôturée dans Linear |
+| Charte graphique : accent violet foncé, Calibri, filtre docx (FYC-23) | 30/11/2026 | https://github.com/maknaeq/fyc-cours/pull/53 |
 | Export docx : page de titre tirée du README | 30/11/2026 | https://github.com/maknaeq/fyc-cours/pull/55 |
 
 ### Timothé Geoffroy
@@ -155,9 +156,6 @@ sous-titrer les trois vidéos.
 | Grille comparative Laravel AI SDK et Spring AI, vierge et corrigée (FYC-42) | 30/11/2026 | https://github.com/maknaeq/fyc-cours/pull/54 |
 | Séquence S2.1 : le contrat d'outil (FYC-99) | 30/11/2026 | Séquence clôturée dans Linear |
 | Export docx : paragraphes justifiés | 30/11/2026 | https://github.com/maknaeq/fyc-cours/pull/57 |
-
-Charte graphique (FYC-23, assignée à Erwin dans Linear) : mergée le 30/11 par la
-PR #53, dont les commits sont de Kaan. L'attribution est à confirmer entre eux.
 
 ### Erwin Gossin
 
