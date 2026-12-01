@@ -187,16 +187,39 @@ export_chapter() {
   echo "→ $dir (${#files[@]} fichiers)"
   # Chapitres : les titres sont numérotés à la main (guide de style), pas de
   # --number-sections. Le filtre fait la page de titre à partir du README.
-  local meta=(--metadata fyc-chapitre=true)
+  # Les sections « ### Corrigé » sont retirées : elles partent dans
+  # NN-exercices-corrige.docx (export_chapter_corriges).
+  local meta=(--metadata fyc-chapitre=true --metadata fyc-corriges=retires)
   [[ -n "$COURSE_TITLE" ]] && meta+=(--metadata subtitle="$COURSE_TITLE")
   pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --resource-path "$dir:$ROOT" "${files[@]}" -o "$OUT/$name.docx"
   postprocess "$OUT/$name.docx"
+}
+
+# Corrigés des exercices, à part pour que l'apprenant ne les voie pas en
+# lisant le chapitre : les fichiers du chapitre qui ont une section
+# « ### Corrigé », avec leurs énoncés.
+export_chapter_corriges() {
+  local dir="$1"
+  local prefix files=() f
+  prefix="$(basename "$dir" | cut -c1-2)"
+  while IFS= read -r f; do
+    grep -q '^### Corrigé' "$f" && files+=("$f")
+  done < <(chapter_files "$dir")
+  [[ ${#files[@]} -eq 0 ]] && return 0
+  echo "→ $dir (corrigés des exercices)"
+  local meta=(--metadata fyc-corriges=seuls
+    --metadata title="Chapitre $((10#$prefix)) : corrigé des exercices")
+  [[ -n "$COURSE_TITLE" ]] && meta+=(--metadata subtitle="$COURSE_TITLE")
+  pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --resource-path "$dir:$ROOT" "${files[@]}" \
+    -o "$OUT/$prefix-exercices-corrige.docx"
+  postprocess "$OUT/$prefix-exercices-corrige.docx"
 }
 
 if [[ $# -eq 0 ]]; then
   for d in "$ROOT"/cours/*/; do
     [[ -d "$d" ]] || continue
     export_chapter "${d%/}"
+    export_chapter_corriges "${d%/}"
     export_chapter_questionnaires "${d%/}"
   done
   for f in "$ROOT"/livrables/*.md; do
@@ -207,6 +230,7 @@ else
     target="${target%/}"
     if [[ -d "$target" ]]; then
       export_chapter "$target"
+      export_chapter_corriges "$target"
       export_chapter_questionnaires "$target"
     elif [[ -f "$target" ]] && questionnaire_name "$(basename "$target")" >/dev/null; then
       export_questionnaire "$target"

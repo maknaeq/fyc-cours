@@ -142,6 +142,12 @@ Format d'un exercice (`exercices.md`) :
 Le corrigé explique la démarche, pas seulement le résultat, et cite les
 erreurs les plus probables.
 
+Dans le Markdown, le corrigé reste sous son exercice. À l'export, le docx du
+chapitre ne garde qu'un renvoi à sa place, et les énoncés avec leurs corrigés
+sortent dans un document à part, `NN-exercices-corrige.docx`, pour que
+l'apprenant ne voie pas la réponse en lisant. Les réponses des mini-exercices
+du support (`> **Réponse :** …`) restent dans le chapitre.
+
 Format d'une question (`qcm.md`) :
 
 ```markdown

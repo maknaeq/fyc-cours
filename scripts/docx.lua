@@ -20,6 +20,12 @@
 --     chapitre, en niveau 1 ;
 --   - chaque fichier (cours, fil rouge, exercices, QCM) commence sur une
 --     nouvelle page.
+--
+-- Corrigés des exercices (métadonnée fyc-corriges) :
+--   - « retires » (docx du chapitre) : chaque section « ### Corrigé » est
+--     remplacée par un renvoi au document de corrigés ;
+--   - « seuls » (NN-exercices-corrige.docx) : énoncés, indices et corrigés,
+--     titre donné par build.sh, titres de niveau 1 des fichiers retirés.
 
 local PAGE_BREAK = pandoc.RawBlock('openxml',
   '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr>'
@@ -111,10 +117,40 @@ local function questionnaire(blocks, mode)
   return out
 end
 
+-- Corrigés des exercices : une section commence au titre de niveau 3
+-- « Corrigé » et va jusqu'au titre suivant de niveau 3 ou moins.
+local function is_corrige(b)
+  return b.t == 'Header' and b.level == 3
+      and pandoc.utils.stringify(b.content):match('^Corrigé') ~= nil
+end
+
+local function corriges(blocks, mode)
+  local out = pandoc.Blocks({})
+  local skipping = false
+  for _, b in ipairs(blocks) do
+    if skipping and b.t == 'Header' and b.level <= 3 then
+      skipping = false
+    end
+    if mode == 'retires' and is_corrige(b) then
+      skipping = true
+      out:insert(pandoc.Para({ pandoc.Emph(pandoc.Inlines(
+        'Le corrigé de cet exercice est dans un document à part.')) }))
+    elseif mode == 'seuls' and b.t == 'Header' and b.level == 1 then
+      -- Le titre du document vient de build.sh.
+    elseif not skipping then
+      out:insert(b)
+    end
+  end
+  return out
+end
+
 function Pandoc(doc)
   local meta, blocks = doc.meta, doc.blocks
   if meta['fyc-questionnaire'] then
     blocks = questionnaire(blocks, pandoc.utils.stringify(meta['fyc-questionnaire']))
+  end
+  if meta['fyc-corriges'] then
+    blocks = corriges(blocks, pandoc.utils.stringify(meta['fyc-corriges']))
   end
   local chapitre = meta['fyc-chapitre'] ~= nil
 
