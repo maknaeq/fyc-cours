@@ -51,9 +51,9 @@ CHAPTER_ORDER=(accueil.md README.md consigne-positionnement.md installation.md c
 QUESTIONNAIRES=(positionnement.md:test-positionnement)
 
 # Fichiers gardés dans le dépôt mais retirés du docx de leur chapitre, en
-# chemin « dossier du chapitre/fichier ». Le QCM du chapitre 01 est passé
-# dans un Microsoft Forms.
-BUILD_EXCLUDE=(01-architecture-et-ia/qcm.md)
+# chemin « dossier du chapitre/fichier ». Les QCM des chapitres 01 et 02 sont
+# passés dans un Microsoft Forms.
+BUILD_EXCLUDE=(01-architecture-et-ia/qcm.md 02-construire-un-agent/qcm.md)
 
 excluded() {
   local e
