@@ -67,6 +67,41 @@ Répartition des séquences à la mise en place de la règle (minutes apprenant)
 Quentin porte en plus l'avancement, les relectures, les scripts et le montage
 des vidéos ; les autres membres tournent les vidéos de leurs séquences.
 
+# Séance 3 : 02/12/2026
+
+**Attendu :** chapitres 00, 01 et 02 complets sur Teams (50 %).
+
+## Questions à poser au mentor
+
+Trois contraintes du document de présentation du projet
+(`ressources/presentation-projet-fyc-26-27.pdf`) se lisent de plusieurs façons,
+et la réponse décide de ce que nous coupons ou écrivons ensuite.
+
+**1. Les 30 pages.** Le document demande « l'équivalent de 30 pages écrites
+(1 page = 4 000 signes), 20 % autorisé sur illustrations, codes » (diapo 19).
+
+- Les 30 pages sont-elles un plafond ou un ordre de grandeur ? Au 30/11, le
+  support écrit des chapitres 00 à 02 fait environ 39 pages (mesure de
+  `scripts/stats.sh`) et les chapitres 03 à 05 ne sont pas écrits. Si c'est un
+  plafond, nous coupons. Sinon, de combien peut-on dépasser ?
+- Le code des TP et des dépôts, et les encadrés de code dans le support,
+  comptent-ils dans les 30 pages, ou dans les 20 % ?
+
+**2. Le tiers écrit et le tiers vidéo.** Le document dit « minimum 1/3 écrit,
+1/3 vidéo » (diapo 17).
+
+- Le tiers de quoi : de la durée apprenant, du nombre de supports, ou du volume
+  produit ? Le même document demande environ 1 h 30 de vidéo (diapo 18) pour
+  10 à 15 h de cours, soit 10 % de la durée. Si le tiers se mesure en durée,
+  les deux consignes se contredisent. Quelle lecture retenez-vous ?
+
+**3. Le 50 % de la séance 3.** Nous avons compris « chapitres 00, 01 et 02
+complets sur Teams (50 %) ».
+
+- Ces trois chapitres représentent 360 minutes sur 900, soit 40 % de la durée
+  apprenant. Le 50 % se compte-t-il en durée apprenant, en nombre de chapitres
+  ou en nombre de séquences ?
+
 # Séance 2 : 09/09/2026
 
 **Attendu :** scénarisation finale, vidéo de présentation, bibliographie, 20 % des supports.
