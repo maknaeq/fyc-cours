@@ -60,15 +60,23 @@ BIOS (voir la page Docker Desktop ci-dessus).
    ```
 
    ([llama3.2, Ollama](https://ollama.com/library/llama3.2))
-3. Vérifiez que l'API répond. Dans PowerShell, écrivez `curl.exe` et non
+3. Téléchargez aussi le modèle d'_embeddings_, que la séance 2 utilise pour
+   chercher dans les notes (0,6 Go, Ollama 0.11.10 ou plus récent) :
+
+   ```powershell
+   ollama pull embeddinggemma
+   ```
+
+   ([embeddinggemma, Ollama](https://ollama.com/library/embeddinggemma))
+4. Vérifiez que l'API répond. Dans PowerShell, écrivez `curl.exe` et non
    `curl`, qui y désigne une autre commande :
 
    ```powershell
    curl.exe http://localhost:11434/api/tags
    ```
 
-   La réponse est du JSON qui liste `llama3.2:3b`.
-4. Faites un premier appel, qui charge le modèle en mémoire :
+   La réponse est du JSON qui liste `llama3.2:3b` et `embeddinggemma`.
+5. Faites un premier appel, qui charge le modèle en mémoire :
 
    ```powershell
    ollama run llama3.2:3b "Dis bonjour en une phrase."
@@ -215,7 +223,7 @@ notes de test. Sans clé, tous les TP restent faisables avec Ollama.
 Quatre contrôles, un par brique. Chacun doit réussir avant la séance 1.
 
 1. **Docker** : `docker run --rm hello-world` affiche le message de bienvenue.
-2. **Ollama** : `curl.exe http://localhost:11434/api/tags` liste votre modèle.
+2. **Ollama** : `curl.exe http://localhost:11434/api/tags` liste vos deux modèles.
 3. **Ollama vu depuis un conteneur**, le chemin qu'empruntera l'application des TP :
 
    ```powershell
