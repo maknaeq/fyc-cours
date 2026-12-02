@@ -170,21 +170,33 @@ sous-titrer les trois vidéos.
 
 ## Avancement du cours
 
-**17 %** au 02/12/2026 (13 % au 30/11) : 2 h 30 de séquences terminées sur 15 h 00 de durée
-apprenant (calcul de `scripts/avancement.py` sur un export Linear de 123
-issues). Une séquence ne compte que lorsque toutes ses ressources (support,
-exercice, vidéo, schéma, dépôt) sont terminées.
+Deux chiffres, sur 15 h 00 de durée apprenant (`scripts/avancement.py`, export
+Linear du 02/12/2026) :
 
-| Chapitre | Terminé | Total |
-|---|---:|---:|
-| 00 Présentation | 0 h 15 | 0 h 45 |
-| 01 Architecture et IA | 0 h 00 | 2 h 15 |
-| 02 Construire un agent | 2 h 15 | 3 h 00 |
-| 03 à 05 | 0 h 00 | 9 h 00 |
+- **Séquences terminées : 17 %** (2 h 30, 13 % au 30/11). Une séquence ne compte
+  que lorsque toutes ses ressources (support, exercice, QCM, dépôt, vidéo) sont
+  terminées. C'est le chiffre strict.
+- **Prêt hors vidéos : 31 %** (4 h 35). Une séquence compte dès que tout ce qui
+  n'est pas une vidéo est terminé. Il montre ce qui est écrit et codé quand les
+  vidéos restent à tourner.
+
+| Chapitre | Terminé | Prêt hors vidéos | Total |
+|---|---:|---:|---:|
+| 00 Présentation | 0 h 15 | 0 h 15 | 0 h 45 |
+| 01 Architecture et IA | 0 h 00 | 1 h 20 | 2 h 15 |
+| 02 Construire un agent | 2 h 15 | 3 h 00 | 3 h 00 |
+| 03 à 05 | 0 h 00 | 0 h 00 | 9 h 00 |
 
 Les chapitres 00 à 02 représentent 6 h 00 sur 15 h 00, soit 40 % de la durée
-apprenant (voir la question 3). Presque tout le texte de ces trois chapitres
-est écrit et mergé. Le chapitre 02 avance : S2.1, S2.2 et S2.4 sont terminées, il ne reste que la vidéo de S2.3. Ce qui retarde le pourcentage, ce sont les vidéos du chapitre 01 (S1.1, S1.2, S1.3, aucune tournée) et le support de S1.3, pas l'écrit.
+apprenant (voir la question 3). Sur ces trois chapitres, 4 h 35 sur 6 h 00 sont
+prêts hors vidéos. Il manque, hors vidéos, deux éléments :
+
+- le support de S1.3 (IA en ligne ou en local, 55 min de séquence) et la
+  relecture de son QCM ;
+- le script de vérification de l'environnement (00.3, 30 min de séquence).
+
+Les cinq vidéos restantes des chapitres 00 à 02 (S1.1 ×2, S1.2, S1.3, S2.3) ont
+leur script ; aucune n'est tournée. Le chapitre 02 est complet à une vidéo près.
 
 ## Tâches en cours au 02/12/2026
 
