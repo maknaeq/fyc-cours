@@ -420,11 +420,14 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   `title: … | text:` pour le document._
 - The PostgreSQL Global Development Group (2026), _PostgreSQL 18 Documentation,
   chapitre 12 « Full Text Search », sections 12.2 « Tables and Indexes » et 12.3
-  « Controlling Text Search »_, https://www.postgresql.org/docs/18/textsearch-tables.html
-  et https://www.postgresql.org/docs/18/textsearch-controls.html, consulté le
-  30 novembre 2026. [S2.3]
+  « Controlling Text Search », et section 19.7.1 « Planner Method
+  Configuration »_, https://www.postgresql.org/docs/18/textsearch-tables.html,
+  https://www.postgresql.org/docs/18/textsearch-controls.html et
+  https://www.postgresql.org/docs/18/runtime-config-query.html, consulté le
+  30 novembre 2026 (section 19.7.1 le 2 décembre 2026). [S2.3]
   _Configuration par défaut du serveur, `websearch_to_tsquery` (texte non
-  guillemeté lié par `&`), `ts_rank` (fréquence des lexèmes trouvés)._
+  guillemeté lié par `&`), `ts_rank` (fréquence des lexèmes trouvés),
+  `enable_seqscan` (décourage le parcours séquentiel sans l'interdire)._
 - pgvector (2026), _pgvector: open-source vector similarity search for
   Postgres_, version 0.8.7 (publiée le 1er octobre 2026),
   https://github.com/pgvector/pgvector, consulté le 24 novembre 2026. [00.3,
