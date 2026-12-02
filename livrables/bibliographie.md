@@ -443,6 +443,20 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   _Pilote NVIDIA minimal, variables d'environnement sous Windows, déchargement
   après 5 minutes, contexte de 4 096 tokens (4 k sous 24 Go de VRAM) et
   `OLLAMA_CONTEXT_LENGTH`._
+- Ollama (2026), _List models_, _List running models_ et _Get version_, Ollama
+  Documentation, https://docs.ollama.com/api/tags, https://docs.ollama.com/api/ps
+  et https://docs.ollama.com/api-reference/get-version, consulté le 2 décembre 2026. [00.3]
+  _Champs lus par le script de vérification : `models`, `size`, `size_vram`,
+  `context_length`._
+- Microsoft (2026), _about_Execution_Policies_, PowerShell Documentation,
+  https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies,
+  consulté le 2 décembre 2026 (page mise à jour le 31 août 2026). [00.3]
+  _Stratégies d'exécution : `Restricted` par défaut sur Windows client quand rien
+  n'est défini, `Bypass` limité à une session._
+- Mistral AI (2026), _Models_, Mistral Documentation,
+  https://docs.mistral.ai/api/endpoint/models, consulté le 2 décembre 2026. [00.3]
+  _`GET /v1/models` avec un en-tête `Authorization: Bearer`, utilisé pour tester
+  une clé._
 - Ollama (2026), _llama3.2_, Ollama Library, https://ollama.com/library/llama3.2,
   consulté le 26 novembre 2026. [00.3]
   _Tailles des variantes 1b (1,3 Go) et 3b (2,0 Go), prise en charge des outils._
