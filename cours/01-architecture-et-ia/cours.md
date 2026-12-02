@@ -401,7 +401,7 @@ brancher diffèrent.
 **Les dépôts d'exemple.** La démo s'appuie sur un même besoin métier, un petit
 gestionnaire de notes en Markdown (arborescence, étiquettes, corbeille), codé
 deux fois avec les mêmes couches. Les deux dépôts sont livrés en archive, dans
-le sous-dossier `depots-exemple` du dossier de ce chapitre :
+le sous-dossier `1.4-depots-exemple` du dossier de ce chapitre :
 
 - `notion-lite-laravel.zip` : la version de référence, à lancer et à explorer.
 - `notion-lite-spring.zip` : la même chose en Spring Boot, à lire seulement.
