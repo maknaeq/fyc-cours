@@ -1,4 +1,4 @@
-# Exercices : chapitre 02
+# Exercices
 
 ## Exercice 1 : Quels outils exposer à l'agent ?
 

@@ -1,4 +1,4 @@
-# Exercices : chapitre 03
+# Exercices
 
 ## Exercice 1 : Titre
 
