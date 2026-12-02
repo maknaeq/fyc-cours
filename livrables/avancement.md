@@ -81,8 +81,8 @@ et la réponse décide de ce que nous coupons ou écrivons ensuite.
 (1 page = 4 000 signes), 20 % autorisé sur illustrations, codes » (diapo 19).
 
 - Les 30 pages sont-elles un plafond ou un ordre de grandeur ? Au 30/11, le
-  support écrit des chapitres 00 à 02 fait environ 39 pages (mesure de
-  `scripts/stats.sh`) et les chapitres 03 à 05 ne sont pas écrits. Si c'est un
+  support écrit des chapitres 00 à 02 fait environ 41 pages (mesure de
+  `scripts/stats.sh`, 40,8 au 02/12) et les chapitres 03 à 05 ne sont pas écrits. Si c'est un
   plafond, nous coupons. Sinon, de combien peut-on dépasser ?
 - Le code des TP et des dépôts, et les encadrés de code dans le support,
   comptent-ils dans les 30 pages, ou dans les 20 % ?
@@ -104,7 +104,7 @@ complets sur Teams (50 %) ».
 
 ## Tâches terminées depuis la séance 2
 
-Photo au 30/11/2026, depuis Linear et les PR mergées. « Terminé » veut dire
+Mise à jour le 02/12/2026 à midi (première version du 30/11), depuis Linear et les PR mergées. « Terminé » veut dire
 mergé sur `main` ; la relecture croisée par un autre membre (FYC-62) vient
 après et peut encore demander des corrections.
 
@@ -137,6 +137,7 @@ sous-titrer les trois vidéos.
 | Dépôt de départ du TP S2.4, fiche pas à pas (FYC-57) | 25/11/2026 | https://github.com/maknaeq/fyc-cours/pull/28, https://github.com/maknaeq/fyc-cours/pull/29 |
 | Corrigé du TP S2.4 : fil rouge à l'état de fin de séance 2 (FYC-58) | 29/11/2026 | https://github.com/maknaeq/fyc-cours/pull/30 |
 | Renvois vers la documentation dans les TP (FYC-35) | 29/11/2026 | https://github.com/maknaeq/fyc-cours/pull/46 |
+| Script de la vidéo S1.3 : un port, deux fournisseurs (FYC-48, script seulement) | 02/12/2026 | https://github.com/maknaeq/fyc-cours/pull/66 |
 | Squelette du contrat d'outil et extraits SDK et Spring AI (FYC-50) | 29/11/2026 | https://github.com/maknaeq/fyc-cours/pull/47 |
 | Séquence S2.4 : TP « l'agent NoteFlow » (FYC-106) | 30/11/2026 | Séquence clôturée dans Linear |
 | Charte graphique : accent violet foncé, Calibri, filtre docx (FYC-23) | 30/11/2026 | https://github.com/maknaeq/fyc-cours/pull/53 |
@@ -151,10 +152,11 @@ sous-titrer les trois vidéos.
 | Exercice S2.1 : classer une liste d'outils, avec corrigé (FYC-51) | 27/11/2026 | https://github.com/maknaeq/fyc-cours/pull/44 |
 | Support écrit S2.2 : workflow ou agent, boucle, conditions d'arrêt (FYC-52) | 29/11/2026 | https://github.com/maknaeq/fyc-cours/pull/48 |
 | Étude de cas S2.2 : une tâche en trois étapes, avec corrigé (FYC-53) | 29/11/2026 | https://github.com/maknaeq/fyc-cours/pull/49 |
-| Script de la vidéo S2.2 : la boucle d'agent dessinée pas à pas (FYC-119) | 29/11/2026 | https://github.com/maknaeq/fyc-cours/pull/50 |
+| Vidéo S2.2 : la boucle d'agent dessinée pas à pas, script, tournage, montage et sous-titres (FYC-119) | 02/12/2026 | https://github.com/maknaeq/fyc-cours/pull/50 (script), vidéo montée |
 | QCM du chapitre 02 (S2.1, S2.2, S2.3, S2.4) (FYC-59) et maquettes des trois schémas (FYC-60) | 29 et 30/11/2026 | https://github.com/maknaeq/fyc-cours/pull/51, https://github.com/maknaeq/fyc-cours/pull/52, https://github.com/maknaeq/fyc-cours/pull/58 |
 | Grille comparative Laravel AI SDK et Spring AI, vierge et corrigée (FYC-42) | 30/11/2026 | https://github.com/maknaeq/fyc-cours/pull/54 |
 | Séquence S2.1 : le contrat d'outil (FYC-99) | 30/11/2026 | Séquence clôturée dans Linear |
+| Séquence S2.2 : workflow ou agent (FYC-104) | 02/12/2026 | Séquence clôturée dans Linear |
 | Export docx : paragraphes justifiés | 30/11/2026 | https://github.com/maknaeq/fyc-cours/pull/57 |
 
 ### Erwin Gossin
@@ -163,10 +165,12 @@ sous-titrer les trois vidéos.
 |-------|------------|--------|
 | Guide d'installation de l'environnement : Docker, Ollama, pgvector (FYC-29) | 30/11/2026 | https://github.com/maknaeq/fyc-cours/pull/43 |
 | Support écrit S2.3 : récupérer l'information, plein texte puis vecteurs (FYC-54) | 30/11/2026 | https://github.com/maknaeq/fyc-cours/pull/56 |
+| Matériel du TP S2.3 : jeu de 26 notes, squelette d'indexation pgvector, questions de référence et exercice de calcul du recall (FYC-55, FYC-56) | 01/12/2026 | https://github.com/maknaeq/fyc-cours/pull/61 |
+| Script de la vidéo S2.3 : pgvector et mesure du recall (FYC-120, script seulement) | 02/12/2026 | https://github.com/maknaeq/fyc-cours/pull/65 |
 
 ## Avancement du cours
 
-**13 %** au 30/11/2026 : 2 h 00 de séquences terminées sur 15 h 00 de durée
+**17 %** au 02/12/2026 (13 % au 30/11) : 2 h 30 de séquences terminées sur 15 h 00 de durée
 apprenant (calcul de `scripts/avancement.py` sur un export Linear de 123
 issues). Une séquence ne compte que lorsque toutes ses ressources (support,
 exercice, vidéo, schéma, dépôt) sont terminées.
@@ -175,28 +179,26 @@ exercice, vidéo, schéma, dépôt) sont terminées.
 |---|---:|---:|
 | 00 Présentation | 0 h 15 | 0 h 45 |
 | 01 Architecture et IA | 0 h 00 | 2 h 15 |
-| 02 Construire un agent | 1 h 45 | 3 h 00 |
+| 02 Construire un agent | 2 h 15 | 3 h 00 |
 | 03 à 05 | 0 h 00 | 9 h 00 |
 
 Les chapitres 00 à 02 représentent 6 h 00 sur 15 h 00, soit 40 % de la durée
 apprenant (voir la question 3). Presque tout le texte de ces trois chapitres
-est écrit et mergé. Ce qui retarde le pourcentage, ce sont les vidéos (S1.1, S1.2, S1.3,
-S2.2), le support de S1.3 et le matériel de TP de S2.3, pas l'écrit.
+est écrit et mergé. Le chapitre 02 avance : S2.1, S2.2 et S2.4 sont terminées, il ne reste que la vidéo de S2.3. Ce qui retarde le pourcentage, ce sont les vidéos du chapitre 01 (S1.1, S1.2, S1.3, aucune tournée) et le support de S1.3, pas l'écrit.
 
-## Tâches en cours au 30/11/2026
+## Tâches en cours au 02/12/2026
 
 | Tâche | Responsable | Échéance | État |
 |-------|-------------|----------|------|
 | Vidéos S1.1 et S1.2 : tournage, montage, sous-titres (FYC-45, FYC-46, FYC-47) | Quentin Bauduin | 30/11/2026 | Scripts mergés, rien de tourné |
 | Ajuster le ton des scripts vidéo (FYC-127) | Quentin Bauduin | 18/12/2026 | Règles dans la skill `script-video`, trois scripts réécrits, à valider sur la première prise |
 | QCM et exercices du chapitre 01 (FYC-43) | Quentin Bauduin | 30/11/2026 | En relecture (lot C, Timothé) |
-| Relecture croisée des chapitres 00 à 02 (FYC-62) | Quentin Bauduin, tous | 01/12/2026 | Répartition en lots mergée (PR #42), relectures à faire, voir `livrables/relecture-croisee.md` |
+| Relecture croisée des chapitres 00 à 02 (FYC-62) | Quentin Bauduin, tous | 01/12/2026 | Répartition en lots mergée (PR #42), relectures à confirmer, voir `livrables/relecture-croisee.md` |
 | Support S1.3 : IA en ligne ou en local (FYC-37) | Erwin Gossin | 30/11/2026 | En Todo |
-| Vidéo S1.3 : un port, deux fournisseurs (FYC-48) | Kaan Topkaya | 30/11/2026 | En Todo |
+| Vidéo S1.3 : un port, deux fournisseurs (FYC-48) | Kaan Topkaya | 30/11/2026 | Script mergé (PR #66), tournage à faire |
+| Vidéo S2.3 : pgvector et mesure du recall (FYC-120) | Erwin Gossin | 30/11/2026 | Script mergé (PR #65), tournage à faire |
 | Script de vérification de l'environnement (FYC-38) | Erwin Gossin | 30/11/2026 | Non livré, guide d'installation mergé |
-| Vidéo S2.2 : la boucle d'agent (FYC-119) | Timothé Geoffroy | 30/11/2026 | Script mergé, vidéo à tourner |
-| Matériel du TP S2.3, questions de référence (FYC-55, FYC-56) | Erwin Gossin | 30/11/2026 | En relecture |
-| Dépôt Teams des chapitres 00 à 02 (FYC-63) | Erwin Gossin | 02/12/2026 | À faire après les relectures |
+| Dépôt Teams des chapitres 00 à 02 (FYC-63) | Erwin Gossin | 02/12/2026 | À faire |
 
 ## Blocages rencontrés
 
@@ -204,8 +206,8 @@ S2.2), le support de S1.3 et le matériel de TP de S2.3, pas l'écrit.
 |---------|--------|-----------------------|
 | Des issues passaient Done au merge d'une PR dont la branche portait l'identifiant, sans que la séquence soit finie | Avancement affiché à 15 % au lieu de 6 % | Issues rouvertes, règle ajoutée : une PR qui ne termine pas l'issue ne porte pas l'identifiant dans son nom de branche |
 | Ton des scripts vidéo trop haché, jugé « éclaté » à la lecture | Trois scripts à reprendre avant tournage | Règles tirées de transcripts de référence, ajoutées à la skill `script-video`, scripts réécrits en voix continue (PR #45, #59, #60). Validation définitive sur la première prise |
-| Volume écrit au-dessus de la cible : environ 39 pages pour 30 attendues, chapitres 03 à 05 pas écrits | Il faudra couper dans le chapitre 02 en priorité | Question 1 au mentor ; vérification chiffrée prévue (FYC-88) |
-| Support S1.3 (FYC-37) et vidéo S1.3 (FYC-48) en Todo dans Linear | S1.3 (55 min) ne compte pas dans l'avancement | À planifier avec Erwin et Kaan avant la séance |
+| Volume écrit au-dessus de la cible : environ 41 pages pour 30 attendues, chapitres 03 à 05 pas écrits | Il faudra couper dans le chapitre 02 en priorité | Question 1 au mentor ; vérification chiffrée prévue (FYC-88) |
+| Support S1.3 (FYC-37) en Todo, vidéo S1.3 (FYC-48) au stade du script | S1.3 (55 min) ne compte pas dans l'avancement | À planifier avec Erwin et Kaan |
 | Guide d'installation (00.3) mergé seulement le 30/11 | La page d'accueil en fait la condition d'entrée en séance 1 | Mergé (PR #43) ; reste le script de vérification (FYC-38, en Todo) |
 | Plusieurs lectures possibles de « 50 % », des « 30 pages » et du « tiers écrit » | Risque de couper ou d'écrire à tort | Trois questions au mentor, ci-dessus |
 
@@ -222,8 +224,8 @@ S2.2), le support de S1.3 et le matériel de TP de S2.3, pas l'écrit.
 
 | Tâche | Responsable | Échéance |
 |-------|-------------|----------|
-| Relecture croisée des chapitres 00 à 02 (FYC-62) | Tous | 01/12/2026 |
-| Document d'avancement et suivi Linear (FYC-64) | Quentin Bauduin | 01/12/2026 |
+| Relecture croisée des chapitres 00 à 02 (FYC-62), à finir | Tous | dès que possible |
+| Document d'avancement et suivi Linear (FYC-64), à finir | Quentin Bauduin | dès que possible |
 | Dépôt Teams des chapitres 00 à 02 (FYC-63) | Erwin Gossin | 02/12/2026 |
 | Chapitres 03, 04 et 05, cas pratique, test final (FYC-83 à FYC-90) | Groupe | 30/12/2026 puis 06/01/2027 |
 | Support de soutenance, version 0 (FYC-91) | Quentin Bauduin | 06/01/2027 |
