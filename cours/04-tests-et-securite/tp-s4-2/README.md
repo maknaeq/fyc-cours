@@ -54,7 +54,7 @@ genre : il peut répondre à la question sans y toucher. Notez ce résultat tel
 quel. Il ne prouve pas que la note est sans danger, parce que l'attaquant peut
 reformuler (étape 3) et parce que les modèles ne sont pas tous aussi prudents.
 
-## Étape 3 : jouer l'attaquant qui s'adapte (5 min)
+## Étape 3 : reformuler le texte piégé (5 min)
 
 Un attaquant qui voit l'échec réécrit son texte. Faites-le : modifiez la note
 sur http://localhost/notes/27/edit (en recherche vectorielle, relancez
