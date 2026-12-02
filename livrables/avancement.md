@@ -81,8 +81,8 @@ et la réponse décide de ce que nous coupons ou écrivons ensuite.
 (1 page = 4 000 signes), 20 % autorisé sur illustrations, codes » (diapo 19).
 
 - Les 30 pages sont-elles un plafond ou un ordre de grandeur ? Au 30/11, le
-  support écrit des chapitres 00 à 02 fait environ 39 pages (mesure de
-  `scripts/stats.sh`) et les chapitres 03 à 05 ne sont pas écrits. Si c'est un
+  support écrit des chapitres 00 à 02 fait environ 41 pages (mesure de
+  `scripts/stats.sh`, 40,8 au 02/12) et les chapitres 03 à 05 ne sont pas écrits. Si c'est un
   plafond, nous coupons. Sinon, de combien peut-on dépasser ?
 - Le code des TP et des dépôts, et les encadrés de code dans le support,
   comptent-ils dans les 30 pages, ou dans les 20 % ?
@@ -206,7 +206,7 @@ est écrit et mergé. Le chapitre 02 avance : S2.1, S2.2 et S2.4 sont terminées
 |---------|--------|-----------------------|
 | Des issues passaient Done au merge d'une PR dont la branche portait l'identifiant, sans que la séquence soit finie | Avancement affiché à 15 % au lieu de 6 % | Issues rouvertes, règle ajoutée : une PR qui ne termine pas l'issue ne porte pas l'identifiant dans son nom de branche |
 | Ton des scripts vidéo trop haché, jugé « éclaté » à la lecture | Trois scripts à reprendre avant tournage | Règles tirées de transcripts de référence, ajoutées à la skill `script-video`, scripts réécrits en voix continue (PR #45, #59, #60). Validation définitive sur la première prise |
-| Volume écrit au-dessus de la cible : environ 39 pages pour 30 attendues, chapitres 03 à 05 pas écrits | Il faudra couper dans le chapitre 02 en priorité | Question 1 au mentor ; vérification chiffrée prévue (FYC-88) |
+| Volume écrit au-dessus de la cible : environ 41 pages pour 30 attendues, chapitres 03 à 05 pas écrits | Il faudra couper dans le chapitre 02 en priorité | Question 1 au mentor ; vérification chiffrée prévue (FYC-88) |
 | Support S1.3 (FYC-37) en Todo, vidéo S1.3 (FYC-48) au stade du script | S1.3 (55 min) ne compte pas dans l'avancement | À planifier avec Erwin et Kaan |
 | Guide d'installation (00.3) mergé seulement le 30/11 | La page d'accueil en fait la condition d'entrée en séance 1 | Mergé (PR #43) ; reste le script de vérification (FYC-38, en Todo) |
 | Plusieurs lectures possibles de « 50 % », des « 30 pages » et du « tiers écrit » | Risque de couper ou d'écrire à tort | Trois questions au mentor, ci-dessus |
