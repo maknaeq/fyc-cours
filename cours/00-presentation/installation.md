@@ -135,8 +135,10 @@ LLM_PROVIDER=ollama
 LLM_OLLAMA_MODEL=llama3.2:1b
 ```
 
-Plus petit, il répond en général moins bien : les TP sont réglés pour le modèle
-à 3 milliards de paramètres. Dernière solution : n'utiliser que
+Il gère lui aussi les appels d'outils, mais il répond en général moins bien :
+les TP sont réglés pour le modèle à 3 milliards de paramètres. Le script de
+vérification de l'étape 5 signale une machine de moins de 16 Go, et contrôle que
+le modèle de votre `.env` est bien installé. Dernière solution : n'utiliser que
 l'IA en ligne (étape 4), sans Ollama.
 
 ## 3. PostgreSQL avec pgvector
@@ -234,7 +236,34 @@ Quatre contrôles, un par brique. Chacun doit réussir avant la séance 1.
    Docker ne joint pas Ollama : relancez Ollama, puis Docker Desktop.
 4. **pgvector** : la requête de l'étape 3 renvoie `0.8.7`.
 
-Les quatre contrôles passés, arrêtez la base de test, depuis le dossier
+Le script `verifier-env.ps1`, fourni avec ce guide, fait ces contrôles en une
+seule commande et en ajoute d'autres. Enregistrez-le dans `fyc-env`, à côté de
+`docker-compose.yml`, laissez la base de l'étape 3 démarrée, puis lancez :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\verifier-env.ps1
+```
+
+Selon sa configuration, Windows refuse de lancer un script : l'option
+`-ExecutionPolicy Bypass` lève ce blocage pour cette seule commande
+([stratégies d'exécution, Microsoft](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)).
+Le script ne modifie rien sur votre machine. Il affiche une ligne par point :
+
+- `[OK]` : le point est bon ;
+- `[AVERT]` : à regarder, sans bloquer (par exemple moins de 16 Go de mémoire) ;
+- `[ECHEC]` : à corriger avant la séance 1. La ligne dessous donne la commande
+  qui corrige.
+
+En plus des quatre contrôles, il fait un vrai appel au modèle et note le temps
+qu'il prend, la mémoire qu'il occupe, la carte graphique ou le processeur qu'il
+utilise et la fenêtre de contexte. Il lit aussi le `.env` du dossier où vous le
+lancez : il y contrôle que `LLM_OLLAMA_MODEL` est bien installé et, si vous avez
+mis une clé d'IA en ligne (`LLM_HTTP_API_KEY`), il la teste auprès du
+fournisseur, sans jamais l'afficher.
+
+Relancez-le après chaque correction, jusqu'à ce qu'il n'y ait plus d'`[ECHEC]`.
+
+Les contrôles passés, arrêtez la base de test, depuis le dossier
 `fyc-env` :
 
 ```powershell
@@ -244,9 +273,6 @@ docker compose down
 Les dépôts de TP lancent leur propre base pgvector, sur le même port : si
 celle-ci tourne encore, ils ne pourront pas démarrer.
 
-<!-- À brancher (FYC-38) : le script de vérification remplace ces quatre
-contrôles par une seule commande, avec un message clair par point. -->
-
 ## 6. macOS et Linux
 
 Les étapes sont les mêmes, sans WSL :
@@ -255,6 +281,9 @@ Les étapes sont les mêmes, sans WSL :
   téléchargement ;
 - **Linux** : installez Docker Engine et Ollama en suivant leurs pages
   officielles.
+
+Le script de vérification est écrit pour PowerShell : sous macOS et Linux,
+faites à la main les quatre contrôles de l'étape 5.
 
 Sous Linux, le contrôle 3 peut échouer alors que le contrôle 2 réussit : selon
 la configuration de la machine, un conteneur ne voit pas toujours les services
