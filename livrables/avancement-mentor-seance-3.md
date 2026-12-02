@@ -26,19 +26,23 @@ du jour. Mis à jour le 02/12 (première version du 30/11).
   sous-titrées : la présentation du cours et la boucle d'agent (S2.2). Les
   scripts des trois vidéos du chapitre 01 (S1.1, S1.2), de la vidéo S1.3 et de la vidéo S2.3 sont écrits,
   aucune de ces cinq vidéos n'est encore tournée.
-- **Chiffre :** 17 % du cours est terminé au sens strict (2 h 30 sur 15 h, 13 % le 30/11), parce
-  qu'une séquence ne compte que quand tous ses éléments (texte, exercice,
-  vidéo, code) sont finis. Les chapitres 00 à 02 représentent 40 % de la durée
-  apprenant (6 h sur 15 h), pas 50 %.
+- **Chiffres :** 31 % du cours est prêt hors vidéos (4 h 35 sur 15 h : texte,
+  exercices, QCM et code terminés). 17 % est terminé au sens strict (2 h 30,
+  13 % le 30/11), parce qu'une séquence ne compte alors que quand toutes ses
+  parties, vidéo comprise, sont finies. Les chapitres 00 à 02 représentent 40 %
+  de la durée apprenant (6 h sur 15 h), pas 50 %. Sur ces trois chapitres, 4 h 35
+  sur 6 h sont prêtes hors vidéos.
 
 # Avancement par chapitre
 
-| Chapitre | Durée | Texte | Exercices et QCM | Code | Vidéos | Séquences terminées |
-|----------|------:|-------|------------------|------|--------|--------------------:|
-| 00 Présentation | 45 min | Écrit | Test de positionnement (14 questions) | Guide d'installation (Docker, Ollama, pgvector) | Présentation tournée et montée | 15 min sur 45 |
-| 01 Architecture et IA | 2 h 15 | S1.1 et S1.2 écrits, S1.3 à écrire | Exercice, QCM de 7 questions, grille comparative | Étude de cas, TP S1.3, dépôts d'exemple Laravel et Spring | 4 scripts écrits (S1.1, S1.2, S1.3), aucune vidéo tournée | 0 min sur 135 |
-| 02 Construire un agent | 3 h | S2.1, S2.2 et S2.3 écrits | Trois exercices, QCM | TP NoteFlow et corrigé, matériel du TP S2.3 livré | Vidéo S2.2 montée, script S2.3 écrit, 3 schémas à redessiner | 2 h 15 sur 3 h |
-| 03 à 05 | 9 h | À écrire | À écrire | À écrire | À faire | 0 |
+| Chapitre | Durée | Texte | Exercices et QCM | Code | Vidéos | Prêt hors vidéos | Terminé avec vidéos |
+|----------|------:|-------|------------------|------|--------|-----------------:|--------------------:|
+| 00 Présentation | 45 min | Écrit | Test de positionnement (14 questions) | Guide d'installation (Docker, Ollama, pgvector) | Présentation tournée et montée | 15 min sur 45 | 15 min sur 45 |
+| 01 Architecture et IA | 2 h 15 | S1.1 et S1.2 écrits, S1.3 à écrire | Exercice, QCM de 7 questions, grille comparative | Étude de cas, TP S1.3, dépôts d'exemple Laravel et Spring | 4 scripts écrits (S1.1, S1.2, S1.3), aucune vidéo tournée | 80 min sur 135 | 0 min sur 135 |
+| 02 Construire un agent | 3 h | S2.1, S2.2 et S2.3 écrits | Trois exercices, QCM | TP NoteFlow et corrigé, matériel du TP S2.3 livré | Vidéo S2.2 montée, script S2.3 écrit, 3 schémas à redessiner | 3 h sur 3 h | 2 h 15 sur 3 h |
+| 03 à 05 | 9 h | À écrire | À écrire | À écrire | À faire | 0 | 0 |
+
+Les 15 min du chapitre 00 sont les séquences 00.1 et 00.2. Les 30 min de 00.3 (installation) attendent le script de vérification de l'environnement. Au chapitre 01, les 55 min de S1.3 attendent le support « IA en ligne ou en local ».
 
 Volume écrit : environ 41 pages pour une cible de 30 (voir la question 1).
 
