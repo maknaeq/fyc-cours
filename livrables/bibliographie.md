@@ -106,6 +106,16 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   (v3 du 29 décembre 2025). [S4.2]
   _Étude empirique sur 36 applications réelles intégrant un LLM : 31 se sont
   révélées vulnérables à l'injection de prompt._
+- Nasr M., Carlini N., Sitawarin C., Schulhoff S.V., Hayes J., Ilie M., Pluto J.,
+  Song S., Chaudhari H., Shumailov I., Thakurta A., Xiao K.Y., Terzis A. et
+  Tramèr F. (2025), The attacker moves second: stronger adaptive attacks bypass
+  defenses against LLM jailbreaks and prompt injections, papier de recherche,
+  arXiv:2510.09023 (soumis le 10 octobre 2025),
+  https://arxiv.org/abs/2510.09023, consulté le 2 décembre 2026. [S4.2]
+  _Douze défenses publiées évaluées contre des attaques adaptées à la défense.
+  Les chiffres cités dans le support (proche de zéro en attaque fixe, plus de
+  90 % en attaque adaptée pour la plupart) sont ceux que reprend la fiche OWASP
+  LLM01:2026, pas relus dans l'article._
 
 ## Tests de systèmes probabilistes / non déterministes
 
@@ -128,7 +138,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - OWASP GenAI Security Project (2026), _OWASP GenAI LLM Top 10 2026_, édition
   2026 (ressource datée du 3 août 2026),
   https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, consulté le
-  24 novembre 2026. [S4.2]
+  24 novembre 2026 (pages de chacun des dix risques consultées le 2 décembre
+  2026). [S4.2]
   _Grille des dix risques de S4.2. L'injection de prompt est en première place
   dans toutes les éditions (2023, 2025, 2026)._
 - OWASP GenAI Security Project (2026), _LLM03:2026 Excessive Agency_, édition
@@ -155,6 +166,12 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   for 2026_, publié le 9 décembre 2025,
   https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/,
   consulté le 24 novembre 2026. [S4.2]
+- OWASP GenAI Security Project (2026), _LLM10:2026 Improper Output Handling_,
+  édition 2026, https://genai.owasp.org/llm2026/llm102026-improper-output-handling/,
+  consulté le 2 décembre 2026. [S4.2]
+  _Un affichage qui charge automatiquement les images Markdown citées par le
+  modèle permet de faire sortir des données dans l'adresse ; désactiver ce rendu
+  par défaut._
 - Commission européenne (2026), _Transparency obligations under Article 50 of
   the AI Act_ (FAQ), mise à jour du 24 juillet 2026,
   https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act,
@@ -207,6 +224,24 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   24 novembre 2026. [S2.1, S4.2]
   _Les trois ingrédients qui rendent un agent exploitable ; base de la règle de
   deux appliquée à NoteFlow en S4.2._
+- Meta AI (2025), _Agents Rule of Two: A Practical Approach to AI Agent
+  Security_, billet en ligne (ai.meta.com), 31 octobre 2025,
+  https://ai.meta.com/blog/practical-ai-agent-security/, consulté le 2 décembre
+  2026. [S4.2]
+  _Un agent ne réunit pas plus de deux des trois propriétés : entrées non
+  fiables, données sensibles, changement d'état ou communication externe. S'il
+  les faut toutes, validation humaine au minimum._
+- Willison S. (2023), _New prompt injection attack on ChatGPT web version.
+  Markdown images can steal your chat data_, billet en ligne (simonwillison.net),
+  14 avril 2023 (mise à jour : atténué par OpenAI en décembre 2023),
+  https://simonwillison.net/2023/Apr/14/new-prompt-injection-attack-on-chatgpt-web-version-markdown-imag/,
+  consulté le 2 décembre 2026. [S4.2]
+  _Billet de lien vers l'article de Roman Samoilenko : exfiltration par image
+  Markdown._
+- MDN Web Docs (2026), _Content-Security-Policy: img-src directive_,
+  https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src,
+  consulté le 2 décembre 2026. [S4.2]
+  _Limiter les sources d'images qu'un navigateur charge, y compris `'self'`._
 - Willison S. (2025), _I think "agent" may finally have a widely enough agreed
   upon definition to be useful jargon now_, billet en ligne (simonwillison.net),
   18 septembre 2025, https://simonwillison.net/2025/Sep/18/agents/, consulté le
@@ -280,6 +315,13 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   github.com/laravel/ai/releases), https://laravel.com/docs/ai-sdk, consulté
   le 24 novembre 2026 (sections _Tools_ et _Human Tool Approval_ consultées le
   29 novembre 2026, section _Similarity Search_ le 30 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S4.1]
+- Laravel News (2026), _Laravel AI SDK Adds Human-in-the-Loop Tool Approval_,
+  article en ligne, annonce faite à Laracon US 2026 (version 0.10.0 du 21 juillet
+  2026),
+  https://laravel-news.com/laravel-ai-sdk-adds-human-in-the-loop-tool-approval,
+  consulté le 2 décembre 2026. [S4.2]
+  _Contrat `Approvable` et trait `InteractsWithApprovals` : l'agent s'arrête
+  avant l'outil, une personne approuve, refuse ou modifie les arguments._
 - Laravel LLC (2026), _Query Builder_ (clauses de similarité vectorielle),
   Laravel 13.x, https://laravel.com/docs/13.x/queries#vector-similarity-clauses,
   consulté le 30 novembre 2026. [S2.3]
@@ -290,8 +332,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   24 novembre 2026 (pages citées dans les rubriques « Ressources » des chapitres
   00 et 01 consultées le 26 novembre 2026 ; page _Validation_ consultée le
   26 novembre 2026 ; pages citées en ligne dans les énoncés des TP S1.3 et S2.4
-  consultées le 29 novembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
-  S2.4, S3.1, S5.2]
+  consultées le 29 novembre 2026, page _Blade Templates_ le 2 décembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
+  S2.4, S3.1, S4.2, S5.2]
   _Documentation distincte de celle du Laravel AI SDK (`laravel.com/docs/ai-sdk`,
   package `laravel/ai` séparé)._
 - NGINX (2026), _Module ngx_http_fastcgi_module_ (directive
