@@ -75,14 +75,22 @@ Si vous maîtrisez déjà ces couches, passez directement au mini-exercice, puis
 à la section 1.3.
 
 **Mini-exercice (3 min).** Dans quelle couche rangez-vous chacun de ces
-éléments ? (a) la règle « une note est périmée après 90 jours » ; (b)
-l'enchaînement « charger la note, demander le résumé, l'enregistrer » ; (c)
-l'envoi d'un e-mail de confirmation ; (d) la redirection vers la page de la
-note, avec un message.
+éléments ?
 
-> **Réponse :** (a) domaine ; (b) application ; (c) infrastructure ; (d)
-> présentation. Si vous hésitez sur (b) : c'est un cas d'usage, il ne connaît
-> pas HTTP et ne règle pas les détails techniques de l'envoi ou du stockage.
+- (a) la règle « une note est périmée après 90 jours » ;
+- (b) l'enchaînement « charger la note, demander le résumé, l'enregistrer » ;
+- (c) l'envoi d'un e-mail de confirmation ;
+- (d) la redirection vers la page de la note, avec un message.
+
+> **Réponse :**
+>
+> - (a) domaine ;
+> - (b) application ;
+> - (c) infrastructure ;
+> - (d) présentation.
+>
+> Si vous hésitez sur (b) : c'est un cas d'usage, il ne connaît pas HTTP et ne
+> règle pas les détails techniques de l'envoi ou du stockage.
 
 ### 1.2 Séparer les responsabilités
 

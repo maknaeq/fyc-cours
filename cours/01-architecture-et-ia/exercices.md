@@ -1,4 +1,4 @@
-# Exercices : chapitre 01
+# Exercices
 
 ## Exercice 1 : Fiche de réponse, trois parades pour le contrôleur fourre-tout
 
