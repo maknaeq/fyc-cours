@@ -400,12 +400,11 @@ brancher diffèrent.
 
 **Les dépôts d'exemple.** La démo s'appuie sur un même besoin métier, un petit
 gestionnaire de notes en Markdown (arborescence, étiquettes, corbeille), codé
-deux fois avec les mêmes couches :
+deux fois avec les mêmes couches. Les deux dépôts sont livrés en archive, dans
+le sous-dossier `depots-exemple` du dossier de ce chapitre :
 
-- [notion-lite-laravel](https://github.com/sorantino/notion-lite-laravel) :
-  la version de référence, à lancer et à explorer.
-- [notion-lite-spring](https://github.com/sorantino/notion-lite-spring) : la
-  même chose en Spring Boot, à lire seulement.
+- `notion-lite-laravel.zip` : la version de référence, à lancer et à explorer.
+- `notion-lite-spring.zip` : la même chose en Spring Boot, à lire seulement.
 
 Le README de chaque dépôt range les fichiers en deux colonnes : ce qui vient du
 framework, ce qui vient du métier. Comparez les deux dossiers du domaine : ils

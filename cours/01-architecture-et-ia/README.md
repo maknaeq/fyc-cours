@@ -2,7 +2,7 @@
 
 - Durée apprenant : 135 min
 - Séquences (trame V2, `livrables/scenarisation.md`) :
-  - S1.1 Architectures web : les bases (40 min) : support écrit, section 1, dépôts d'exemple [notion-lite-laravel](https://github.com/sorantino/notion-lite-laravel) et [notion-lite-spring](https://github.com/sorantino/notion-lite-spring)
+  - S1.1 Architectures web : les bases (40 min) : support écrit, section 1, dépôts d'exemple `notion-lite-laravel.zip` et `notion-lite-spring.zip` (sous-dossier `depots-exemple` du dossier du chapitre)
   - S1.2 Pourquoi l'IA complique les architectures classiques (40 min) : support écrit, section 2, étude de cas `etude/` du dépôt du TP (archive `fyc-tp.zip` du dossier du chapitre), branche `fyc-etude-s1-2`, et exercice 1
   - S1.3 TP : un port, trois adaptateurs (55 min) : énoncé `TP-S1-enonce.md` du dépôt du TP (archive `fyc-tp.zip` du dossier du chapitre), branche `fyc-tp-s1`, corrigé sur `fyc-tp-s1-correction`, avec la grille comparative de fin de TP (`grille-comparative.md`, vierge sur `fyc-tp-s1`, remplie sur `fyc-tp-s1-correction`) ; fusion des anciennes S1.3 et S1.4, l'installation est passée au chapitre 00
 - Objectifs pédagogiques :

@@ -27,7 +27,7 @@ caractères des fichiers, README compris, à titre d'ordre de grandeur
 | C | Chapitre 01 : support, exercices, QCM, README | 52 907 (13,2) | Quentin, Kaan | Timothé |
 | D | Chapitre 01 : trois scripts vidéo | 17 065 (4,3) | Quentin | Kaan |
 | E | Chapitre 01 : TP S1.3, étude de cas S1.2 (dépôt `fyc-tp`, livré en zip) | dépôts | Kaan | Erwin |
-| F | Chapitre 01 : dépôts d'exemple Laravel et Spring (`sorantino/notion-lite-*`) | dépôts | Timothé | Erwin |
+| F | Chapitre 01 : dépôts d'exemple Laravel et Spring (`notion-lite-*`, livrés en zip) | dépôts | Timothé | Erwin |
 | G1 | Chapitre 02 : S2.1 (support, encart SDK et Spring AI, exercice 1) et fil rouge | 23 672 (5,9) | Timothé, Kaan | Quentin |
 | G2 | Chapitre 02 : S2.2 (support, étude de cas et exercice 2, script de la vidéo, maquettes des schémas) | 33 041 (8,3) | Timothé | Erwin |
 | G3 | Chapitre 02 : S2.3 (support écrit, récupérer l'information) | 18 449 (4,6) | Erwin | Timothé |
