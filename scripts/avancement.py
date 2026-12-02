@@ -9,6 +9,11 @@ Règles (cadrage du 25/11/2026, FYC-96) :
 - les issues au label `annexe` (dépôts de TP, Teams, avancement, soutenance,
   outillage) ne comptent pas dans le pourcentage : elles sont listées à part,
   membre par membre ;
+- un second chiffre, « prêt hors vidéos », compte une séquence dès que toutes
+  ses ressources qui ne sont pas des vidéos (support, exercice, dépôt, QCM) sont
+  Done. Une vidéo est une issue au label `vidéo` ou dont le titre contient
+  `· Vidéo ·`. Il montre ce qui est écrit et codé quand les vidéos restent à
+  tourner ; il ne remplace pas le pourcentage ci-dessus ;
 - une séquence Done dont une ressource (annexe ou non) n'est pas Done est
   signalée : un dépôt de TP rattaché à sa séquence doit être livré avant
   qu'elle soit terminée.
@@ -66,6 +71,10 @@ def ident(issue):
     return issue.get("identifier") or issue.get("id")
 
 
+def est_video(issue):
+    return "vidéo" in labels(issue) or "· Vidéo ·" in issue.get("title", "")
+
+
 def analyser(issues):
     par_id = {ident(i): i for i in issues}
     sequences = {}
@@ -91,6 +100,12 @@ def analyser(issues):
         ouvertes = [ident(c) for c in contenu if statut(c) != "Done"]
         annexes_ouvertes = [ident(c) for c in enfants[sid] if "annexe" in labels(c)
                             and statut(c) not in ("Done", "Canceled")]
+        hors_video = [c for c in enfants[sid] if not est_video(c)
+                      and statut(c) != "Canceled"]
+        if hors_video:
+            s["pret_hors_video"] = all(statut(c) == "Done" for c in hors_video)
+        else:
+            s["pret_hors_video"] = s["statut"] == "Done"
         if s["statut"] == "Done" and annexes_ouvertes:
             alertes.append(f"{sid} ({s['code']}) est Done mais ces dépôts annexe ne sont pas livrés : "
                            + ", ".join(annexes_ouvertes))
@@ -103,12 +118,15 @@ def analyser(issues):
     total = sum(s["duree"] for s in sequences.values())
     fait = sum(s["duree"] for s in sequences.values() if s["statut"] == "Done")
 
-    chapitres = defaultdict(lambda: [0, 0])
+    pret = sum(s["duree"] for s in sequences.values() if s["pret_hors_video"])
+    chapitres = defaultdict(lambda: [0, 0, 0])
     par_membre = {m: {"seq_total": 0, "seq_fait": 0, "annexe_fait": 0,
                       "annexe_ouvert": [], "autres_ouvert": 0} for m in MEMBRES}
     par_membre["Non assigné"] = dict(par_membre["Quentin"], annexe_ouvert=[])
     for s in sequences.values():
         chapitres[s["chapitre"]][1] += s["duree"]
+        if s["pret_hors_video"]:
+            chapitres[s["chapitre"]][2] += s["duree"]
         par_membre[s["membre"]]["seq_total"] += s["duree"]
         if s["statut"] == "Done":
             chapitres[s["chapitre"]][0] += s["duree"]
@@ -122,7 +140,7 @@ def analyser(issues):
             m["annexe_fait"] += 1
         else:
             m["annexe_ouvert"].append(f"{ident(i)} {i.get('title', '')}")
-    return {"sequences": sequences, "total": total, "fait": fait,
+    return {"sequences": sequences, "total": total, "fait": fait, "pret": pret,
             "chapitres": dict(chapitres), "membres": par_membre,
             "alertes": alertes}
 
@@ -134,11 +152,14 @@ def h(minutes):
 def markdown(r):
     pct = 100 * r["fait"] / r["total"] if r["total"] else 0
     out = [f"**Avancement du cours : {pct:.0f} %** ({h(r['fait'])} sur {h(r['total'])} "
-           f"de durée apprenant, séquences terminées).", ""]
-    out += ["| Chapitre | Terminé | Total |", "|---|---:|---:|"]
+           f"de durée apprenant, séquences terminées).",
+           f"**Prêt hors vidéos : {100 * r['pret'] / r['total'] if r['total'] else 0:.0f} %** "
+           f"({h(r['pret'])} sur {h(r['total'])} : texte, exercices, QCM et dépôts "
+           "terminés, vidéos à tourner non comptées).", ""]
+    out += ["| Chapitre | Terminé | Prêt hors vidéos | Total |", "|---|---:|---:|---:|"]
     for c in sorted(r["chapitres"]):
-        f, t = r["chapitres"][c]
-        out.append(f"| {c} | {h(f)} | {h(t)} |")
+        f, t, p = r["chapitres"][c][0], r["chapitres"][c][1], r["chapitres"][c][2]
+        out.append(f"| {c} | {h(f)} | {h(p)} | {h(t)} |")
     out += ["", "| Membre | Séquences terminées | Séquences portées | Tâches annexe terminées | Tâches annexe ouvertes |",
             "|---|---:|---:|---:|---:|"]
     for nom in MEMBRES:
