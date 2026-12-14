@@ -4,6 +4,9 @@
 Règles (cadrage du 25/11/2026, FYC-96) :
 - une séquence est une issue dont le titre commence par `NN · Sx.y ·` (ou
   `00 · 00.y ·`) et dont la description contient `Durée apprenant : N min` ;
+- une séquence n'est pas assignée : « séquences portées » et « terminées » par
+  membre se calculent à partir des assignés de ses ressources de contenu, au
+  prorata du nombre de ressources portées (décision du 14/12/2026) ;
 - le pourcentage = durée des séquences au statut Done / durée de toutes les
   séquences (900 min pour la trame V2) ;
 - les issues au label `annexe` (dépôts de TP, Teams, avancement, soutenance,
@@ -75,6 +78,21 @@ def est_video(issue):
     return "vidéo" in labels(issue) or "· Vidéo ·" in issue.get("title", "")
 
 
+def parts(sequence, contenu):
+    """Part de chaque membre dans une séquence (somme = 1).
+
+    Une séquence n'est pas assignée (décision du 14/12/2026) : ses porteurs sont
+    les assignés de ses ressources de contenu (hors annexe), chacun au prorata
+    du nombre de ressources qu'il porte. Sans ressource assignée, on retombe sur
+    l'assigné de la séquence, puis sur « Non assigné ».
+    """
+    noms = [membre(c.get("assignee")) for c in contenu]
+    noms = [n for n in noms if n != "Non assigné"]
+    if not noms:
+        return {sequence["membre"]: 1.0}
+    return {n: noms.count(n) / len(noms) for n in set(noms)}
+
+
 def analyser(issues):
     par_id = {ident(i): i for i in issues}
     sequences = {}
@@ -102,6 +120,8 @@ def analyser(issues):
                             and statut(c) not in ("Done", "Canceled")]
         hors_video = [c for c in enfants[sid] if not est_video(c)
                       and statut(c) != "Canceled"]
+        s["parts"] = parts(s, [c for c in enfants[sid] if "annexe" not in labels(c)
+                               and statut(c) != "Canceled"])
         if hors_video:
             s["pret_hors_video"] = all(statut(c) == "Done" for c in hors_video)
         else:
@@ -127,10 +147,12 @@ def analyser(issues):
         chapitres[s["chapitre"]][1] += s["duree"]
         if s["pret_hors_video"]:
             chapitres[s["chapitre"]][2] += s["duree"]
-        par_membre[s["membre"]]["seq_total"] += s["duree"]
+        for nom, part in s["parts"].items():
+            par_membre[nom]["seq_total"] += s["duree"] * part
+            if s["statut"] == "Done":
+                par_membre[nom]["seq_fait"] += s["duree"] * part
         if s["statut"] == "Done":
             chapitres[s["chapitre"]][0] += s["duree"]
-            par_membre[s["membre"]]["seq_fait"] += s["duree"]
 
     for i in issues:
         if "annexe" not in labels(i) or statut(i) == "Canceled":
@@ -164,7 +186,7 @@ def markdown(r):
             "|---|---:|---:|---:|---:|"]
     for nom in MEMBRES:
         m = r["membres"][nom]
-        out.append(f"| {nom} | {h(m['seq_fait'])} | {h(m['seq_total'])} | "
+        out.append(f"| {nom} | {h(round(m['seq_fait']))} | {h(round(m['seq_total']))} | "
                    f"{m['annexe_fait']} | {len(m['annexe_ouvert'])} |")
     out += ["", "Tâches annexe ouvertes (hors pourcentage, comptées pour l'avancement individuel) :", ""]
     for nom in MEMBRES:
