@@ -32,7 +32,7 @@ Pour chaque jalon audité, produire trois listes.
 
 **A. Prévu dans le plan, sans issue.**
 - Chaque séquence `Sx.y` du jalon a une issue de séquence (titre
-  `NN · Sx.y · …`, description `Durée apprenant : N min`, assignée) et ses
+  `NN · Sx.y · …`, description `Durée apprenant : N min`, non assignée) et ses
   ressources en sous-issues. La somme des durées des séquences fait 900 min.
 - Chaque ressource de la colonne « Ressources nécessaires » est couverte par
   une issue (titre ou description). Une ressource déjà présente dans le dépôt
@@ -48,7 +48,11 @@ Pour chaque jalon audité, produire trois listes.
 - Issue qui renvoie à une décision annulée (ex. « deux parcours »).
 
 **C. Hygiène.**
-- Issue ouverte sans échéance ou sans assigné.
+- Issue ouverte sans échéance, ou feuille (sans sous-issue) sans assigné.
+- Issue parente (chapitre, séquence) assignée, ou dont le statut ne suit pas la règle :
+  Backlog ou Todo sans ressource démarrée, In Progress dès qu'une a démarré, Done
+  seulement si toutes les ressources non `annexe` le sont (In Review compte comme
+  non terminée).
 - Issue de travail hors contenu apprenant (outillage, dépôt de TP, Teams,
   avancement, soutenance) sans le label `annexe`.
 - Issue ouverte dans un jalon dont la date est passée.
