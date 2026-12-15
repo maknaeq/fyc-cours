@@ -25,6 +25,8 @@ et à générer les documents Word (docx) avec la charte graphique du groupe.
 Source : `ressources/presentation-projet-fyc-26-27.pdf`.
 
 - Durée apprenant : **10 à 15 h**. Minimum 1/3 écrit, 1/3 vidéo.
+  Précision du mentor (séance 3, 02/12/2026) : le tiers « vidéo » se mesure par
+  chapitre et désigne le multimédia, pas seulement les vidéos.
 - Écrit : ~**30 pages** (1 page = 4 000 signes), 20 % max en illustrations/code.
   Schémas construits par nous. Reproduction citée et limitée à 15 %.
 - Vidéo : ~**1 h 30** au total, **8 min max** par vidéo, **sous-titres obligatoires**.
