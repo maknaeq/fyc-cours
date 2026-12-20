@@ -174,6 +174,45 @@ plausibles ; pas de « toutes / aucune des réponses », pas d'indice par la
 longueur ou la formulation ; la position de la bonne réponse varie. Le test
 de positionnement ajoute une option « Je ne sais pas » et n'est pas noté.
 
+## Énoncé de TP
+
+Le cours suit un enchaînement : le support présente la notion (texte, schéma,
+vidéo), puis le TP la fait appliquer, puis l'énoncé dit ce qu'on attendait
+comme résultat. L'apprenant sait ainsi, à chaque étape, s'il a réussi sans
+attendre le corrigé (retour du mentor, séance 3). Plan d'un énoncé de TP
+(`TP-Sx-enonce.md`, dépôt du TP) :
+
+```markdown
+# TP Sx.y : Titre
+
+## Le contexte
+## Avant de commencer
+Ce qu'il faut avoir lu ou fait, avec renvoi aux sections du support (rappel des
+notions utilisées, une ligne par notion).
+## Règles du jeu
+## Ce qui vous est fourni
+## Déroulé
+### Étape 1 : verbe d'action (N min)
+Consigne numérotée, puis **Résultat attendu** : la commande à lancer et ce
+qu'elle doit afficher.
+## Ce qui est évalué
+## Si vous avez fini en avance
+```
+
+Règles du **Résultat attendu** :
+
+- Un résultat attendu par étape qui produit quelque chose d'observable (sortie
+  de commande, test qui passe, ligne de log, capture). Une étape de lecture ou
+  de réflexion n'en a pas.
+- Le résultat vient d'une exécution réelle, relevée sur le corrigé. Un résultat
+  qui dépend du modèle (texte généré, ordre des résultats) se donne comme une
+  forme (« une réponse qui cite la note 11 »), pas comme un texte exact.
+- Une étape peut échouer avant de réussir : l'énoncé dit alors ce qu'on voit
+  quand ça échoue (« le test est rouge avec ce message »), pour que l'apprenant
+  vérifie qu'il est au bon endroit.
+- Le chiffre ou la sortie donnée en exemple est marqué comme un exemple s'il
+  change d'une machine à l'autre (durées, identifiants).
+
 ## Sources et citations
 
 - Toute reprise de contenu externe est citée : `(Auteur, année)` dans le texte
