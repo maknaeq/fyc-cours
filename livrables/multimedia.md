@@ -52,10 +52,7 @@ chapitre 00 passe à 7 minutes de vidéo, soit 16 % de ses 45 minutes.
 
 - **Aucun chapitre n'atteint un tiers** si on mesure en durée avec les seules
   vidéos. Le meilleur est le chapitre 01 (14 %), le total est de 10 %.
-- **Atteindre un tiers en durée est impossible avec l'enveloppe actuelle.** Un
-  tiers de 900 minutes fait 300 minutes. Les vidéos en font 86 (consigne FYC :
-  environ 1 h 30). Il manquerait environ 214 minutes de multimédia, que les
-  images et les schémas ne combleront pas.
+  Ce n'est pas bloquant : le tiers n'a pas à être strict (voir plus bas).
 - **Les schémas sont rares.** Le dépôt contient trois images, toutes au
   chapitre 02. Les chapitres 00 et 01 n'en ont aucun (le chapitre 01 est le
   plus visuel dans sa matière : couches, port et adaptateurs, appel d'IA dans
@@ -66,20 +63,20 @@ chapitre 00 passe à 7 minutes de vidéo, soit 16 % de ses 45 minutes.
 
 # Ce qu'il faut décider
 
-Le retour du mentor dit « par chapitre » mais pas « tiers de quoi ». Trois
-lectures sont possibles ; la deuxième se mesure déjà avec ce tableau.
+Quentin (18/12/2026) : le tiers n'a pas à être strict, au millimètre près.
+L'objectif est un cours digeste avec des supports variés. Le tableau sert donc à
+repérer les chapitres sans aucun support visuel, pas à imposer un seuil.
 
-1. **En durée apprenant.** Impossible à tenir (voir ci-dessus), sauf à compter
-   comme multimédia des activités (TP, exercices) qui n'en sont pas.
-2. **En volume de contenu** : un tiers des supports d'un chapitre n'est pas du
-   texte. Il reste à définir l'unité (un schéma vaut combien de pages ?).
-   Le tableau donne les éléments, pas un seuil.
-3. **En nombre de ressources** par chapitre (une vidéo, un schéma, une capture
-   comptent chacun comme une ressource face aux sections de texte).
+Lecture retenue : **chaque chapitre mêle plusieurs types de supports** (texte,
+vidéo, schéma, capture de résultat), et aucun n'est du texte seul sur plusieurs
+pages. Les chapitres 00 et 01 (aucune image) et les chapitres 03 à 05 (pas
+encore écrits) sont ceux à compléter en premier.
 
-Proposition : poser la question en une phrase à la séance 4 (« tiers de quoi,
-durée ou nombre de ressources ? ») en montrant ce tableau, et en attendant
-ajouter ce qui coûte peu et sert l'apprenant dans tous les cas.
+Si le mentor demande une mesure précise à la séance 4, la seule qui se calcule
+sans rien inventer est « vidéo / durée apprenant » (tableau ci-dessus). Un tiers
+en durée est hors d'atteinte (300 minutes de multimédia sur 900, contre 86 de
+vidéo). Une lecture « en nombre de ressources par chapitre » reste à définir
+avec lui.
 
 # Tâches proposées
 
