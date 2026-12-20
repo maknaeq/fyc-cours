@@ -98,6 +98,7 @@ Prérequis : [pandoc](https://pandoc.org) (`brew install pandoc`).
 ```bash
 scripts/build.sh                      # tout le cours et tous les livrables
 scripts/build.sh cours/01-architecture-et-ia   # un chapitre
+                                       # (exporte aussi un docx par séquence, scripts/decouper.py)
 scripts/build.sh livrables/scenarisation.md
 ```
 
