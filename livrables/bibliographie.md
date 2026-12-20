@@ -194,6 +194,24 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   24 novembre 2026 (revu le 29 novembre 2026). [S2.1, S2.2, S5.3]
   _Distinction workflow / agent et patterns de base ; argument pour commencer
   sans framework._
+- OpenAI (2025), _A practical guide to building agents_, guide en PDF (OpenAI),
+  https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf,
+  consulté le 20 décembre 2026. [S5.3]
+  _Commencer par un agent unique, qu'on outille, et n'évoluer vers plusieurs
+  agents que si nécessaire. Mois de publication non indiqué dans le document._
+- Anthropic Engineering (2025), _How we built our multi-agent research system_,
+  billet en ligne (Anthropic Engineering),
+  https://www.anthropic.com/engineering/multi-agent-research-system, consulté le
+  20 décembre 2026. [S5.3]
+  _Un agent consomme environ 4 fois plus de tokens qu'un échange simple, un
+  système à plusieurs agents environ 15 fois plus (chiffres d'Anthropic sur son
+  système de recherche). Mois de publication à compléter._
+- Debenedetti E., Shumailov I., Fan T., Hayes J., Carlini N., Fabian D., Kern C.,
+  Shi C., Terzis A. et Tramèr F. (2025), _Defeating Prompt Injections by
+  Design_, arXiv:2503.18813 (cs.CR), version 2 du 24 juin 2025,
+  https://arxiv.org/abs/2503.18813, consulté le 20 décembre 2026. [S5.3]
+  _CaMeL : 77 % des tâches résolues avec une sécurité prouvable, contre 84 %
+  sans défense, sur AgentDojo._
 - Aizawa K. (2025), _Writing effective tools for AI agents, with AI agents_,
   billet en ligne (Anthropic Engineering), 11 septembre 2025,
   https://www.anthropic.com/engineering/writing-tools-for-agents, consulté le
