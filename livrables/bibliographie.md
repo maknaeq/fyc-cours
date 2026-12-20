@@ -339,9 +339,10 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Mistral AI (2026), _Models Overview_ et _Mistral Small 4_, Mistral AI
   Documentation, https://docs.mistral.ai/models et
   https://docs.mistral.ai/models/mistral-small-4-0-26-03, consulté le
-  25 novembre 2026. [S1.1, S1.3]
+  25 novembre 2026 et le 20 décembre 2026 (prix). [S1.1, S1.3, S5.3]
   _Identifiant daté `mistral-small-2603` et alias `mistral-small-latest` ;
-  `mistral-small-2506` déprécié._
+  `mistral-small-2506` déprécié. Prix au 20/12/2026 : 0,15 $ par million de
+  tokens en entrée, 0,60 $ en sortie._
 - Mistral AI (2026), _Chat Completions_, Mistral AI API Reference,
   https://docs.mistral.ai/api/endpoint/chat, consulté le 26 novembre 2026.
   [S1.3]
