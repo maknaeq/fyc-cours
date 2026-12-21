@@ -1,0 +1,12 @@
+flowchart LR
+  M["Notes nettoyées<br/>(caractères invisibles<br/>retirés), puis lues<br/>par le modèle avec<br/>consigne et balisage"]:::proba --> B["Boucle<br/>de l'agent"]
+  B --> D["Droits vérifiés<br/>par le code à chaque<br/>appel d'outil"]:::impact --> H["Confirmation<br/>de l'action exacte<br/>avant exécution"]:::impact
+  B --> S["Sortie échappée<br/>et en-tête CSP :<br/>aucune image<br/>externe chargée"]:::impact
+  subgraph leg["Légende"]
+    direction LR
+    L1["Borne l'impact"]:::impact
+    L2["Réduit la probabilité"]:::proba
+  end
+  classDef impact fill:#D5F5E3,stroke:#1E8449,color:#1B2631
+  classDef proba fill:#FDEBD0,stroke:#B9770E,color:#1B2631,stroke-dasharray:5 4
+  style leg fill:#FFFFFF,stroke:#BDC3C7
