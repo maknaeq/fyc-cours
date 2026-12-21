@@ -125,6 +125,29 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   _Panorama des propriétés testées (correction, robustesse, équité) et des
   méthodes de test adaptées aux systèmes ML, dont le problème de l'oracle
   face à la non-déterminicité._
+- Anthropic (2026), _Demystifying evals for AI agents_, billet en ligne
+  (Anthropic Engineering), 9 janvier 2026,
+  https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,
+  consulté le 15 décembre 2026. [S4.1]
+  _pass@k et pass^k (exemple de 75 % par essai donnant environ 42 % sur
+  3 essais), 20 à 50 tâches tirées d'échecs réels pour démarrer, évals de
+  capacité contre évals de régression, juge à calibrer sur des humains._
+- Husain H. (2024), _Your AI Product Needs Evals_, billet en ligne (hamel.dev),
+  29 mars 2024, https://hamel.dev/blog/posts/evals/, consulté le
+  15 décembre 2026. [S4.1]
+  _Premier niveau d'évaluation : des tests unitaires à portée limitée, écrits à
+  partir des échecs observés._
+- Chen L., Zaharia M. et Zou J. (2023), How is ChatGPT's behavior changing over
+  time?, papier de recherche, arXiv:2307.09009 (soumis le 18 juillet 2023,
+  v3 du 31 octobre 2023), https://arxiv.org/abs/2307.09009, consulté le
+  15 décembre 2026. [S4.1]
+  _Deux versions de GPT-4 (mars et juin 2023) se comportent très
+  différemment : 84 % contre 51 % sur l'identification des nombres premiers._
+- Thoughtworks (2025), _LLM as a judge_, Technology Radar, novembre 2025
+  (statut Assess), https://www.thoughtworks.com/radar/techniques/llm-as-a-judge,
+  consulté le 15 décembre 2026. [S4.1]
+  _Biais de position et de verbosité, faible robustesse, biais d'auto-préférence
+  quand le juge sert à l'entraînement._
 - Ribeiro M.T., Wu T., Guestrin C. et Singh S. (2020), Beyond accuracy:
   behavioral testing of NLP models with CheckList, in D. Jurafsky, J. Chai,
   N. Schluter et J. Tetreault (coord.), _Proceedings of the 58th Annual Meeting
@@ -300,7 +323,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   inference_, billet de recherche (Connectionism), septembre 2025,
   doi:10.64434/tml.20250910,
   https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/,
-  consulté le 24 novembre 2026. [00.2, S1.2, S4.1]
+  consulté le 24 novembre 2026 (chiffres de S4.1 relus le 15 décembre 2026).
+  [00.2, S1.2, S4.1]
   _Pourquoi température 0 ne garantit pas une réponse identique._
 - Brooker M. (2019), _Timeouts, retries, and backoff with jitter_, Amazon
   Builders' Library, 5 décembre 2019,
@@ -332,7 +356,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   version 1.4.2 (publiée le 24 novembre 2026 ; v1.0.0 le 23 septembre 2026,
   github.com/laravel/ai/releases), https://laravel.com/docs/ai-sdk, consulté
   le 24 novembre 2026 (sections _Tools_ et _Human Tool Approval_ consultées le
-  29 novembre 2026, section _Similarity Search_ le 30 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S4.1]
+  29 novembre 2026, section _Similarity Search_ le 30 novembre 2026, section
+  _Testing_ le 15 décembre 2026). [S2.1, S2.2, S2.3, S3.2, S4.1]
 - Laravel News (2026), _Laravel AI SDK Adds Human-in-the-Loop Tool Approval_,
   article en ligne, annonce faite à Laracon US 2026 (version 0.10.0 du 21 juillet
   2026),
