@@ -151,6 +151,10 @@ de comparaison, une égalité exacte sur le texte le plus fréquent aurait réus
 Ces réponses illustrent la méthode. Elles ne mesurent pas la qualité du modèle :
 une seule question, un petit modèle, 20 essais.
 
+Vous refaites cette mesure sur votre machine dans le dossier `tp-s4-1/` (25 min) :
+le script est fourni et vous écrivez la première propriété. Vos chiffres seront
+différents de ceux-ci.
+
 ### 1.4 Mesurer sur plusieurs essais : pass^k et jeu de référence
 
 Un seul passage ne dit pas si une propriété tient à chaque fois. Dans l'exemple
