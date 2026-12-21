@@ -329,10 +329,32 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Brooker M. (2019), _Timeouts, retries, and backoff with jitter_, Amazon
   Builders' Library, 5 décembre 2019,
   https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/,
-  consulté le 24 novembre 2026. [S1.2, S3.1, S3.2]
+  consulté le 24 novembre 2026 (relu le 21 décembre 2026). [S1.2, S3.1, S3.2]
+  _Choix du timeout, retry à un seul niveau (243 fois la charge sur cinq couches),
+  coupe-circuit difficile à tester, token bucket._
+- Brooker M. (2015), _Exponential Backoff And Jitter_, AWS Architecture Blog,
+  4 mars 2015,
+  https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/,
+  consulté le 21 décembre 2026. [S3.2]
+  _Comparaison de Full Jitter, Equal Jitter et Decorrelated Jitter dans une
+  simulation de clients en concurrence._
+- Brooker M. (2022), _What is Backoff For?_, Marc's Blog, 11 août 2022,
+  https://brooker.co.za/blog/2022/08/11/backoff.html, consulté le
+  21 décembre 2026. [S3.2]
+  _Le backoff aide contre un pic court ou des clients séquentiels, pas contre une
+  surcharge longue._
+- Forero Cuervo A. (2016), _Handling Overload_ (chapitre 21), et Ulrich M.
+  (2016), _Addressing Cascading Failures_ (chapitre 22), dans Beyer B., Jones C.,
+  Petoff J. et Murphy N. R. (dir.), _Site Reliability Engineering_, O'Reilly
+  Media (édition en ligne, sre.google),
+  https://sre.google/sre-book/handling-overload/ et
+  https://sre.google/sre-book/addressing-cascading-failures/, consulté le
+  21 décembre 2026. [S3.2]
+  _Budget de retries (3 tentatives par requête, 10 % de retries par client),
+  vérification du temps restant à chaque étape, mode dégradé rarement exercé._
 - Fowler M. (2014), _CircuitBreaker_, article en ligne (martinfowler.com),
   6 mars 2014, https://martinfowler.com/bliki/CircuitBreaker.html, consulté le
-  24 novembre 2026. [S3.2]
+  24 novembre 2026 (relu le 21 décembre 2026). [S3.2]
 - Anthropic (2024), _Introducing Contextual Retrieval_, billet en ligne
   (Anthropic), 19 septembre 2024,
   https://www.anthropic.com/news/contextual-retrieval, consulté le 30 novembre 2026. [S2.3]
@@ -351,13 +373,17 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - VMware / Broadcom (2026), _Spring AI Reference Documentation_, version 2.1.0
   (publiée le 20 novembre 2026), https://docs.spring.io/spring-ai/reference/,
   consulté le 24 novembre 2026 (pages _Tool Calling_ et _Tool Call Confirmation_
-  consultées le 29 novembre 2026, page _PGvector_ le 30 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
+  consultées le 29 novembre 2026, page _PGvector_ le 30 novembre 2026 ; page
+  _Retry_ et code de `RetryUtils` relus à la version 2.1.1, publiée le
+  17 décembre 2026, le 21 décembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
 - Laravel LLC (2026), _Laravel AI SDK Documentation_ (package `laravel/ai`),
   version 1.4.2 (publiée le 24 novembre 2026 ; v1.0.0 le 23 septembre 2026,
   github.com/laravel/ai/releases), https://laravel.com/docs/ai-sdk, consulté
   le 24 novembre 2026 (sections _Tools_ et _Human Tool Approval_ consultées le
   29 novembre 2026, section _Similarity Search_ le 30 novembre 2026, section
-  _Testing_ le 15 décembre 2026). [S2.1, S2.2, S2.3, S3.2, S4.1]
+  _Testing_ le 15 décembre 2026 ; section _Failover_ et code de
+  `HandlesFailoverErrors` relus au tag v1.6.0, publié le 8 décembre 2026, le
+  21 décembre 2026). [S2.1, S2.2, S2.3, S3.2, S4.1]
 - Laravel News (2026), _Laravel AI SDK Adds Human-in-the-Loop Tool Approval_,
   article en ligne, annonce faite à Laracon US 2026 (version 0.10.0 du 21 juillet
   2026),
@@ -375,8 +401,10 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   24 novembre 2026 (pages citées dans les rubriques « Ressources » des chapitres
   00 et 01 consultées le 26 novembre 2026 ; page _Validation_ consultée le
   26 novembre 2026 ; pages citées en ligne dans les énoncés des TP S1.3 et S2.4
-  consultées le 29 novembre 2026, page _Blade Templates_ le 2 décembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
-  S2.4, S3.1, S4.2, S5.2]
+  consultées le 29 novembre 2026, page _Blade Templates_ le 2 décembre 2026,
+  pages _HTTP Client_ (section _Retries_), _Queues_ et _Cache_ le 21 décembre
+  2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
+  S2.4, S3.1, S3.2, S4.2, S5.2]
   _Documentation distincte de celle du Laravel AI SDK (`laravel.com/docs/ai-sdk`,
   package `laravel/ai` séparé)._
 - NGINX (2026), _Module ngx_http_fastcgi_module_ (directive
@@ -384,8 +412,10 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html, consulté le
   25 novembre 2026. [S1.2]
 - Resilience4j (2026), _Resilience4j User Guide_, version 2.4.0 (publiée le
-  14 mars 2026), https://resilience4j.readme.io/, consulté le 24 novembre 2026.
-  [S3.2]
+  14 mars 2026), https://resilience4j.readme.io/, consulté le 24 novembre 2026
+  (page _CircuitBreaker_ relue le 21 décembre 2026). [S3.2]
+  _États, seuil d'échecs (50 % par défaut), 100 appels minimum, pause de 60 s,
+  seuil d'appels lents._
 - The PHP Group (2026), _PHP Manual : set_time_limit_ (note sur
   `max_execution_time`), https://www.php.net/manual/en/function.set-time-limit.php,
   consulté le 24 novembre 2026. [00.2, S1.2]
@@ -424,7 +454,7 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Mistral AI (2026), _Models Overview_ et _Mistral Small 4_, Mistral AI
   Documentation, https://docs.mistral.ai/models et
   https://docs.mistral.ai/models/mistral-small-4-0-26-03, consulté le
-  25 novembre 2026 et le 20 décembre 2026 (prix). [S1.1, S1.3, S5.3]
+  25 novembre 2026 et le 20 décembre 2026 (prix, relus le 21 décembre 2026). [S1.1, S1.3, S3.2, S5.3]
   _Identifiant daté `mistral-small-2603` et alias `mistral-small-latest` ;
   `mistral-small-2506` déprécié. Prix au 20/12/2026 : 0,15 $ par million de
   tokens en entrée, 0,60 $ en sortie._
@@ -473,6 +503,16 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   consulté le 26 novembre 2026. [00.3]
   _Mode gratuit par défaut, aux limites les plus basses, et paliers du mode
   payant._
+- OpenAI (2026), _Rate limits_, OpenAI Platform Documentation,
+  https://platform.openai.com/docs/guides/rate-limits, consulté le
+  21 décembre 2026. [S3.2]
+  _En-tête `Retry-After`, 429 `rate_limit_exceeded` et 503
+  `server_is_overloaded`, 429 aussi pour la facturation (lire `error.code`),
+  limiter le nombre de tentatives et la durée totale, retry des SDK officiels._
+- Anthropic (2026), _Errors_, Claude API Docs,
+  https://docs.claude.com/en/api/errors, consulté le 21 décembre 2026. [S3.2]
+  _429 de plafond de dépense sans `retry-after`, 529 de surcharge, erreur possible
+  en plein flux après un statut 200, SDK qui réessaie 2 fois par défaut._
 
 ## Outils
 
@@ -525,10 +565,11 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   _Tags disponibles, par version de pgvector et de PostgreSQL._
 - Ollama (2026), _Windows_, _FAQ_ et _Context length_, Ollama Documentation,
   https://docs.ollama.com/windows, https://docs.ollama.com/faq et
-  https://docs.ollama.com/context-length, consulté le 26 novembre 2026. [00.3]
+  https://docs.ollama.com/context-length, consulté le 26 novembre 2026 (page
+  _FAQ_ relue le 21 décembre 2026). [00.3, S3.2]
   _Pilote NVIDIA minimal, variables d'environnement sous Windows, déchargement
   après 5 minutes, contexte de 4 096 tokens (4 k sous 24 Go de VRAM) et
-  `OLLAMA_CONTEXT_LENGTH`._
+  `OLLAMA_CONTEXT_LENGTH` ; réponse 503 quand la file de requêtes est pleine._
 - Ollama (2026), _llama3.2_, Ollama Library, https://ollama.com/library/llama3.2,
   consulté le 26 novembre 2026. [00.3]
   _Tailles des variantes 1b (1,3 Go) et 3b (2,0 Go), prise en charge des outils._

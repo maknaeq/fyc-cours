@@ -1,0 +1,8 @@
+flowchart LR
+  F["Fermé<br/>appels autorisés,<br/>échecs comptés"]:::ok -->|"seuil<br/>d'échecs"| O["Ouvert<br/>appels refusés sans<br/>appeler le fournisseur"]:::ko
+  O -->|"pause<br/>finie"| H["Demi-ouvert<br/>un appel d'essai"]:::part
+  H -->|"essai réussi"| F
+  H -->|"essai échoué"| O
+  classDef ok fill:#D5F5E3,stroke:#1E8449,color:#1B2631
+  classDef ko fill:#FADBD8,stroke:#C0392B,color:#1B2631
+  classDef part fill:#FDEBD0,stroke:#B9770E,color:#1B2631,stroke-dasharray:5 4
