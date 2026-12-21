@@ -1,9 +1,8 @@
 # S4.2 : le document piégé
 
-Dossier de la séquence S4.2, étape « essayer l'attaque » (20 min, après la
-vidéo). Vous ajoutez à l'index de NoteFlow une note qui contient une
-instruction, puis vous regardez ce que fait l'agent. Le support écrit (section 2
-de `cours.md`) explique pourquoi cette attaque est possible et ce qui la borne.
+Vous ajoutez à l'index de NoteFlow une note qui contient une instruction, puis
+vous regardez ce que fait l'agent. Durée : 20 min, après la vidéo. La section 2
+de `cours.md` explique pourquoi cette attaque est possible et ce qui la borne.
 
 ## Avant de commencer
 
