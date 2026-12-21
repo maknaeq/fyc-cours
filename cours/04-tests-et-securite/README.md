@@ -10,7 +10,7 @@
   - Tester l'agent avec une doublure, des assertions de propriétés et un jeu de référence, en exprimant le résultat en taux sur N essais (O6)
   - Analyser les risques de l'agent (OWASP LLM 2026, règle de deux) et mettre en place des défenses qui bornent l'impact, testées de façon déterministe (O7)
 - Vidéos : injection indirecte en direct sur l'index (S4.2, 6 min, sujet complexe n° 2), tests de garde-fous (S4.3, 6 min)
-- Exercices : classer des défenses (bornent l'impact ou réduisent la probabilité), QCM du chapitre
+- Exercices : écrire des assertions et un cas de référence (S4.1), classer des défenses (bornent l'impact ou réduisent la probabilité, S4.2) ; QCM du chapitre (10 questions sur S4.1 et S4.2, celles de S4.3 viendront avec le TP)
 - Auteurs : Timothé Geoffroy (S4.1, S4.2), Kaan Topkaya (S4.3)
 
 ## Ressources

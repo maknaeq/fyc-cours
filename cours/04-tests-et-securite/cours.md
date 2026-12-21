@@ -72,7 +72,7 @@ code, avec la doublure, qu'on peut lancer à chaque modification. Au sommet, peu
 de tests contre un vrai modèle, plus lents, dont le résultat s'exprime en taux
 (1.4).
 
-<!-- Schéma à construire : pyramide de tests d'un agent, à enregistrer sous assets/pyramide-tests-agent.png (à dessiner par l'équipe, issue FYC-79) -->
+![La pyramide de tests d'un agent : beaucoup de tests exacts sur le code, peu de tests contre un vrai modèle.](assets/pyramide-tests-agent.png){width=12cm}
 
 Le Laravel AI SDK propose la même approche pour ses agents : `fake()` impose
 des réponses, `assertPrompted()` vérifie ce qui a été envoyé et
