@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph PA["Projet A"]
+    NA["Note de A<br/>à protéger"]
+  end
+  subgraph PB["Projet B"]
+    NB["Note<br/>piégée"]
+    T["Tâche dans B :<br/>titre = copie<br/>de la note de A"]
+  end
+  NB -->|"creer_tache"| T
+  NA -.->|"recopiée"| T
+  T --> V(["Membres de B<br/>sans accès à A<br/>voient le titre"])
+  classDef mal fill:#FADBD8,stroke:#B03A2E,color:#1B2631
+  class T,V mal

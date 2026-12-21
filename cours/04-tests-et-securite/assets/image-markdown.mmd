@@ -1,0 +1,8 @@
+flowchart LR
+  A["Note piégée :<br/>la réponse contient<br/>une image avec le<br/>CONTENU dans l'adresse"] --> P{"Affichage<br/>de la réponse"}
+  P -->|"Markdown<br/>interprété"| L["Le navigateur charge<br/>l'image, sans clic :<br/>requête vers<br/>exemple.test"] --> X(["Fuite du<br/>CONTENU"])
+  P -->|"Texte échappé<br/>par e()<br/>(NoteFlow)"| T["Le texte s'affiche<br/>tel quel, aucune<br/>image chargée"] --> Y(["Pas de<br/>fuite"])
+  classDef mal fill:#FADBD8,stroke:#B03A2E,color:#1B2631
+  classDef bien fill:#D5F5E3,stroke:#1E8449,color:#1B2631
+  class L,X mal
+  class T,Y bien

@@ -1,0 +1,14 @@
+flowchart LR
+  A["A · Entrées non fiables<br/>notes de plusieurs<br/>membres"]
+  B["B · Données privées<br/>notes des projets<br/>de l'utilisateur"]
+  C["C · Changer d'état<br/>ou communiquer<br/>creer_tache écrit en base<br/>réseau : fermé (2.2)"]
+  A --> Q
+  B --> Q
+  C --> Q
+  Q{"A, B et C<br/>réunis ?"}
+  Q -->|"oui :<br/>NoteFlow"| H["Pas d'action<br/>en autonomie :<br/>confirmation de<br/>creer_tache (S2.2)"]
+  Q -.->|"deux<br/>au plus"| F["Autonomie<br/>possible"]
+  classDef prop fill:#EEF2F7,stroke:#34495E,color:#1B2631
+  classDef ok fill:#D5F5E3,stroke:#1E8449,color:#1B2631
+  class A,B,C prop
+  class H ok
