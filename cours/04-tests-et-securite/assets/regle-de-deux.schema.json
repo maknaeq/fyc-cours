@@ -1,0 +1,69 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 60,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "Entrées non fiables",
+      "icon": "file-text",
+      "tag": "A",
+      "height": 190
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "Données privées",
+      "icon": "lock",
+      "tag": "B",
+      "height": 190
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "Agir ou communiquer",
+      "icon": "pencil",
+      "tag": "C",
+      "height": 190
+    },
+    {
+      "id": "h",
+      "col": 0,
+      "row": 1,
+      "title": "Les trois réunis : confirmation humaine",
+      "icon": "hand",
+      "span": 3,
+      "width": 600,
+      "style": "accent",
+      "icon_left": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "h",
+      "to_side": "left",
+      "from_side": "bottom"
+    },
+    {
+      "from": "b",
+      "to": "h"
+    },
+    {
+      "from": "c",
+      "to": "h",
+      "to_side": "right",
+      "from_side": "bottom"
+    }
+  ],
+  "gap_y": 60
+}

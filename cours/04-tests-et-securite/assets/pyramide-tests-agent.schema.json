@@ -1,0 +1,44 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1
+  ],
+  "gap_x": 60,
+  "nodes": [
+    {
+      "id": "h",
+      "col": 0,
+      "row": 0,
+      "title": "Vrai modèle",
+      "text": "peu de tests, un taux",
+      "icon": "brain",
+      "width": 420,
+      "style": "ink",
+      "icon_left": true
+    },
+    {
+      "id": "m",
+      "col": 0,
+      "row": 1,
+      "title": "Propriétés",
+      "text": "sur plusieurs essais",
+      "icon": "list-checks",
+      "width": 660,
+      "icon_left": true
+    },
+    {
+      "id": "b",
+      "col": 0,
+      "row": 2,
+      "title": "Code avec la doublure",
+      "text": "beaucoup de tests, résultat exact",
+      "icon": "circle-check",
+      "width": 900,
+      "style": "accent",
+      "icon_left": true
+    }
+  ],
+  "edges": [],
+  "gap_y": 14
+}

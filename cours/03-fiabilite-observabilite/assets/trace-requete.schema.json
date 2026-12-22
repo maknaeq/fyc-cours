@@ -1,0 +1,66 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 110,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "Modèle",
+      "icon": "brain",
+      "style": "ink",
+      "height": 170,
+      "text": "1 ligne de journal"
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "Outil",
+      "icon": "wrench",
+      "height": 170,
+      "text": "1 ligne de journal"
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "Modèle",
+      "icon": "brain",
+      "style": "ink",
+      "height": 170,
+      "text": "1 ligne de journal"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Une requête, un seul request_id",
+      "nodes": [
+        "a",
+        "b",
+        "c"
+      ],
+      "pad": 30
+    }
+  ]
+}

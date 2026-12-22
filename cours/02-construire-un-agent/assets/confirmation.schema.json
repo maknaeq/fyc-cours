@@ -1,0 +1,71 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "gap_x": 55,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "Agent",
+      "text": "propose une tâche",
+      "icon": "brain",
+      "style": "ink",
+      "height": 180
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "Attente",
+      "text": "rien n'est écrit",
+      "icon": "history",
+      "height": 180
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "Utilisateur",
+      "text": "confirme",
+      "icon": "hand",
+      "style": "accent",
+      "height": 180
+    },
+    {
+      "id": "d",
+      "col": 3,
+      "row": 0,
+      "title": "Base",
+      "text": "tâche créée",
+      "logo": "postgresql",
+      "height": 180
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ]
+}

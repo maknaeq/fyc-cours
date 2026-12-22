@@ -326,6 +326,8 @@ agents](https://www.anthropic.com/engineering/building-effective-agents)). Dans
 un **workflow**, l'ordre des étapes est écrit dans le code, et le modèle n'est
 appelé qu'aux endroits prévus (« through predefined code paths »). Dans un
 **agent**, c'est le modèle qui choisit ses étapes et les outils qu'il appelle.
+![Workflow ou agent : qui choisit l'étape suivante.](assets/workflow-agent.png){width=100%}
+
 Pour savoir dans quel cas on se trouve, il suffit de regarder qui choisit
 l'étape suivante.
 
@@ -398,7 +400,7 @@ siennes. Dans le TP, l'énumération `StopReason` en prévoit quatre :
 
 La boucle ne s'arrête jamais sans indiquer l'une de ces raisons.
 
-![La boucle de l'agent NoteFlow et ses quatre sorties.](assets/boucle-agent.png){width=13cm}
+![La boucle de l'agent NoteFlow et ses quatre sorties.](assets/boucle-agent.png){width=100%}
 
 Voici à quoi ressemble la boucle, en version simplifiée. La confirmation est
 traitée en 2.4, et vous écrirez le reste à l'étape 5 du TP S2.4.
@@ -522,6 +524,8 @@ enregistrés sans redemander quoi que ce soit au modèle, et elle revérifie les
 droits de l'utilisateur à ce moment-là. 12-Factor Agents en fait l'un de ses
 principes (le facteur 6) : on doit pouvoir mettre un agent en pause et le
 relancer avec une API simple.
+
+![La confirmation : rien n'est écrit avant le clic de l'utilisateur.](assets/confirmation.png){width=100%}
 
 ```text
 requête 1   POST /agent                  boucle → creer_tache proposé → AwaitingApproval
@@ -657,7 +661,9 @@ La récupération est un problème de recherche d'information, et elle s'évalue
 avec des mesures de recherche
 ([Husain et Shankar](https://hamel.dev/blog/posts/evals-faq/how-should-i-approach-evaluating-my-rag-system.html)).
 
-![Le pipeline de récupération : indexer, chercher, mesurer.](assets/pipeline-rag.png){width=100%}
+![Indexer, une fois : chaque note devient un vecteur rangé dans la base.](assets/rag-indexer.png){width=100%}
+
+![Chercher, à chaque question : avec le même modèle, et seulement dans ses projets.](assets/rag-chercher.png){width=100%}
 
 On construit chaque étape sur les 26 notes du fil rouge, avec PostgreSQL seul :
 la recherche par les mots, par le sens, puis la mesure. Les frameworks
@@ -874,6 +880,8 @@ par l'application. À la place, le filtre va dans la requête.
 
 On a deux recherches. Laquelle est la meilleure ? Essayer trois questions à
 l'œil donne une impression, pas une réponse.
+
+![Mesurer : on rejoue des questions dont on connaît les bonnes notes.](assets/rag-mesurer.png){width=100%}
 
 On construit un **jeu de référence** : des questions, chacune avec les notes qui
 y répondent. On l'écrit à la main, en lisant les notes, avant de lancer les

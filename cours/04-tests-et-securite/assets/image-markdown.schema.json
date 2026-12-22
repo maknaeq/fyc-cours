@@ -1,0 +1,78 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 80,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "Réponse piégée",
+      "text": "image + secret dans l'adresse",
+      "icon": "file-text",
+      "span": 1
+    },
+    {
+      "id": "x",
+      "col": 1,
+      "row": 0,
+      "title": "Markdown interprété",
+      "text": "le navigateur charge",
+      "icon": "image"
+    },
+    {
+      "id": "l",
+      "col": 2,
+      "row": 0,
+      "title": "Fuite",
+      "icon": "octagon-x",
+      "style": "accent"
+    },
+    {
+      "id": "t",
+      "col": 1,
+      "row": 1,
+      "title": "Texte échappé",
+      "text": "rien ne se charge",
+      "icon": "shield-check"
+    },
+    {
+      "id": "s",
+      "col": 2,
+      "row": 1,
+      "title": "Pas de fuite",
+      "icon": "circle-check"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "x",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "x",
+      "to": "l",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "a",
+      "to": "t",
+      "from_side": "bottom",
+      "to_side": "left"
+    },
+    {
+      "from": "t",
+      "to": "s",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ]
+}

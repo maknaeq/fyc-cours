@@ -1,0 +1,55 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 150,
+  "nodes": [
+    {
+      "id": "m",
+      "col": 0,
+      "row": 0,
+      "icon": "brain",
+      "style": "ink",
+      "title": "Modèle",
+      "height": 190
+    },
+    {
+      "id": "a",
+      "col": 1,
+      "row": 0,
+      "logo": "laravel",
+      "title": "NoteFlow",
+      "height": 190
+    },
+    {
+      "id": "db",
+      "col": 2,
+      "row": 0,
+      "logo": "postgresql",
+      "title": "Base",
+      "height": 190
+    }
+  ],
+  "edges": [
+    {
+      "from": "m",
+      "to": "a",
+      "from_side": "right",
+      "to_side": "left",
+      "label": "demande",
+      "dy": -20
+    },
+    {
+      "from": "a",
+      "to": "db",
+      "from_side": "right",
+      "to_side": "left",
+      "label": "exécute",
+      "dy": -20
+    }
+  ]
+}

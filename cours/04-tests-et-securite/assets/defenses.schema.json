@@ -1,0 +1,82 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 60,
+  "nodes": [
+    {
+      "id": "d",
+      "col": 0,
+      "row": 0,
+      "title": "Droits",
+      "icon": "lock",
+      "height": 160
+    },
+    {
+      "id": "c",
+      "col": 1,
+      "row": 0,
+      "title": "Confirmation",
+      "icon": "hand",
+      "height": 160
+    },
+    {
+      "id": "s",
+      "col": 2,
+      "row": 0,
+      "title": "Sortie contrôlée",
+      "icon": "shield-check",
+      "height": 160
+    },
+    {
+      "id": "f",
+      "col": 0,
+      "row": 1,
+      "title": "Filtres",
+      "icon": "filter",
+      "height": 160
+    },
+    {
+      "id": "k",
+      "col": 1,
+      "row": 1,
+      "title": "Consignes",
+      "icon": "message-square",
+      "height": 160
+    },
+    {
+      "id": "m",
+      "col": 2,
+      "row": 1,
+      "title": "Balisage",
+      "icon": "code",
+      "height": 160
+    }
+  ],
+  "edges": [],
+  "row_gaps": {
+    "0": 90
+  },
+  "groups": [
+    {
+      "label": "Borner l'impact : à faire d'abord",
+      "nodes": [
+        "d",
+        "c",
+        "s"
+      ]
+    },
+    {
+      "label": "Réduire la probabilité : en plus",
+      "nodes": [
+        "f",
+        "k",
+        "m"
+      ]
+    }
+  ]
+}

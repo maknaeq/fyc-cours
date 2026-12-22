@@ -38,6 +38,8 @@ En dessous de ces trois couches, il y a l'**infrastructure** : base de données,
 envoi d'e-mails, appels HTTP vers des services externes. C'est là que vivra
 l'appel à une IA.
 
+![Les trois couches : les dépendances vont vers le domaine.](assets/couches.png){width=100%}
+
 La règle qui compte : **les dépendances vont vers l'intérieur**. Le contrôleur
 connaît le service, le service connaît le domaine, mais le domaine ne connaît
 personne. Un objet métier ne sait pas qu'il existe une base de données, encore
@@ -186,6 +188,8 @@ mais la testabilité : piloter l'application par des tests automatisés et la
 développer isolée de ses bases de données et de ses services. L'hexagone n'a
 aucune signification particulière : il laisse simplement de la place pour
 dessiner les ports.
+
+![Un port, trois adaptateurs : le métier ne connaît que le port.](assets/port-adaptateurs.png){width=100%}
 
 Il y a deux sortes de ports : ceux par lesquels on pilote l'application (un cas
 d'usage comme « résumer une note », appelé par le contrôleur HTTP) et ceux que
@@ -465,6 +469,8 @@ huit premiers processus sont occupés, les deux autres requêtes attendent. Un
 onzième utilisateur veut simplement ouvrir la page d'accueil : il attend
 aussi, parce qu'aucun processus n'est libre. Pour lui, le site est en panne.
 
+![Lundi, 9 h : tous les processus attendent l'IA, le reste du site aussi.](assets/site-bloque.png){width=100%}
+
 **Lundi, 9 h 01.** Le fournisseur ralentit. Les appels prennent maintenant
 plus d'une minute. L'équipe comptait sur le délai maximal de PHP
 (`max_execution_time`, trente secondes, voir la note de
@@ -523,6 +529,8 @@ de 9 h 05 et le changement de modèle de mardi. Elles font partie d'une liste de
 cinq caractéristiques qu'aucune base de données ni aucun service de paiement ne
 présente ensemble. Les deux autres ne se voient pas un lundi matin, mais elles
 cassent tout autant.
+
+![Les cinq caractéristiques d'un agent IA.](assets/cinq-caracteristiques.png){width=100%}
 
 **Latence variable et élevée.** C'est le lundi de 9 h. Un appel à un modèle
 prend de quelques secondes à plusieurs minutes, selon la longueur de la

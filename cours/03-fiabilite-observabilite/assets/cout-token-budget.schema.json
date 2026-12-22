@@ -1,0 +1,70 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "gap_x": 60,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "0,00069 $",
+      "text": "un appel",
+      "icon": "brain",
+      "height": 180
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "0,0038 $",
+      "text": "une requête",
+      "icon": "message-square",
+      "height": 180
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "3,84 $",
+      "text": "un mois",
+      "icon": "calendar",
+      "height": 180
+    },
+    {
+      "id": "d",
+      "col": 3,
+      "row": 0,
+      "title": "10 $",
+      "text": "le budget",
+      "icon": "wallet",
+      "style": "accent",
+      "height": 180
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ]
+}

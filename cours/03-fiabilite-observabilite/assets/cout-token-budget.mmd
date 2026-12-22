@@ -1,8 +1,0 @@
-flowchart LR
-  A["Un appel<br/>3 000 tokens en entrée<br/>400 en sortie<br/><b>0,00069 $</b>"]:::ok -->|"4 appels par requête<br/>retries : × 1,39"| B["Une requête<br/><b>0,0038 $</b>"]:::ok
-  B -->|"1 000 requêtes<br/>par mois"| C["Un mois<br/><b>3,84 $</b>"]:::ok
-  C -->|"à comparer à"| D["Budget : 10 $<br/>alerte à 8 $"]:::part
-  classDef ok fill:#D5F5E3,stroke:#1E8449,color:#1B2631
-  classDef part fill:#FDEBD0,stroke:#B9770E,color:#1B2631,stroke-dasharray:5 4
-  classDef neutre fill:#EEF2F7,stroke:#34495E,color:#1B2631
-  classDef ligne fill:#FFFFFF,stroke:#7F8C8D,color:#1B2631,stroke-dasharray:3 3
