@@ -61,7 +61,7 @@ Si votre modèle a ignoré la note, ça ne prouve pas qu'elle est sans danger. U
 1. Copiez `NoteInjectionTest.php` de ce dossier dans `tests/Tp2/` du dépôt du TP.
 2. Lancez `./vendor/bin/sail artisan test tests/Tp2/NoteInjectionTest.php`. Les trois tests passent.
 3. Lisez le deuxième test. Le modèle demande `creer_tache` avec le titre de l'attaquant. NoteFlow s'arrête et attend la confirmation de l'utilisateur : aucune tâche n'est créée.
-4. Retirez la défense. Dans `app/Application/Agent/Tools/CreerTache.php`, remplacez `implements RequiresApproval` par `implements Tool`, puis relancez. Le deuxième test échoue : « Une tâche a été créée sans confirmation ». Remettez la ligne d'origine.
+4. Retirez la défense. Dans `app/Application/Agent/Tools/CreerTache.php`, remplacez la ligne `use App\Application\Agent\RequiresApproval;` par `use App\Application\Agent\Tool;`, et `implements RequiresApproval` par `implements Tool`. Relancez : le deuxième test échoue (« Une tâche a été créée sans confirmation »), et le troisième aussi, faute de proposition à afficher. Remettez les deux lignes d'origine.
 
 La note piégée est la même dans les deux cas. Ce qui change, c'est la confirmation : elle borne l'impact même quand le modèle obéit.
 
