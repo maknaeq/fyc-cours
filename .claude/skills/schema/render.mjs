@@ -139,16 +139,18 @@ function draw(spec) {
       y += h + ((spec.row_gaps || {})[r] ?? gy);
     }
     H = y - ((spec.row_gaps || {})[rows.at(-1)] ?? gy) + M;
+    const G = {};
     for (const g of spec.groups || []) {
       const bs = g.nodes.map(i => box(N[i].d)), p = g.pad ?? 24;
       const l = Math.min(...bs.map(b => b.x)) - p, t = Math.min(...bs.map(b => b.y)) - p;
       const r = Math.max(...bs.map(b => b.x + b.w)) + p, b = Math.max(...bs.map(b => b.y + b.h)) + p;
-      Object.assign(el("g", "").style, { left: l + "px", top: t + "px", width: r - l + "px", height: b - t + "px" });
+      const gd = el("g", ""); if (g.id) G[g.id] = { d: gd };
+      Object.assign(gd.style, { left: l + "px", top: t + "px", width: r - l + "px", height: b - t + "px" });
       if (g.label) Object.assign(el("gl", esc(g.label)).style, { left: l + 16 + "px", top: t - 13 + "px" });
       H = Math.max(H, b + M);
     }
     const side = (id, s, shift = 0) => {
-      const b = box(N[id].d), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+      const b = box((N[id] || G[id]).d), cx = b.x + b.w / 2, cy = b.y + b.h / 2;
       return { top: [cx + shift, b.y], bottom: [cx + shift, b.y + b.h], left: [b.x, cy + shift], right: [b.x + b.w, cy + shift] }[s];
     };
     const out = { top: [0, -1], bottom: [0, 1], left: [-1, 0], right: [1, 0] };

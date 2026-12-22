@@ -2,20 +2,20 @@
   "kind": "flow",
   "width": 1050,
   "cols": [
-    0.85,
-    0.95,
-    0.8
+    1,
+    1,
+    1
   ],
-  "gap_x": 270,
-  "gap_y": 160,
+  "gap_x": 150,
   "nodes": [
     {
-      "id": "u",
+      "id": "m",
       "col": 0,
       "row": 0,
-      "icon": "user",
-      "title": "Utilisateur",
-      "height": 360
+      "icon": "brain",
+      "style": "ink",
+      "title": "Modèle",
+      "height": 190
     },
     {
       "id": "a",
@@ -23,100 +23,33 @@
       "row": 0,
       "logo": "laravel",
       "title": "NoteFlow",
-      "text": "vérifie, puis exécute",
-      "height": 360
-    },
-    {
-      "id": "m",
-      "col": 2,
-      "row": 0,
-      "style": "ink",
-      "icon": "brain",
-      "title": "Modèle",
-      "text": "ne produit\nque du texte",
-      "height": 360
+      "height": 190
     },
     {
       "id": "db",
-      "col": 1,
-      "row": 1,
+      "col": 2,
+      "row": 0,
       "logo": "postgresql",
-      "title": "Tâches",
-      "text": "le modèle n'y accède jamais"
+      "title": "Base",
+      "height": 190
     }
   ],
   "edges": [
     {
-      "from": "u",
-      "to": "a",
-      "from_side": "right",
-      "to_side": "left",
-      "from_shift": -40,
-      "to_shift": -40,
-      "dy": -22,
-      "label": "question"
-    },
-    {
-      "from": "a",
-      "to": "u",
-      "from_side": "left",
-      "to_side": "right",
-      "from_shift": 60,
-      "to_shift": 60,
-      "dy": -22,
-      "label": "réponse"
-    },
-    {
-      "from": "a",
-      "to": "m",
-      "from_side": "right",
-      "to_side": "left",
-      "from_shift": -130,
-      "to_shift": -130,
-      "dy": -22,
-      "num": 1,
-      "label": "question + contrats"
-    },
-    {
       "from": "m",
       "to": "a",
-      "from_side": "left",
-      "to_side": "right",
-      "from_shift": -50,
-      "to_shift": -50,
-      "dy": -22,
-      "num": 2,
-      "label": "demande d'appel"
-    },
-    {
-      "from": "a",
-      "to": "m",
       "from_side": "right",
       "to_side": "left",
-      "from_shift": 50,
-      "to_shift": 50,
-      "dy": -22,
-      "num": 4,
-      "label": "résultat"
-    },
-    {
-      "from": "m",
-      "to": "a",
-      "from_side": "left",
-      "to_side": "right",
-      "from_shift": 130,
-      "to_shift": 130,
-      "dy": -22,
-      "num": 5,
-      "label": "réponse finale"
+      "label": "demande",
+      "dy": -20
     },
     {
       "from": "a",
       "to": "db",
-      "num": 3,
+      "from_side": "right",
+      "to_side": "left",
       "label": "exécute",
-      "code": "lister_taches_ouvertes",
-      "accent": true
+      "dy": -20
     }
   ]
 }

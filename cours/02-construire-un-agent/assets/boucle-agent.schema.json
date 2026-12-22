@@ -2,217 +2,125 @@
   "kind": "flow",
   "width": 1050,
   "cols": [
-    1.2,
-    0.95
+    1,
+    1,
+    1,
+    1
   ],
-  "gap_x": 130,
-  "margin_left": 200,
-  "gap_y": 64,
+  "gap_x": 30,
+  "row_gaps": {
+    "0": 120
+  },
   "nodes": [
     {
       "id": "q",
       "col": 0,
       "row": 0,
-      "title": "Question de l'utilisateur",
-      "text": "Historique : consigne + question",
       "icon": "message-square",
-      "icon_left": true
-    },
-    {
-      "id": "c",
-      "col": 0,
-      "row": 1,
-      "title": "étape ≤ maxSteps ?",
-      "icon": "history",
-      "icon_left": true
+      "title": "Question",
+      "height": 170
     },
     {
       "id": "m",
-      "col": 0,
-      "row": 2,
+      "col": 1,
+      "row": 0,
       "style": "ink",
-      "title": "Un tour du modèle",
-      "text": "il reçoit l'historique et les contrats des outils",
       "icon": "brain",
-      "icon_left": true
+      "title": "Modèle",
+      "height": 170
     },
     {
-      "id": "t",
-      "col": 0,
-      "row": 3,
-      "title": "Demande d'outil ?",
+      "id": "o",
+      "col": 3,
+      "row": 0,
       "icon": "wrench",
-      "icon_left": true
-    },
-    {
-      "id": "k",
-      "col": 0,
-      "row": 4,
-      "title": "Outil connu et arguments valides ?",
-      "icon": "shield-check",
-      "icon_left": true
-    },
-    {
-      "id": "w",
-      "col": 0,
-      "row": 5,
-      "title": "Outil qui écrit ?",
-      "code": "RequiresApproval",
-      "icon": "pencil",
-      "icon_left": true
-    },
-    {
-      "id": "x",
-      "col": 0,
-      "row": 6,
-      "title": "Le code exécute l'outil",
-      "text": "avec les droits de l'utilisateur",
-      "icon": "search",
-      "icon_left": true
-    },
-    {
-      "id": "r",
-      "col": 0,
-      "row": 7,
-      "title": "Résultat ajouté à l'historique",
-      "icon": "list-checks",
-      "icon_left": true
-    },
-    {
-      "id": "sl",
-      "col": 1,
-      "row": 1,
-      "style": "accent",
-      "title": "StepLimit",
-      "text": "plafond atteint",
-      "icon": "octagon-x",
-      "icon_left": true
-    },
-    {
-      "id": "v",
-      "col": 1,
-      "row": 3,
-      "title": "Cite des notes reçues ?",
-      "text": "vérifié par le code",
-      "icon": "file-text",
-      "icon_left": true
+      "title": "Outils",
+      "height": 170
     },
     {
       "id": "a",
-      "col": 1,
-      "row": 4,
-      "style": "accent",
-      "title": "Answered",
-      "width": 260,
+      "col": 0,
+      "row": 1,
       "icon": "circle-check",
-      "icon_left": true
-    },
-    {
-      "id": "p",
-      "col": 1,
-      "row": 5,
-      "style": "accent",
-      "title": "AwaitingApproval",
-      "text": "action enregistrée",
-      "icon": "hand",
-      "icon_left": true
+      "title": "Répondu",
+      "text": "Answered",
+      "height": 180
     },
     {
       "id": "d",
       "col": 1,
-      "row": 2,
-      "style": "accent",
-      "title": "DontKnow",
-      "width": 260,
+      "row": 1,
       "icon": "circle-help",
-      "icon_left": true
+      "title": "Je ne sais pas",
+      "text": "DontKnow",
+      "height": 180
+    },
+    {
+      "id": "p",
+      "col": 2,
+      "row": 1,
+      "icon": "hand",
+      "title": "À confirmer",
+      "text": "AwaitingApproval",
+      "height": 180
+    },
+    {
+      "id": "s",
+      "col": 3,
+      "row": 1,
+      "icon": "octagon-x",
+      "title": "Plafond",
+      "text": "StepLimit",
+      "height": 180
+    }
+  ],
+  "groups": [
+    {
+      "id": "fin",
+      "label": "La boucle s'arrête",
+      "nodes": [
+        "a",
+        "d",
+        "p",
+        "s"
+      ],
+      "pad": 20
     }
   ],
   "edges": [
     {
       "from": "q",
-      "to": "c"
-    },
-    {
-      "from": "c",
       "to": "m",
-      "label": "oui"
-    },
-    {
-      "from": "c",
-      "to": "sl",
       "from_side": "right",
-      "to_side": "left",
-      "label": "non"
+      "to_side": "left"
     },
     {
       "from": "m",
-      "to": "t"
-    },
-    {
-      "from": "t",
-      "to": "v",
+      "to": "o",
       "from_side": "right",
       "to_side": "left",
-      "label": "non, du texte"
-    },
-    {
-      "from": "v",
-      "to": "d",
-      "from_side": "top",
-      "to_side": "bottom",
-      "label": "non"
-    },
-    {
-      "from": "v",
-      "to": "a",
-      "label": "oui"
-    },
-    {
-      "from": "t",
-      "to": "k",
-      "label": "oui"
-    },
-    {
-      "from": "k",
-      "to": "w",
-      "label": "oui"
-    },
-    {
-      "from": "k",
-      "to": "r",
-      "from_side": "left",
-      "to_side": "left",
-      "out": 40,
-      "label": "non : erreur",
-      "label_seg": 1,
-      "dx": 6
-    },
-    {
-      "from": "w",
-      "to": "p",
-      "from_side": "right",
-      "to_side": "left",
-      "label": "oui"
-    },
-    {
-      "from": "w",
-      "to": "x",
-      "label": "non"
-    },
-    {
-      "from": "x",
-      "to": "r"
-    },
-    {
-      "from": "r",
-      "to": "c",
-      "from_side": "left",
-      "to_side": "left",
-      "out": 130,
-      "label": "tour suivant",
-      "label_seg": 1,
+      "from_shift": -30,
+      "to_shift": -30,
+      "label": "demande un outil",
+      "dy": -20,
       "accent": true
+    },
+    {
+      "from": "o",
+      "to": "m",
+      "from_side": "left",
+      "to_side": "right",
+      "from_shift": 30,
+      "to_shift": 30,
+      "label": "résultat",
+      "dy": 20,
+      "accent": true
+    },
+    {
+      "from": "m",
+      "to": "fin",
+      "to_side": "top",
+      "to_shift": -125
     }
   ]
 }

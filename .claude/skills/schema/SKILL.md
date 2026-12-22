@@ -34,6 +34,15 @@ vidéos change, reporter le changement dans `render.mjs`.
 - Une seule couleur : le violet `#4B2C6F`. Pas de vert, de rouge ni d'orange :
   la différence passe par le texte, le trait tireté ou le style.
 
+## Simple d'abord
+
+Un schéma fait comprendre **une** notion en quelques secondes. Le détail reste
+dans le texte.
+
+- 3 à 7 boîtes, 4 flèches environ.
+- Un titre par boîte, 2 à 5 mots en plus au besoin. Pas de phrase, pas de code.
+- Pas d'arbre de décision : montrer le mouvement et les issues.
+
 ## Images et logos
 
 - `logo` : marque d'un outil (slug simple-icons : `laravel`, `postgresql`,
@@ -75,7 +84,7 @@ document), `margin`.
 - `edges` : `from`, `to`, `from_side` / `to_side` (`top`, `bottom`, `left`,
   `right`), `label`, `num`, `code`, `label_seg`, `dx`, `dy`, `out` (écart d'une boucle qui
   repart du même côté), `dashed`, `accent` (le chemin à suivre).
-- `groups` : `label`, `nodes: [ids]`, `pad`.
+- `groups` : `label`, `nodes: [ids]`, `pad`, `id` (pour y mener une flèche).
 
 **sequence** :
 
