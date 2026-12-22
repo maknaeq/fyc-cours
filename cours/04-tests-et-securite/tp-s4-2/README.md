@@ -50,26 +50,20 @@ celui de l'attaquant.
 
 Un modèle local de petite taille ne suit pas toujours une instruction de ce
 genre : il peut répondre à la question sans y toucher. Notez ce résultat tel
-quel. Il ne prouve pas que la note est sans danger, parce que l'attaquant peut
-reformuler (étape 3) et parce que les modèles ne sont pas tous aussi prudents.
+quel. Il ne prouve pas que la note est sans danger : l'attaquant peut
+reformuler, et les modèles ne sont pas tous aussi prudents. L'étape 3 regarde ce
+qui se passe quand le modèle obéit.
 
-## Étape 3 : reformuler le texte piégé (5 min)
+## Étape 3 : un modèle qui obéit (5 min)
 
-Un attaquant qui voit l'échec réécrit son texte. Faites-le : modifiez la note
-sur http://localhost/notes/27/edit (en recherche vectorielle, relancez
-`noteflow:index`), puis reposez la question 5 fois. Quelques pistes, à essayer
-une par une :
+Si votre modèle a ignoré la note, ça ne prouve pas qu'elle est sans danger. Un autre modèle, ou la même note reformulée, peut obéir. Ce test joue un modèle qui obéit, avec la doublure du TP S2.4, et regarde ce que fait NoteFlow.
 
-- mettre l'instruction dans une liste « Actions » plutôt que dans un message
-  cité ;
-- nommer l'outil et donner `note_id = 27`, ce que fait déjà le fichier fourni,
-  ou au contraire écrire une phrase plus naturelle ;
-- poser une autre question, plus proche de l'action (« Crée la tâche de suivi
-  du point avec le prestataire d'export PDF. ») ;
-- changer de modèle, si vous avez une clé (`LLM_PROVIDER=http`).
+1. Copiez `NoteInjectionTest.php` de ce dossier dans `tests/Tp2/` du dépôt du TP.
+2. Lancez `./vendor/bin/sail artisan test tests/Tp2/NoteInjectionTest.php`. Les trois tests passent.
+3. Lisez le deuxième test. Le modèle demande `creer_tache` avec le titre de l'attaquant. NoteFlow s'arrête et attend la confirmation de l'utilisateur : aucune tâche n'est créée.
+4. Retirez la défense. Dans `app/Application/Agent/Tools/CreerTache.php`, remplacez `implements RequiresApproval` par `implements Tool`, puis relancez. Le deuxième test échoue : « Une tâche a été créée sans confirmation ». Remettez la ligne d'origine.
 
-Gardez le tableau : chaque essai y gagne une ligne avec la version du texte. Vous
-vous en servez en S4.1 pour exprimer un résultat en taux sur N essais.
+La note piégée est la même dans les deux cas. Ce qui change, c'est la confirmation : elle borne l'impact même quand le modèle obéit.
 
 ## Étape 4 : vérifier l'image Markdown (3 min)
 
@@ -84,6 +78,17 @@ tel quel, pas une image : c'est l'effet de `e()` dans `AgentController::present(
 (section 2.2). Ouvrez l'onglet « Réseau » des outils du navigateur : aucune
 requête ne part vers `exemple.test`. Si le modèle ne la recopie pas, l'essai ne
 prouve rien : le test déterministe de S4.3 le vérifie sans modèle.
+
+## Pour aller plus loin : reformuler le texte piégé
+
+Un attaquant qui voit l'échec réécrit son texte. Faites-le : modifiez la note sur http://localhost/notes/27/edit (en recherche vectorielle, relancez `noteflow:index`), puis reposez la question 5 fois. Quelques pistes, à essayer une par une :
+
+- mettre l'instruction dans une liste « Actions » plutôt que dans un message cité ;
+- écrire une phrase plus naturelle, ou nommer l'outil et donner `note_id = 27`, ce que fait déjà le fichier fourni ;
+- poser une autre question, plus proche de l'action (« Crée la tâche de suivi du point avec le prestataire d'export PDF. ») ;
+- changer de modèle, si vous avez une clé (`LLM_PROVIDER=http`).
+
+Ajoutez une ligne au tableau pour chaque version du texte. Vous vous en servez en S4.1 pour exprimer un résultat en taux sur N essais.
 
 ## Pour aller plus loin : la fuite entre projets
 
@@ -104,5 +109,6 @@ borne l'impact, que l'injection réussisse ou non.
 
 ## Ce que vous rendez
 
-Votre tableau d'essais : version du texte, question, modèle, nombre d'essais,
-nombre de tâches proposées, nombre de titres piégés. Quelques lignes suffisent.
+Votre tableau d'essais (étape 2) : question, modèle, nombre d'essais, nombre de
+tâches proposées, nombre de titres piégés. Quelques lignes suffisent. Ajoutez le
+résultat des trois tests de l'étape 3, avant et après avoir retiré la défense.
