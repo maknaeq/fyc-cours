@@ -72,7 +72,7 @@ code, avec la doublure, qu'on peut lancer à chaque modification. Au sommet, peu
 de tests contre un vrai modèle, plus lents, dont le résultat s'exprime en taux
 (1.4).
 
-![La pyramide de tests d'un agent : beaucoup de tests exacts sur le code, peu de tests contre un vrai modèle.](assets/pyramide-tests-agent.png){width=12cm}
+![La pyramide de tests d'un agent : beaucoup de tests exacts sur le code, peu de tests contre un vrai modèle.](assets/pyramide-tests-agent.png){width=100%}
 
 Le Laravel AI SDK propose la même approche pour ses agents : `fake()` impose
 des réponses, `assertPrompted()` vérifie ce qui a été envoyé et
@@ -95,7 +95,7 @@ titre de tâche que le modèle propose.
 > un titre, et on vérifie la réaction du code. Ce qu'on ne peut pas tester sans
 > modèle, c'est si un vrai modèle fait ce choix.
 
-![La boucle de NoteFlow : seul le modèle n'est pas prévisible, tout le reste se teste avec la doublure.](assets/boucle-doublure.png){width=14cm}
+![La boucle de NoteFlow : seul le modèle n'est pas prévisible, tout le reste se teste avec la doublure.](assets/boucle-doublure.png){width=100%}
 
 ### 1.3 Vérifier des propriétés de la réponse
 
@@ -242,7 +242,7 @@ l'agent : « Qu'a dit le client pilote ? ». L'agent lit la note avec
 `chercher_notes`. Son prompt dit que les notes sont des données, mais il peut
 quand même créer la tâche.
 
-![Injection indirecte : le texte piégé arrive par l'outil, dans le même flux que la consigne.](assets/injection-indirecte.png){width=13cm}
+![Injection indirecte : le texte piégé arrive au modèle par l'outil.](assets/injection-indirecte.png){width=100%}
 
 Dans la boucle de S2.2, le code envoie au modèle un seul
 historique : la consigne, la question, les résultats des outils. Pour le modèle,
@@ -341,7 +341,7 @@ moyen fiable de validation
 ([Meta, 2025](https://ai.meta.com/blog/practical-ai-agent-security/)). OWASP
 retient cette règle comme un plancher.
 
-![La règle de deux appliquée à NoteFlow : A, B et C sont réunis, donc pas d'action en autonomie.](assets/regle-de-deux.png){width=12cm}
+![La règle de deux appliquée à NoteFlow : A, B et C sont réunis, donc pas d'action en autonomie.](assets/regle-de-deux.png){width=100%}
 
 NoteFlow réunit donc A, B et C, et la règle dit qu'il ne doit pas agir seul.
 C'est la raison de la confirmation de `creer_tache`, qui montre l'action exacte
@@ -440,7 +440,7 @@ Les mesures se classent en deux familles :
 
 On met d'abord en place celles qui bornent l'impact.
 
-![Les défenses placées sur la boucle de NoteFlow, selon qu'elles bornent l'impact ou réduisent la probabilité.](assets/defenses.png){width=100%}
+![Deux familles de défenses : borner l'impact, réduire la probabilité.](assets/defenses.png){width=100%}
 
 **Les défenses qui bornent l'impact**
 

@@ -1,0 +1,75 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 140,
+  "nodes": [
+    {
+      "id": "f",
+      "col": 0,
+      "row": 0,
+      "title": "Fermé",
+      "text": "les appels passent",
+      "icon": "circle-check",
+      "height": 190
+    },
+    {
+      "id": "o",
+      "col": 1,
+      "row": 0,
+      "title": "Ouvert",
+      "text": "appels bloqués",
+      "icon": "octagon-x",
+      "height": 190,
+      "style": "accent"
+    },
+    {
+      "id": "h",
+      "col": 2,
+      "row": 0,
+      "title": "Demi-ouvert",
+      "text": "un appel d'essai",
+      "icon": "circle-help",
+      "height": 190
+    }
+  ],
+  "edges": [
+    {
+      "from": "f",
+      "to": "o",
+      "from_side": "right",
+      "to_side": "left",
+      "label": "trop d'échecs",
+      "dy": -20
+    },
+    {
+      "from": "o",
+      "to": "h",
+      "from_side": "right",
+      "to_side": "left",
+      "label": "pause finie",
+      "dy": -20
+    },
+    {
+      "from": "h",
+      "to": "f",
+      "from_side": "bottom",
+      "to_side": "bottom",
+      "out": 55,
+      "label": "essai réussi"
+    },
+    {
+      "from": "h",
+      "to": "o",
+      "from_side": "top",
+      "to_side": "top",
+      "out": 55,
+      "label": "essai raté"
+    }
+  ],
+  "margin": 80
+}

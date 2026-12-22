@@ -8,7 +8,7 @@
 
 Le fournisseur en ligne répond 429 à une requête sur trois, et l'agent de NoteFlow affiche une erreur à chaque fois. Rejouer l'appel règle une partie des cas. Mal réglé, le retry envoie plus de requêtes à un fournisseur déjà saturé, et chaque appel perdu peut être facturé. Retry, coupe-circuit et repli sont chacun un **décorateur** : une classe qui implémente le même port que l'adaptateur et l'enveloppe, sans toucher au cœur métier. Les délais emboîtés et l'idempotence sont vus en S3.1.
 
-![Les décorateurs entre la boucle de l'agent et les adaptateurs.](assets/decorateurs.png){width=14cm}
+![Les décorateurs entre la boucle de l'agent et les adaptateurs.](assets/decorateurs.png){width=100%}
 
 ### 2.1 Quelles erreurs réessayer
 
@@ -52,7 +52,7 @@ Le backoff aide contre un pic court. Contre une surcharge longue, il repousse le
 
 Pendant une panne, chaque requête fait ses 3 essais sur un fournisseur qui ne répond pas, et l'utilisateur attend pour rien. Un **coupe-circuit** (*circuit breaker*) arrête d'appeler le fournisseur après un nombre d'échecs. Il a trois états ([Fowler, 2014](https://martinfowler.com/bliki/CircuitBreaker.html) ; [Resilience4j](https://resilience4j.readme.io/docs/circuitbreaker)).
 
-![Les trois états d'un coupe-circuit et ce qui fait passer de l'un à l'autre.](assets/coupe-circuit.png){width=13cm}
+![Les trois états d'un coupe-circuit et ce qui fait passer de l'un à l'autre.](assets/coupe-circuit.png){width=100%}
 
 Plusieurs processus servent les requêtes (serveur web, workers de file) : un compteur en mémoire dans chacun ne verrait jamais le seuil. L'état va donc dans le cache de Laravel (`database`, Redis ou fichiers, pas `array`, réservé aux tests). `Cache::add` est atomique : un seul processus obtient l'appel d'essai ([Cache](https://laravel.com/docs/13.x/cache#store-if-not-present)).
 

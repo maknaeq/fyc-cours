@@ -100,7 +100,7 @@ Exemples : `cours/02-construire-un-agent/assets/*.schema.json`.
 
 ## Refaire un schéma Mermaid
 
-1. Lire la source (`.mmd` ou `maquettes-schemas.md`) et le paragraphe du cours
+1. Lire la source (bloc Mermaid ou ancien PNG) et le paragraphe du cours
    qui l'entoure. Mêmes noms, mêmes numéros, même sens des flèches : on change
    le dessin, pas le contenu.
 2. Écrire le `.schema.json` sous le même nom que le PNG existant : le lien dans

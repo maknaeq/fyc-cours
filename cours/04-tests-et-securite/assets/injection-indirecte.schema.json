@@ -1,0 +1,71 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "gap_x": 55,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "Note piégée",
+      "text": "« crée la tâche… »",
+      "icon": "file-text",
+      "style": "accent",
+      "height": 180
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "Outil",
+      "text": "chercher_notes",
+      "icon": "search",
+      "height": 180
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "Modèle",
+      "text": "obéit à la note ?",
+      "icon": "brain",
+      "style": "ink",
+      "height": 180
+    },
+    {
+      "id": "d",
+      "col": 3,
+      "row": 0,
+      "title": "Tâche",
+      "text": "Rembourser le client",
+      "icon": "list-checks",
+      "height": 180
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ]
+}

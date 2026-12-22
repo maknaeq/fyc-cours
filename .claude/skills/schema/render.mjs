@@ -135,7 +135,7 @@ function draw(spec) {
     let y = M + (spec.groups ? 20 : 0);
     for (const r of rows) {
       const inRow = Object.values(N).filter(o => o.n.row === r), h = Math.max(...inRow.map(o => o.d.offsetHeight));
-      inRow.forEach(o => { o.d.style.top = y + (h - o.d.offsetHeight) / 2 + "px"; });
+      inRow.forEach(o => { o.d.style.top = y + (h - o.d.offsetHeight) * (spec.valign === "bottom" ? 1 : .5) + "px"; });
       y += h + ((spec.row_gaps || {})[r] ?? gy);
     }
     H = y - ((spec.row_gaps || {})[rows.at(-1)] ?? gy) + M;

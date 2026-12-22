@@ -398,7 +398,7 @@ siennes. Dans le TP, l'énumération `StopReason` en prévoit quatre :
 
 La boucle ne s'arrête jamais sans indiquer l'une de ces raisons.
 
-![La boucle de l'agent NoteFlow et ses quatre sorties.](assets/boucle-agent.png){width=14cm}
+![La boucle de l'agent NoteFlow et ses quatre sorties.](assets/boucle-agent.png){width=100%}
 
 Voici à quoi ressemble la boucle, en version simplifiée. La confirmation est
 traitée en 2.4, et vous écrirez le reste à l'étape 5 du TP S2.4.
@@ -657,7 +657,9 @@ La récupération est un problème de recherche d'information, et elle s'évalue
 avec des mesures de recherche
 ([Husain et Shankar](https://hamel.dev/blog/posts/evals-faq/how-should-i-approach-evaluating-my-rag-system.html)).
 
-![Le pipeline de récupération : indexer, chercher, mesurer.](assets/pipeline-rag.png){width=100%}
+![Indexer, une fois : chaque note devient un vecteur rangé dans la base.](assets/rag-indexer.png){width=100%}
+
+![Chercher, à chaque question : avec le même modèle, et seulement dans ses projets.](assets/rag-chercher.png){width=100%}
 
 On construit chaque étape sur les 26 notes du fil rouge, avec PostgreSQL seul :
 la recherche par les mots, par le sens, puis la mesure. Les frameworks
@@ -874,6 +876,8 @@ par l'application. À la place, le filtre va dans la requête.
 
 On a deux recherches. Laquelle est la meilleure ? Essayer trois questions à
 l'œil donne une impression, pas une réponse.
+
+![Mesurer : on rejoue des questions dont on connaît les bonnes notes.](assets/rag-mesurer.png){width=100%}
 
 On construit un **jeu de référence** : des questions, chacune avec les notes qui
 y répondent. On l'écrit à la main, en lisant les notes, avant de lancer les

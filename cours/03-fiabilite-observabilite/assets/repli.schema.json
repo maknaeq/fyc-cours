@@ -1,0 +1,57 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 130,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "IA en ligne",
+      "text": "réponse complète",
+      "icon": "cloud",
+      "height": 180
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "IA locale",
+      "text": "modèle local",
+      "logo": "ollama",
+      "height": 180
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "Sans IA",
+      "text": "notes trouvées",
+      "icon": "search",
+      "height": 180
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "from_side": "right",
+      "to_side": "left",
+      "label": "échec",
+      "dy": -20
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "from_side": "right",
+      "to_side": "left",
+      "label": "échec",
+      "dy": -20
+    }
+  ]
+}

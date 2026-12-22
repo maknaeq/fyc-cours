@@ -1,0 +1,54 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 110,
+  "nodes": [
+    {
+      "id": "o",
+      "col": 0,
+      "row": 0,
+      "title": "Outils",
+      "text": "code : testable",
+      "icon": "wrench",
+      "height": 180
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "Boucle",
+      "text": "code : testable",
+      "logo": "laravel",
+      "height": 180
+    },
+    {
+      "id": "m",
+      "col": 2,
+      "row": 0,
+      "title": "Modèle",
+      "text": "imprévisible",
+      "icon": "brain",
+      "height": 180,
+      "style": "ink"
+    }
+  ],
+  "edges": [
+    {
+      "from": "b",
+      "to": "o",
+      "from_side": "left",
+      "to_side": "right"
+    },
+    {
+      "from": "b",
+      "to": "m",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ]
+}

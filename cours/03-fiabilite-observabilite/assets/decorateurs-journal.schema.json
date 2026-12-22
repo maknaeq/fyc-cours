@@ -1,0 +1,84 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "gap_x": 50,
+  "nodes": [
+    {
+      "id": "b",
+      "col": 0,
+      "row": 0,
+      "title": "Agent",
+      "icon": "bot",
+      "height": 170
+    },
+    {
+      "id": "p",
+      "col": 1,
+      "row": 0,
+      "title": "RepliLlm",
+      "icon": "git-fork",
+      "height": 170,
+      "text": "en ligne,\npuis local"
+    },
+    {
+      "id": "r",
+      "col": 2,
+      "row": 0,
+      "title": "RetryLlm",
+      "icon": "rotate-ccw",
+      "height": 170
+    },
+    {
+      "id": "t",
+      "col": 3,
+      "row": 0,
+      "title": "TracedLlm",
+      "icon": "scroll-text",
+      "style": "accent",
+      "height": 170,
+      "text": "journal"
+    },
+    {
+      "id": "a",
+      "col": 4,
+      "row": 0,
+      "title": "Modèle",
+      "icon": "brain",
+      "style": "ink",
+      "height": 170
+    }
+  ],
+  "edges": [
+    {
+      "from": "b",
+      "to": "p",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "p",
+      "to": "r",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "r",
+      "to": "t",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "t",
+      "to": "a",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ]
+}

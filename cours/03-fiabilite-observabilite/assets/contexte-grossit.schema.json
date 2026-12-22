@@ -1,0 +1,41 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 80,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "1 800 tokens",
+      "text": "appel 1",
+      "height": 180,
+      "style": ""
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "2 400 tokens",
+      "text": "appel 2",
+      "height": 240,
+      "style": ""
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "3 000 tokens",
+      "text": "appel 3",
+      "height": 300,
+      "style": "accent"
+    }
+  ],
+  "edges": [],
+  "valign": "bottom"
+}

@@ -1,8 +1,0 @@
-flowchart LR
-  Q(["Requête HTTP<br/>request_id = r1"]):::neutre --> E1["<b>Appel au modèle</b> (étape 1)<br/>ligne de journal :<br/>fournisseur, modèle demandé<br/>et servi, tokens, coût, durée"]:::ok
-  E1 --> O["<b>Outil</b> chercher_notes<br/>ligne de journal :<br/>nom de l'outil, durée"]:::ok
-  O --> E2["<b>Appel au modèle</b> (étape 2)<br/>ligne de journal :<br/>mêmes champs"]:::ok
-  E2 --> R(["Réponse"]):::neutre
-  classDef ok fill:#D5F5E3,stroke:#1E8449,color:#1B2631
-  classDef part fill:#FDEBD0,stroke:#B9770E,color:#1B2631,stroke-dasharray:5 4
-  classDef neutre fill:#EEF2F7,stroke:#34495E,color:#1B2631
