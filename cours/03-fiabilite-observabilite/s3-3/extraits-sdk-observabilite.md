@@ -1,26 +1,24 @@
-# Observer l'agent, avec et sans SDK
+# Observer l'agent : sans SDK, avec le Laravel AI SDK, avec Spring AI
 
-Encart de la séquence S3.3 (5 min de lecture). Vous savez ce qu'une trace doit contenir. Voici comment l'écrire vous-même, puis ce que le Laravel AI SDK et Spring AI en font. Le but n'est pas de choisir : c'est de repérer ce que l'outil journalise à votre place, et ce qui reste à votre charge.
+Encart de S3.3. Il montre le même journal écrit de trois façons. Les extraits PHP ont tourné avec le `Log`, le `Context` et les événements de Laravel 13.48, sur des événements créés à la main : ce n'est pas une application complète. Les extraits Spring AI viennent de la documentation et ne sont pas exécutés. Versions lues le 22 décembre 2026 : `laravel/ai` 1.7.0, Spring AI 2.1.1.
 
-Ce qui a été exécuté :
+## 1. Ce qu'on journalise
 
-- Le décorateur (partie 1) et les écouteurs (partie 2) ont tourné avec le `Log`, le `Context` et le gestionnaire d'événements de Laravel 13.48, et avec les vrais événements de `laravel/ai`. Les événements ont été créés à la main, avec des valeurs d'exemple : ce n'est pas une application complète.
-- Les extraits Spring AI sont adaptés de la documentation et **ne sont pas exécutés**.
-- `TracedLlm`, `TokenUsage` et les noms de champs du journal (`request_id`, `tokens_entree`) sont les nôtres, pas ceux d'un SDK.
+![Une requête, une ligne de journal par étape, toutes avec le même request_id.](../assets/trace-requete.png)
 
-Versions lues le 22 décembre 2026 : `laravel/ai` 1.7.0, Spring AI 2.1.1.
+Chaque étape de l'agent écrit une ligne : un appel au modèle, un outil, une bascule vers un autre fournisseur. Les lignes d'une même requête portent le même `request_id`. En les regroupant, on retrouve le coût, la durée et les échecs de la requête.
 
-## 1. Notre version, sans SDK
+## 2. Sans SDK
 
-Une ligne de journal par appel au modèle et par outil, reliées par un identifiant de requête.
-
-**L'identifiant.** Le contexte de Laravel est ajouté à chaque ligne de journal écrite pendant la requête, et transmis aux jobs qu'elle envoie dans la file ([Context, Laravel 13.x](https://laravel.com/docs/13.x/context)). Un middleware suffit :
+Le contexte de Laravel ajoute ses données à chaque ligne de journal écrite pendant la requête, et il les transmet aux jobs qu'elle envoie dans la file ([Context](https://laravel.com/docs/13.x/context)). Un middleware y met l'identifiant :
 
 ```php
 Context::add('request_id', (string) Str::uuid());
 ```
 
-**Le décorateur.** `TracedLlm` enveloppe l'adaptateur, comme `RetryLlm` en S3.2. Placé au plus près de l'adaptateur, il écrit une ligne par appel HTTP, retries compris : un 503 puis un succès donnent deux lignes.
+`TracedLlm` est un décorateur, comme `RetryLlm` en S3.2. On le place contre l'adaptateur : il écrit une ligne par appel HTTP, retries compris.
+
+![TracedLlm se place entre RetryLlm et l'adaptateur, dans chaque niveau.](../assets/decorateurs-journal.png)
 
 ```php
 final class TracedLlm implements ToolCallingPort
@@ -35,52 +33,53 @@ final class TracedLlm implements ToolCallingPort
     public function next(array $messages, array $tools): AssistantTurn
     {
         $debut = hrtime(true);
-        $champs = [
-            'fournisseur' => $this->fournisseur,
-            'modele_demande' => $this->modeleDemande,
-            'prompt' => $this->prompt->name.'@'.$this->prompt->version,
-        ];
 
         try {
             $tour = $this->suivant->next($messages, $tools);
         } catch (LlmCallFailed $e) {
-            Log::warning('llm.appel', $champs + [
-                'resultat' => 'echec',
-                'erreur' => $e->getMessage(),
-                'duree_ms' => $this->dureeMs($debut),
-            ]);
+            $this->ecrire('warning', $debut, ['resultat' => 'echec', 'erreur' => $e->getMessage()]);
 
             throw $e;
         }
 
-        Log::info('llm.appel', $champs + [
+        $this->ecrire('info', $debut, [
             'resultat' => 'ok',
             'modele_servi' => $tour->model,
             'tokens_entree' => $tour->usage->inputTokens,
             'tokens_sortie' => $tour->usage->outputTokens,
             'cout_usd' => $this->cout($tour->usage),
-            'duree_ms' => $this->dureeMs($debut),
         ]);
 
         return $tour;
     }
+
+    private function ecrire(string $gravite, int $debut, array $champs): void
+    {
+        Log::$gravite('llm.appel', [
+            'fournisseur' => $this->fournisseur,
+            'modele_demande' => $this->modeleDemande,
+            'prompt' => $this->prompt->name.'@'.$this->prompt->version,
+            ...$champs,
+            'duree_ms' => (int) ((hrtime(true) - $debut) / 1_000_000),
+        ]);
+    }
 }
 ```
 
-`cout()` multiplie les tokens par les prix de `config('ia.prix.<fournisseur>')` (dollars par million de tokens, 0 pour le modèle local).
+`cout()` multiplie les tokens par les prix de `config('ia.prix.<fournisseur>')`, en dollars par million de tokens.
 
-Deux choses manquent dans le dépôt du TP. `AssistantTurn` ne porte ni les tokens ni le modèle servi : l'adaptateur doit les lire dans la réponse (`model`, `usage.prompt_tokens`, `usage.completion_tokens`, présents chez Mistral et chez Ollama) et les exposer. Les outils, eux, se journalisent dans la boucle de l'agent, autour de `$tool->run()` : une ligne `outil.appel` avec le nom et la durée, sans les arguments ni le résultat.
+Le dépôt du TP ne suffit pas encore : `AssistantTurn` ne contient ni les tokens ni le modèle servi. L'adaptateur doit les lire dans la réponse du fournisseur (`model` et `usage`, présents chez Mistral et chez Ollama) et les ajouter à `AssistantTurn`. Les outils se journalisent dans la boucle de l'agent, autour de `$tool->run()`, avec le nom et la durée, sans les arguments ni le résultat.
 
-Essai sur deux requêtes. Dans `r1`, trois tours de boucle réussissent. Dans `r2`, l'IA en ligne répond 503 deux fois, puis l'IA locale répond. En regroupant les six lignes par `request_id` :
+Essai sur deux requêtes. Dans `r1`, trois tours de boucle réussissent. Dans `r2`, l'IA en ligne répond 503 deux fois, puis l'IA locale répond. Les six lignes, regroupées par `request_id` :
 
 | Requête | Appels | Échecs | Tokens | Coût | Fournisseurs |
 |---|---|---|---|---|---|
 | r1 | 3 | 0 | 7 710 | 0,001386 $ | en ligne |
-| r2 | 3 | 2 | 2 100 | 0 $ | en ligne puis local |
+| r2 | 3 | 2 | 2 100 | 0 $ | en ligne, puis local |
 
-## 2. Avec Laravel 13 et le Laravel AI SDK
+## 3. Avec le Laravel AI SDK
 
-Pendant qu'un agent travaille, le SDK lance des événements Laravel : `StepCompleted` (un appel au modèle), `ToolInvoked` (un outil), `AgentFailedOver` (bascule vers le fournisseur suivant), et `StepFailed` et `ToolFailed` en cas d'échec ([Events](https://laravel.com/docs/13.x/ai-sdk#events)). Il suffit de les écouter, par exemple dans `AppServiceProvider::boot()` :
+Pendant qu'un agent travaille, le SDK lance des événements Laravel : `StepCompleted` à chaque appel au modèle, `ToolInvoked` à chaque outil, `AgentFailedOver` à chaque bascule vers un autre fournisseur ([Events](https://laravel.com/docs/13.x/ai-sdk#events)). On les écoute, par exemple dans `AppServiceProvider::boot()` :
 
 ```php
 Event::listen(StepCompleted::class, function (StepCompleted $e): void {
@@ -103,40 +102,23 @@ Event::listen(ToolInvoked::class, function (ToolInvoked $e): void {
         'invocation' => $e->invocationId,
         'outil' => ToolNameResolver::resolve($e->tool),
         'duree_ms' => (int) round($e->time),
-        // $e->arguments et $e->result contiennent le contenu : on ne les journalise pas.
-    ]);
-});
-
-Event::listen(AgentFailedOver::class, function (AgentFailedOver $e): void {
-    Log::warning('llm.repli', [
-        'invocation' => $e->invocationId,
-        'fournisseur_en_panne' => $e->provider->name(),
-        'erreur' => $e->exception::class,
     ]);
 });
 ```
 
-Avec un événement d'exemple (3 000 tokens en entrée, 400 en sortie, demandé à `mistral-small-latest`, servi par `mistral-small-2603`), le premier écouteur écrit :
+`AgentFailedOver` s'écoute de la même façon. Avec un événement d'exemple (3 000 tokens en entrée, 400 en sortie, demandé à `mistral-small-latest`, servi par `mistral-small-2603`), le premier écouteur écrit :
 
 ```json
 {"message":"llm.appel","invocation":"inv-1","fournisseur":"mistral","modele_demande":"mistral-small-latest","modele_servi":"mistral-small-2603","tokens_entree":3000,"tokens_entree_cache":null,"tokens_sortie":400,"duree_ms":812}
 ```
 
-`tokens_entree_cache` vaut `null`, pas `0` : le SDK met `null` quand le fournisseur ne dit rien du cache. Ne le comptez pas comme zéro dans un calcul de coût.
+`tokens_entree_cache` vaut `null` et non `0` : le SDK met `null` quand le fournisseur ne dit rien du cache. Dans un calcul de coût, ce n'est pas un zéro.
 
-**Fait par le SDK** : durée de chaque appel et de chaque outil, tokens par catégorie (entrée, sortie, lecture et écriture de cache, raisonnement), modèle demandé et modèle servi, bascule de fournisseur.
+Dans le code de la 1.7.0, on ne trouve ni prix, ni version de prompt, ni span OpenTelemetry. `invocationId` identifie un appel d'agent, pas votre requête HTTP : ajoutez `request_id` au contexte, comme en partie 2. Les événements contiennent aussi les arguments et le résultat des outils et le texte du modèle. Ne les écrivez dans le journal que si vous l'avez décidé.
 
-**À votre charge**, d'après le code de la 1.7.0 :
+## 4. Avec Spring AI
 
-- Le coût : le code ne contient aucun prix.
-- La version du prompt : aucune notion de version dans le code.
-- L'identifiant de requête : `invocationId` est celui d'un appel d'agent, pas celui de votre requête HTTP. Ajoutez `request_id` au contexte, comme en partie 1.
-- Un export de traces : le code ne crée pas de span OpenTelemetry. Ce sont des événements, à vous de les écrire quelque part.
-- Le contenu : `ToolInvoked` porte les arguments et le résultat de l'outil, `StepCompleted` le texte du modèle. Les journaliser est une décision.
-
-## 3. Avec Spring AI
-
-Spring AI crée une observation Micrometer pour chaque opération. Spring Boot en fait une métrique de durée et, si le tracing est activé, un span ([Observability, Spring AI](https://docs.spring.io/spring-ai/reference/observability/index.html)). Il faut ajouter `spring-boot-starter-actuator`, `micrometer-registry-prometheus` et `spring-boot-starter-opentelemetry`. Spring Boot ne garde que 10 % des traces par défaut :
+Spring AI crée une observation Micrometer pour chaque opération. Spring Boot en fait une métrique de durée et, si le tracing est activé, un span ([Observability](https://docs.spring.io/spring-ai/reference/observability/index.html)). Il faut les dépendances `spring-boot-starter-actuator`, `micrometer-registry-prometheus` et `spring-boot-starter-opentelemetry`. Par défaut, Spring Boot ne garde que 10 % des traces :
 
 ```properties
 management.tracing.sampling.probability=1.0
@@ -144,22 +126,16 @@ management.tracing.sampling.probability=1.0
 
 | Opération | Observation | Clés utiles |
 |---|---|---|
-| Appel au modèle | `gen_ai.client.operation` | `gen_ai.request.model`, `gen_ai.response.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, tokens de cache |
+| Appel au modèle | `gen_ai.client.operation` | `gen_ai.request.model`, `gen_ai.response.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens` |
 | Outil | `spring.ai.tool` | `spring.ai.tool.definition.name` |
 | Recherche vectorielle | `db.vector.client.operation` | réponse de la recherche, si activé |
 | `ChatClient` | `spring.ai.chat.client`, un `spring.ai.advisor` par conseiller | `spring.ai.chat.client.conversation.id` |
 
-Les appels au modèle incrémentent aussi la métrique `gen_ai.client.token.usage`. Les prompts, les réponses et les arguments des outils ne sont **pas enregistrés par défaut**. Chaque activation est une propriété, à `false` par défaut : `spring.ai.chat.observations.log-prompt`, `spring.ai.chat.observations.log-completion`, `spring.ai.tools.observations.include-content`. La documentation avertit du risque d'exposer des données sensibles.
+Les appels au modèle incrémentent aussi la métrique `gen_ai.client.token.usage`. Les prompts, les réponses et les arguments des outils ne sont pas enregistrés par défaut. Chacun a sa propriété, à `false` : `spring.ai.chat.observations.log-prompt`, `spring.ai.chat.observations.log-completion`, `spring.ai.tools.observations.include-content`.
 
-**Fait par Spring AI** : une observation par appel au modèle, par outil et par recherche vectorielle, emboîtées dans une même trace, avec modèle demandé et servi, tokens et durée.
+La documentation de la 2.1.1 ne montre ni prix, ni version de prompt, ni bascule entre fournisseurs. Pour le coût, partez de la métrique de tokens et non des traces : à 10 %, neuf traces sur dix ne sont pas gardées.
 
-**À votre charge**, d'après la documentation de la 2.1.1, qui ne montre aucun mécanisme pour :
-
-- Le coût : aucune clé de prix ni de coût. Les tokens sont comptés, la facture est à calculer. À 10 % d'échantillonnage, calculez-la sur la métrique de tokens plutôt que sur les traces.
-- La version du prompt : aucune clé dédiée.
-- La bascule entre fournisseurs : rien à observer, la page n'en décrit pas.
-
-## 4. Les mêmes champs, côte à côte
+## 5. Les mêmes champs côte à côte
 
 | Champ | Notre journal | Laravel AI SDK 1.7.0 | Spring AI 2.1.1 | OpenTelemetry GenAI |
 |---|---|---|---|---|
@@ -174,13 +150,13 @@ Les appels au modèle incrémentent aussi la métrique `gen_ai.client.token.usag
 | Version du prompt | `prompt` (`nom@version`) | absente | absente | `gen_ai.prompt.version` |
 | Coût | `cout_usd` | absent | absent | absent |
 
-Pour le vocabulaire, Spring AI nomme le fournisseur `gen_ai.system` et sa métrique `gen_ai.client.token.usage`. Le registre OpenTelemetry GenAI actuel dit `gen_ai.provider.name` et `gen_ai.client.inference.usage.input_tokens`. Ces conventions sont au statut « Development » et ont déjà changé : vérifiez la version avant de bâtir un tableau de bord sur un nom.
+Spring AI nomme le fournisseur `gen_ai.system` et sa métrique de tokens `gen_ai.client.token.usage`. Le registre OpenTelemetry actuel dit `gen_ai.provider.name` et `gen_ai.client.inference.usage.input_tokens`. Ces conventions sont au statut « Development » et ont déjà changé : vérifiez la version avant de bâtir un tableau de bord sur un nom.
 
 ## À retenir
 
-- Un SDK fournit la plomberie : durée, tokens, modèle servi, outils. Le coût, la version du prompt et l'identifiant de requête restent à vous.
-- Événements et observations portent du contenu. Journaliser un prompt ou le résultat d'un outil est une décision, avec masquage et durée de conservation.
-- Gardez les mêmes noms de champs partout : le jour où vous changez d'outil, vos requêtes de diagnostic doivent continuer à marcher.
+- Un SDK fournit la durée, les tokens, le modèle servi et les outils. Le coût, la version du prompt et l'identifiant de requête restent à écrire.
+- Événements et observations peuvent contenir le texte des prompts et des outils. Les journaliser est une décision.
+- Gardez les mêmes noms de champs dans les trois cas, pour que vos requêtes de diagnostic survivent à un changement d'outil.
 
 ## Sources
 
