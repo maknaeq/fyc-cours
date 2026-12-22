@@ -1,59 +1,63 @@
 # Vidéo : Le timeout réel d'un appel d'IA dans un contrôleur
 
-- Durée cible : environ 3 min (budget de 3 min dans `livrables/budget-video.md`, limite FYC : 8 min par vidéo). La voix dure environ 2:32 à 140 mots par minute et couvre toute la démonstration, avec une pause de quelques secondes pour le pari et quelques sorties laissées à l'écran.
-- Intervenant : Quentin Bauduin, voix sur écran, pas de face caméra. Ton : celui d'une personne qui fait la démonstration en direct et dit ce qu'elle fait, avec « on » et « je » (voir la compétence `script-video`, section « Parler comme on montre »).
+- Durée cible : environ 3 min (limite FYC : 8 min). Estimation pour ce texte : entre 2 min 51 et 3 min 35 (140 à 110 mots par minute, pauses comprises), à relever sur la vidéo montée.
+- Intervenant : Quentin Bauduin, voix sur écran, pas de face caméra. Texte écrit à sa voix (compétence `script-video`, « Parler comme on montre »).
 - Format : screencast terminal, police 18 pt au moins, thème contrasté, une seule fenêtre à la fois. Actions et incrustations entre crochets, elles ne se lisent pas.
-- Mots : 356 (140 mots par minute)
+- Mots : 384
 - Place dans le parcours : section 2.1 du chapitre 01 (S1.2, étude de cas). L'apprenant a déjà lu « Lundi, 9 h » et « Lundi, 9 h 01 » : il connaît l'explication par écrit (le texte renvoie à cette vidéo juste après). La vidéo la lui fait **voir** et lui laisse **parier** avant. Il a fini S1.1, il connaît PHP et Laravel, il n'a encore rien vu sur l'IA.
 - Ce que le spectateur doit retenir : le délai qui coupe un appel d'IA lent n'est pas celui qu'on attend (PHP), et un utilisateur parti ne libère pas le processus. Le tableau des trois délais est dans le support (2.1) et dans le README de `etude/`.
 - Source : dépôt de l'étude de cas (archive `fyc-tp.zip` du dossier du chapitre, dossier `etude/`, branche `fyc-etude-s1-2`, scénarios 2 et 3). Les affirmations (PHP ne compte pas l'attente réseau, délai de 30 s du client HTTP de Laravel, 60 s de nginx) sont sourcées dans la section 2.1 et dans `livrables/bibliographie.md`. La facturation d'un appel abandonné n'est volontairement pas dite dans la vidéo : le support l'explique avec la prudence qu'il faut.
 
 ## Script
 
-[Écran : l'application de notes, une note ouverte. Puis le terminal, dossier `etude/`]
+[Écran : l'application de notes, puis le terminal dans `etude/`]
 
-Vous venez de lire ce qui se passe quand le fournisseur d'IA ralentit. Alors on va le reproduire, parce que c'est beaucoup plus parlant quand on le voit arriver.
+Vous venez de lire ce qui se passe quand le fournisseur d'IA ralentit. Là, on va le reproduire, parce que le voir arriver, c'est beaucoup plus parlant.
 
-[Écran : l'arborescence du dossier `etude/`, puis le terminal avec la commande `LLM_DELAI=90 docker compose -f etude/compose.yaml up -d faux-llm`]
+[Écran : arborescence de `etude/`, puis `LLM_DELAI=90 docker compose -f etude/compose.yaml up -d faux-llm`]
 
-Dans ce dossier, on a l'application de notes, un serveur web nginx devant, PHP avec huit processus, et un faux fournisseur d'IA dont on peut régler la lenteur. Ici, je le règle à quatre-vingt-dix secondes. Donc quand un utilisateur clique sur « Résumer », il va attendre une minute et demie la réponse.
+Donc je suis dans le dossier etude. Dedans, on a l'appli de notes, nginx devant, PHP derrière avec huit processus, et un petit service qui joue le rôle du fournisseur d'IA. Son seul travail, c'est de répondre lentement. Je le règle sur quatre-vingt-dix secondes. Donc quand un utilisateur clique sur « Résumer », sa réponse va mettre une minute et demie à arriver.
 
-[Écran : incrustation « PHP : 30 s. Serveur web : 60 s. Fournisseur : 90 s. », qui reste jusqu'au résultat]
+[Écran : incrustation « PHP : 30 s. Serveur web : 60 s. Fournisseur : 90 s. »]
 
-Maintenant, il y a deux délais en jeu. PHP est réglé à trente secondes, et nginx à soixante. Avant de lancer, mettez la vidéo en pause et notez qui, d'après vous, va couper l'appel. D'accord ? Alors on y va.
+Sur ce projet, PHP est réglé à trente secondes, et nginx à soixante. Avant que je lance, mettez la vidéo en pause et notez qui, selon vous, va couper l'appel.
 
-[Terminal : `etude/charge.sh 1`. Un chrono s'affiche en bas à droite. Attente accélérée, la ligne `clic 1 : HTTP 500 après 30.0 s` reste 3 secondes]
+[Pause de 6 secondes]
 
-Alors, au bout de trente secondes, on obtient une erreur 500. Donc, qui a coupé ? Contrairement à ce qu'on pourrait croire, ce n'est pas PHP. Pour le savoir, on va lire le journal de PHP.
+[Terminal : `etude/charge.sh 1`, chrono, attente accélérée]
 
-[Terminal : `docker compose -f etude/compose.yaml logs php | grep "cURL error"`. La ligne `cURL error 28: Operation timed out after 30001 milliseconds` est surlignée]
+Je lance un clic. Et au bout de trente secondes, on a une erreur 500. Le réflexe, c'est de se dire que c'est PHP, puisqu'il est réglé à trente secondes. C'est aussi ce que j'aurais dit. On va vérifier dans le journal de PHP.
 
-Et là, on voit cURL error 28, operation timed out, après trente secondes. C'est donc le client HTTP de Laravel qui a abandonné, avec son délai par défaut. Et ça, c'est important : personne n'a choisi ce délai. Le contrôleur n'en fixe aucun, il hérite de celui du framework.
+[Terminal : `docker compose -f etude/compose.yaml logs php | grep "cURL error"`]
 
-[Terminal : `NGINX_DELAI=20 docker compose -f etude/compose.yaml up -d nginx`, puis `etude/charge.sh 1`. Chrono accéléré, la ligne `504` reste 3 secondes]
+Là, je vois cURL error 28, operation timed out, après trente secondes. Donc ce n'est pas PHP, c'est le client HTTP de Laravel qui a abandonné. Il a un délai de trente secondes par défaut, et personne ne l'a choisi. Notre contrôleur n'en fixe aucun, donc il récupère celui du framework. Franchement, c'est le genre de réglage qu'on ne va jamais regarder.
 
-Maintenant, on va mettre devant un serveur plus pressé. Je règle nginx sur vingt secondes, et je relance le même clic. Cette fois, on a une erreur 504 au bout de vingt secondes. C'est nginx qui répond à l'utilisateur, et l'utilisateur, lui, est parti.
+[Terminal : `NGINX_DELAI=20 ...`, puis `etude/charge.sh 1`]
 
-[Terminal : `curl -s localhost:8080/fpm-status | grep "^active processes"`, qui affiche `active processes: 2`]
+Ensuite, je mets devant un serveur plus pressé. Je règle nginx sur vingt secondes et je relance le même clic. Cette fois, on a une erreur 504 au bout de vingt secondes. C'est nginx qui répond à l'utilisateur, et l'utilisateur, lui, il est parti.
 
-Mais regardons le serveur, quatre secondes plus tard. On a deux processus actifs. Le premier répond à cette page d'état. Le deuxième, c'est celui du clic : il attend toujours la réponse du fournisseur, alors que personne ne l'écoute plus. Il ne se libérera qu'à trente secondes, quand le client HTTP abandonnera à son tour.
+[Terminal : `curl -s localhost:8080/fpm-status | grep "^active processes"` → `active processes: 2`]
 
-[Écran : le tableau des trois délais, 8 secondes : PHP, client HTTP de Laravel, serveur web]
+Mais côté serveur, ce n'est pas fini. Je regarde l'état de PHP quatre secondes après : on a deux processus actifs. Le premier, c'est celui qui affiche cette page d'état. Le deuxième, c'est notre clic. Il attend toujours la réponse du fournisseur, alors que plus personne ne l'écoute. Et il ne sera libéré qu'à trente secondes, quand le client HTTP abandonnera à son tour.
 
-Donc pour résumer, on a trois délais, posés par trois couches différentes, et aucun n'a été choisi pour cet appel. Les solutions, on les construit en séance 3. En attendant, le dossier est dans le dépôt du chapitre : lancez le deuxième scénario vous-même, et notez d'abord qui va couper.
+[Écran : tableau des trois délais]
+
+Donc on a trois délais, posés par trois couches différentes, et aucun n'a été choisi pour cet appel. Comment les régler correctement, on le verra en séance 3. En attendant, le dossier est dans le dépôt du chapitre : lancez le deuxième scénario vous-même, et notez d'abord qui va couper.
 
 ## Plan de montage
 
-| Temps | Plan | Écran |
-|-------|------|-------|
-| 0:00 | Screencast | Application de notes, puis terminal dans `etude/` |
-| 0:12 | Screencast | Arborescence de `etude/`, commande `LLM_DELAI=90 ... up -d faux-llm` |
-| 0:35 | Incrustation sur le terminal | Incrustation des trois délais, qui reste jusqu'au résultat. Pause de 6 s après « D'accord ? » |
-| 0:58 | Screencast, accéléré | `etude/charge.sh 1`, chrono incrusté, attente accélérée, la ligne `HTTP 500 après 30.0 s` reste 3 s |
-| 1:16 | Screencast | Journal de PHP filtré, ligne `cURL error 28 ... 30001 milliseconds` surlignée, laissée 3 s |
-| 1:40 | Screencast, accéléré | `NGINX_DELAI=20`, même clic, chrono accéléré, la ligne `504` reste 3 s |
-| 1:59 | Screencast | `fpm-status` : `active processes: 2`, laissé 3 s avant « Le deuxième, c'est celui du clic » |
-| 2:23 | Incrustation | Tableau des trois délais, 8 s, puis le dossier `etude/` dans le dépôt |
+À recaler sur la première prise. Temps calculés à 110 mots par minute, pauses comprises.
+
+| Début | Plan | Fin |
+|---|---|---|
+| 0:00 | l'application de notes, puis le terminal dans `etude/` | 0:15 |
+| 0:15 | arborescence de `etude/`, puis `LLM_DELAI=90 docker compose -f etude/compose.yaml up -d faux-llm` | 0:49 |
+| 0:49 | incrustation « PHP : 30 s. Serveur web : 60 s. Fournisseur : 90 s. » | 1:11 |
+| 1:11 | Terminal : `etude/charge.sh 1`, chrono, attente accélérée | 1:35 |
+| 1:35 | Terminal : `docker compose -f etude/compose.yaml logs php \| grep "cURL error"` | 2:09 |
+| 2:09 | Terminal : `NGINX_DELAI=20 ...`, puis `etude/charge.sh 1` | 2:33 |
+| 2:33 | Terminal : `curl -s localhost:8080/fpm-status \| grep "^active processes"` → `active processes: 2` | 3:08 |
+| 3:08 | tableau des trois délais | 3:35 |
 
 ## À faire au tournage
 

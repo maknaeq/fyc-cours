@@ -14,13 +14,11 @@ autre. Il ne se lit pas. Tout ce qui suit découle de ça.
 2. Fixer : qui parle, à qui, combien de temps (le FYC impose 8 min max, 3 min
    pour la présentation du cours), et la seule chose que le spectateur doit
    retenir à la fin.
-3. Compter : 140 mots par minute parlée. Un script de 3 min fait 400 mots au
-   plus, on vise 380. C'est un budget de longueur, pas un débit à tenir : on
-   parle naturellement. Dans une vidéo de démonstration, la voix couvre toute
-   la durée (voir « Parler comme on montre ») : un script de 3 min à 100 mots
-   laisse des trous entre des phrases isolées, et sonne haché.
-4. Viser 4 à 6 min, jamais plus de 8. Une correction ou une démo plus longue
-   se découpe en 2 ou 3 vidéos, chacune avec un objectif et un titre.
+3. Estimer la durée après coup, pas avant : un intervenant en démonstration
+   dit 110 à 140 mots par minute, navigation comprise. Ce n'est pas un quota de
+   mots à remplir. La durée réelle se relève sur la vidéo montée.
+4. Une idée par vidéo. Viser 4 à 6 min, jamais plus de 8. Une correction ou une
+   démo plus longue se découpe en 2 ou 3 vidéos, chacune avec son titre.
 
 ## Règles du parlé
 
@@ -59,41 +57,68 @@ autre. Il ne se lit pas. Tout ce qui suit découle de ça.
 
 ## Parler comme on montre
 
-Repères mesurés sur sept transcripts d'un cours en ligne de référence
-(screencasts de 1 à 5 minutes, voix continue). Ils décrivent ce qui fait
-« parlé » ; on s'en inspire sans en recopier les phrases.
+On écrit à la voix de la personne qui tourne, à partir d'un enregistrement
+d'elle et d'exemples, pas à partir de fréquences de mots. Ne pas viser un
+nombre de connecteurs, une longueur de phrase moyenne ou des « d'accord ? » :
+un tic ajouté pour atteindre un chiffre s'entend tout de suite.
 
-- **La voix ne s'arrête pas pendant la démonstration.** Environ 145 mots par
-  minute du début à la fin : une vidéo de 4 min 30 fait 800 mots. On ne
-  laisse pas de plan muet, sauf un silence voulu (le pari, un résultat qu'on
-  laisse lire). Pendant une attente accélérée, on continue de parler.
-- **On dit ce qu'on fait en le faisant**, au présent, avec « on » (nous qui
-  faisons ensemble) et « je » (ce que je règle ou choisis) : « ici, dans le
-  terminal, on lance… », « je règle nginx sur vingt secondes ». Chaque action
-  à l'écran a sa phrase juste avant ou pendant.
-- **On enchaîne avec des mots d'oral, pas avec des points d'arrêt** :
-  « alors », « donc », « maintenant », « et là », « voilà ». À peu près un
-  tous les cinquante mots. Chaque phrase s'appuie sur la précédente.
-- **On dit ce que le résultat veut dire dès qu'il apparaît**, puis pourquoi, puis
-  ce qu'on en retient ou ce qu'on recommande : « ce n'est probablement pas ce
-  qu'on veut, donc le mieux est de… ».
-- **On vérifie qu'on est suivi** de temps en temps : « d'accord ? ». Une fois
-  par vidéo ou deux, pas à chaque phrase.
-- **On rassure et on reste humain** : dire qu'un réglage est impressionnant
-  mais qu'on n'a pas besoin de tous les connaître, qu'on ne les connaît pas
-  tous soi-même, vaut mieux qu'un ton d'expert. Une plaisanterie brève, annoncée
-  comme telle, est permise.
-- **Les énumérations se disent en phrases ordinales** (« le premier problème,
-  c'est…, le deuxième… »), jamais en « Un : … Deux : … ».
-- **Ouverture** : le sujet en une phrase, puis le plan en une respiration
-  (« on va voir… puis… et on finira par… »). **Clôture** : une phrase de bilan
-  (« voilà pour… »), puis ce qui vient ensuite, ou l'action du spectateur.
-- **Longueur des phrases** : une dizaine de mots en moyenne, reliées par les
-  connecteurs ci-dessus. Moins de 8 mots en moyenne, ou plus de quatre phrases
-  de moins de 6 mots d'affilée, sonne haché. À mesurer sur le script avant de
-  le livrer.
-- **À ne pas copier** : les hésitations et les répétitions d'un oral spontané
-  (« le compilateur, le compilateur »).
+- Chaque phrase se rattache à ce qui est à l'écran au moment où on la dit.
+- Un concept par vidéo, défini au moment où il apparaît à l'écran.
+- L'intervenant donne son avis et ce qu'il recommande, avec la raison. L'avis
+  vient de lui : une opinion ou un souvenir proposé par le rédacteur est signalé
+  dans la PR, pour qu'il le garde ou le retire.
+
+### Autre intervenant que Quentin
+
+La voix de Quentin n'est pas celle de Kaan, Timothé ou Erwin. Avant d'écrire
+pour l'un d'eux, lui demander un vocal technique de 3 à 5 minutes (il explique
+un de ses projets, écran ouvert) et en tirer son profil, sur le modèle
+ci-dessous.
+
+### Profil de voix : Quentin
+
+- Il dit ce qu'il fait en le faisant, à la première personne : « je vais dans
+  le dossier », « je vois que… », « je lance un clic ».
+- Son connecteur naturel est « donc ». Viennent ensuite « ensuite », « après »
+  et « là ».
+- Il explique d'abord, puis nomme le terme : « …on appelle ça du tool
+  calling ».
+- Il donne son avis avec son contexte : « aujourd'hui on a de meilleures
+  solutions, parce que… ».
+- Il annonce le plan à l'ouverture. Une question suivie de sa réponse lui va.
+- Une analogie de temps en temps, et des diminutifs (« une petite manip »).
+- Le cours garde le « vous ».
+
+À ne pas écrire pour lui :
+
+- « en fait », « entre guillemets » ;
+- « du coup », « enfin… pardon », « tout ce qui est », les reprises en milieu de
+  phrase ;
+- « Alors voilà », « regardez », « Bon, », « juste ici ».
+
+### Exemples validés par Quentin
+
+Extraits de son script sur le délai d'un appel d'IA
+(`cours/01-architecture-et-ia/videos/s1-2-timeout-reel.md`).
+
+Poser le décor, devant l'arborescence :
+
+> Donc je suis dans le dossier etude. Dedans, on a l'appli de notes, nginx
+> devant, PHP derrière avec huit processus, et un petit service qui joue le
+> rôle du fournisseur d'IA. Son seul travail, c'est de répondre lentement.
+
+Lire un résultat et donner son avis :
+
+> Là, je vois cURL error 28, operation timed out, après trente secondes. Donc
+> ce n'est pas PHP, c'est le client HTTP de Laravel qui a abandonné. Il a un
+> délai de trente secondes par défaut, et personne ne l'a choisi. […]
+> Franchement, c'est le genre de réglage qu'on ne va jamais regarder.
+
+Finir :
+
+> Donc on a trois délais, posés par trois couches différentes, et aucun n'a été
+> choisi pour cet appel. Comment les régler correctement, on le verra en
+> séance 3.
 
 ## Screencast et live coding
 
