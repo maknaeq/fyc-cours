@@ -204,7 +204,11 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - OpenTelemetry (2026), _Semantic Conventions for Generative AI systems_,
   spécification en évolution continue, pas de numéro de version stable,
   https://github.com/open-telemetry/semantic-conventions-genai, consulté le
-  8 septembre 2026. [S3.3]
+  8 septembre 2026 (spans _client inference_ et _execute tool_, métriques de
+  tokens et attribut `gen_ai.prompt.version` relus le 22 décembre 2026). [S3.3]
+  _Statut « Development » : noms d'attributs et de métriques encore mouvants
+  (`gen_ai.provider.name`, `gen_ai.client.inference.usage.*`). Contenu des
+  prompts en option (« Opt-In »)._
 
 # Documentation technique
 
@@ -375,7 +379,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   consulté le 24 novembre 2026 (pages _Tool Calling_ et _Tool Call Confirmation_
   consultées le 29 novembre 2026, page _PGvector_ le 30 novembre 2026 ; page
   _Retry_ et code de `RetryUtils` relus à la version 2.1.1, publiée le
-  17 décembre 2026, le 21 décembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
+  17 décembre 2026, le 21 décembre 2026 ; page _Observability_ relue à la même
+  version le 22 décembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
 - Laravel LLC (2026), _Laravel AI SDK Documentation_ (package `laravel/ai`),
   version 1.4.2 (publiée le 24 novembre 2026 ; v1.0.0 le 23 septembre 2026,
   github.com/laravel/ai/releases), https://laravel.com/docs/ai-sdk, consulté
@@ -383,7 +388,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   29 novembre 2026, section _Similarity Search_ le 30 novembre 2026, section
   _Testing_ le 15 décembre 2026 ; section _Failover_ et code de
   `HandlesFailoverErrors` relus au tag v1.6.0, publié le 8 décembre 2026, le
-  21 décembre 2026). [S2.1, S2.2, S2.3, S3.2, S4.1]
+  21 décembre 2026 ; section _Events_ et code de `src/Events/` relus au tag
+  v1.7.0, publié le 21 décembre 2026, le 22 décembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
 - Laravel News (2026), _Laravel AI SDK Adds Human-in-the-Loop Tool Approval_,
   article en ligne, annonce faite à Laracon US 2026 (version 0.10.0 du 21 juillet
   2026),
@@ -403,8 +409,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   26 novembre 2026 ; pages citées en ligne dans les énoncés des TP S1.3 et S2.4
   consultées le 29 novembre 2026, page _Blade Templates_ le 2 décembre 2026,
   pages _HTTP Client_ (section _Retries_), _Queues_ et _Cache_ le 21 décembre
-  2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
-  S2.4, S3.1, S3.2, S4.2, S5.2]
+  2026, page _Context_ le 22 décembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
+  S2.4, S3.1, S3.2, S3.3, S4.2, S5.2]
   _Documentation distincte de celle du Laravel AI SDK (`laravel.com/docs/ai-sdk`,
   package `laravel/ai` séparé)._
 - NGINX (2026), _Module ngx_http_fastcgi_module_ (directive
@@ -459,9 +465,12 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   `mistral-small-2506` déprécié. Prix au 20/12/2026 : 0,15 $ par million de
   tokens en entrée, 0,60 $ en sortie._
 - Mistral AI (2026), _Chat Completions_, Mistral AI API Reference,
-  https://docs.mistral.ai/api/endpoint/chat, consulté le 26 novembre 2026.
-  [S1.3]
-  _Format de requête et de réponse que traduit l'adaptateur en ligne du TP._
+  https://docs.mistral.ai/api/endpoint/chat, consulté le 26 novembre 2026
+  (champs `model` et `usage` de la réponse relus dans la spécification OpenAPI,
+  https://docs.mistral.ai/openapi.yaml, le 22 décembre 2026). [S1.3, S3.3]
+  _Format de requête et de réponse que traduit l'adaptateur en ligne du TP ;
+  la réponse porte `model` et `usage` (`prompt_tokens`, `completion_tokens`,
+  `total_tokens`)._
 - Mistral AI (2026), _Function Calling_, Mistral AI Documentation,
   https://docs.mistral.ai/inference/conversations/function-calling, consulté le
   25 novembre 2026. [S2.1, S2.4]
@@ -514,6 +523,12 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   https://docs.claude.com/en/api/errors, consulté le 21 décembre 2026. [S3.2]
   _429 de plafond de dépense sans `retry-after`, 529 de surcharge, erreur possible
   en plein flux après un statut 200, SDK qui réessaie 2 fois par défaut._
+- Anthropic (2026), _Pricing_, Claude Platform Docs,
+  https://platform.claude.com/docs/en/about-claude/pricing, consulté le
+  22 décembre 2026. [S3.3]
+  _Écriture de cache de 5 minutes à 1,25 fois le prix d'entrée, lecture de cache
+  de 0,025 à 0,1 fois selon le modèle ; tokenizer des modèles Claude 4.7 et
+  suivants qui produit environ 30 % de tokens de plus (chiffre d'éditeur)._
 
 ## Outils
 
@@ -528,9 +543,10 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Ollama (2026), _Generate a chat message_ et _OpenAI compatibility_, Ollama
   Documentation, version 0.40.18, https://docs.ollama.com/api/chat et
   https://docs.ollama.com/api/openai-compatibility, consulté le 26 novembre
-  2026. [S1.3]
+  2026 (réponse de `/v1/chat/completions` relevée avec Ollama 0.40.19 le
+  22 décembre 2026). [S1.3, S3.3]
   _Endpoint `/api/chat` utilisé par l'adaptateur local, et compatibilité avec le
-  format OpenAI (`/v1/chat/completions`)._
+  format OpenAI (`/v1/chat/completions`) ; la réponse porte `model` et `usage`._
 - Ollama (2026), _Context length_, Ollama Documentation,
   https://docs.ollama.com/context-length, consulté le 29 novembre 2026. [S2.4]
   _Taille de la fenêtre de contexte du modèle local et façon de la régler._
