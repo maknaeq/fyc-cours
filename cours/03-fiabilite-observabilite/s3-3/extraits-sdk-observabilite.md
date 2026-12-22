@@ -1,6 +1,6 @@
 # Observer l'agent : sans SDK, avec le Laravel AI SDK, avec Spring AI
 
-Encart de S3.3. Il montre le même journal écrit de trois façons. Les extraits PHP ont tourné avec le `Log`, le `Context` et les événements de Laravel 13.48, sur des événements créés à la main : ce n'est pas une application complète. Les extraits Spring AI viennent de la documentation et ne sont pas exécutés. Versions lues le 22 décembre 2026 : `laravel/ai` 1.7.0, Spring AI 2.1.1.
+Le même journal d'agent, écrit à la main, avec le Laravel AI SDK et avec Spring AI. Versions : `laravel/ai` 1.7.0, Spring AI 2.1.1.
 
 ## 1. Ce qu'on journalise
 
@@ -68,9 +68,9 @@ final class TracedLlm implements ToolCallingPort
 
 `cout()` multiplie les tokens par les prix de `config('ia.prix.<fournisseur>')`, en dollars par million de tokens.
 
-Le dépôt du TP ne suffit pas encore : `AssistantTurn` ne contient ni les tokens ni le modèle servi. L'adaptateur doit les lire dans la réponse du fournisseur (`model` et `usage`, présents chez Mistral et chez Ollama) et les ajouter à `AssistantTurn`. Les outils se journalisent dans la boucle de l'agent, autour de `$tool->run()`, avec le nom et la durée, sans les arguments ni le résultat.
+Dans le dépôt du TP, `AssistantTurn` ne contient ni les tokens ni le modèle servi. L'adaptateur doit les lire dans la réponse du fournisseur (`model` et `usage`, présents chez Mistral et chez Ollama) et les ajouter à `AssistantTurn`. Les outils se journalisent dans la boucle de l'agent, autour de `$tool->run()`, avec le nom et la durée, sans les arguments ni le résultat.
 
-Essai sur deux requêtes. Dans `r1`, trois tours de boucle réussissent. Dans `r2`, l'IA en ligne répond 503 deux fois, puis l'IA locale répond. Les six lignes, regroupées par `request_id` :
+Exemple sur deux requêtes. Dans `r1`, trois tours de boucle réussissent. Dans `r2`, l'IA en ligne répond 503 deux fois, puis l'IA locale répond. Les six lignes, regroupées par `request_id` :
 
 | Requête | Appels | Échecs | Tokens | Coût | Fournisseurs |
 |---|---|---|---|---|---|
@@ -160,4 +160,4 @@ Spring AI nomme le fournisseur `gen_ai.system` et sa métrique de tokens `gen_ai
 
 ## Sources
 
-Consultées le 22 décembre 2026 : Laravel 13.x (_AI SDK_, _Context_) ; code de `laravel/ai` 1.7.0 (`src/Events/`, `src/Gateway/RunContext.php`, `src/Responses/Data/TextUsage.php`) ; Spring AI 2.1.1 (_Observability_) ; OpenTelemetry (2026), _Semantic Conventions for Generative AI_ ; spécification OpenAPI de l'API Mistral (`model` et `usage` de la réponse de `chat/completions`) ; réponse de `/v1/chat/completions` d'Ollama 0.40.19, relevée en local le 22 décembre 2026.
+Les extraits Spring AI sont adaptés de la documentation et n'ont pas été exécutés. Consultées le 22 décembre 2026 : Laravel 13.x (_AI SDK_, _Context_) ; code de `laravel/ai` 1.7.0 (`src/Events/`, `src/Gateway/RunContext.php`, `src/Responses/Data/TextUsage.php`) ; Spring AI 2.1.1 (_Observability_) ; OpenTelemetry (2026), _Semantic Conventions for Generative AI_ ; spécification OpenAPI de l'API Mistral (`model` et `usage` de la réponse de `chat/completions`) ; réponse de `/v1/chat/completions` d'Ollama 0.40.19, relevée en local le 22 décembre 2026.

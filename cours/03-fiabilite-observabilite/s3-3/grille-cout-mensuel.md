@@ -1,6 +1,6 @@
 # Estimer le coût mensuel de son agent
 
-Grille de S3.3. Elle prolonge celle de S3.2 (section 2.5) : du coût d'une requête, on passe au coût d'un mois, puis à un budget avec une alerte. Les chiffres de la colonne « Exemple » sont des valeurs d'exemple pour NoteFlow, pas des mesures. Les calculs ont été refaits en code.
+Même grille qu'en S3.2 (section 2.5), étendue au mois, au budget et à l'alerte. Les valeurs de la colonne « Exemple » sont des hypothèses pour NoteFlow, pas des mesures.
 
 ![Du coût d'un appel au budget du mois, avec les valeurs de l'exemple.](../assets/cout-token-budget.png)
 
