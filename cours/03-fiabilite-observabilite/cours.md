@@ -6,7 +6,7 @@
 
 ## 2. Retry, coupe-circuit et repli
 
-Le fournisseur en ligne répond 429 à une requête sur trois, et l'agent de NoteFlow affiche une erreur à chaque fois. Rejouer l'appel règle une partie des cas. Mal réglé, le retry envoie plus de requêtes à un fournisseur déjà saturé, et chaque appel perdu peut être facturé. Cette séquence traite le retry (2.1 et 2.2), le coupe-circuit (2.3) et le repli (2.4). Chacun est un **décorateur** : une classe qui implémente le même port que l'adaptateur et l'enveloppe, sans toucher au cœur métier. Les délais emboîtés et l'idempotence sont vus en S3.1.
+Le fournisseur en ligne répond 429 à une requête sur trois, et l'agent de NoteFlow affiche une erreur à chaque fois. Rejouer l'appel règle une partie des cas. Mal réglé, le retry envoie plus de requêtes à un fournisseur déjà saturé, et chaque appel perdu peut être facturé. Retry, coupe-circuit et repli sont chacun un **décorateur** : une classe qui implémente le même port que l'adaptateur et l'enveloppe, sans toucher au cœur métier. Les délais emboîtés et l'idempotence sont vus en S3.1.
 
 ![Les décorateurs entre la boucle de l'agent et les adaptateurs.](assets/decorateurs.png){width=14cm}
 
@@ -40,7 +40,7 @@ function attente(int $essai, ?int $retryAfter = null): int
 }
 ```
 
-Avec 500 ms de base et 8 s de plafond, l'attente est tirée entre 0 et 1 s après le premier échec, 0 et 2 s après le deuxième, 0 et 4 s après le troisième, 0 et 8 s ensuite. Sous PHP 8.5, la fonction reste dans ces bornes sur 20 000 tirages, et `attente(1, 3)` renvoie 3 000 ms.
+Avec 500 ms de base et 8 s de plafond, l'attente est tirée entre 0 et 1 s après le premier échec, 0 et 2 s après le deuxième, 0 et 4 s après le troisième, 0 et 8 s ensuite. `attente(1, 3)` renvoie 3 000 ms : le `Retry-After` l'emporte.
 
 Le backoff aide contre un pic court. Contre une surcharge longue, il repousse le travail sans le réduire ([Brooker, 2022](https://brooker.co.za/blog/2022/08/11/backoff.html)). Trois limites s'ajoutent :
 
@@ -88,7 +88,7 @@ final class CoupeCircuit
 }
 ```
 
-Essai avec un seuil de 3 échecs et une pause de 1 s, sur un cache en mémoire qui reproduit les méthodes de `Cache` (pas le cache de Laravel) : `autorise()` renvoie `true` après 2 échecs et `false` après le 3e. La pause écoulée, le premier appel passe et le deuxième est refusé. Si l'essai échoue, le circuit se rouvre ; s'il réussit, il se ferme.
+Avec un seuil de 3 échecs et une pause de 1 s, `autorise()` renvoie `true` après 2 échecs et `false` après le 3e. La pause écoulée, le premier appel passe et le deuxième est refusé. Si l'essai échoue, le circuit se rouvre ; s'il réussit, il se ferme.
 
 AWS note que le coupe-circuit est difficile à tester et peut rallonger la reprise ([Brooker, 2019](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)). Gardez une pause courte et testez avec une panne simulée (TP S3.4).
 
@@ -106,7 +106,7 @@ Quand le circuit est ouvert ou que les essais sont épuisés, le **repli** (*fal
 
 `RepliLlm` essaie les niveaux 1 et 2 dans l'ordre. Il saute un niveau dont le circuit est ouvert, sinon appelle le port (un `RetryLlm`) et signale le résultat au circuit. Quand tous ont échoué, il relance la dernière exception. Il est monté dans `AgentServiceProvider`, là où le port est lié à un adaptateur (S1.3). Le niveau 3 n'est pas un modèle : sur `LlmCallFailed`, le contrôleur de l'agent, qui n'affiche aujourd'hui qu'un message d'erreur, appelle la recherche plein texte.
 
-Essai avec l'IA en ligne qui répond 503 à chaque appel, seuil de 3 échecs : les requêtes 1 à 3 reçoivent la réponse du modèle local après 3 appels en ligne chacune (9 au total). Les requêtes 4 et 5 la reçoivent sans aucun appel en ligne : le circuit est ouvert.
+Si l'IA en ligne répond 503 à chaque appel, avec un seuil de 3 échecs, les requêtes 1 à 3 reçoivent la réponse du modèle local après 3 appels en ligne chacune (9 au total). Les requêtes 4 et 5 la reçoivent sans aucun appel en ligne : le circuit est ouvert.
 
 Le temps d'une requête s'additionne : avec un timeout de 30 s par appel, trois essais en ligne attendent plus de 90 s avant de passer au modèle local. Fixez un temps total pour la requête ([SRE book, chapitre 22](https://sre.google/sre-book/addressing-cascading-failures/)). Un mode dégradé sert rarement, donc on le connaît mal : le SRE book conseille de l'exercer régulièrement, ce que fait le TP S3.4 en coupant le réseau vers l'IA en ligne.
 
