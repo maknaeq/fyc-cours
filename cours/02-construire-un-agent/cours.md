@@ -326,6 +326,8 @@ agents](https://www.anthropic.com/engineering/building-effective-agents)). Dans
 un **workflow**, l'ordre des étapes est écrit dans le code, et le modèle n'est
 appelé qu'aux endroits prévus (« through predefined code paths »). Dans un
 **agent**, c'est le modèle qui choisit ses étapes et les outils qu'il appelle.
+![Workflow ou agent : qui choisit l'étape suivante.](assets/workflow-agent.png){width=100%}
+
 Pour savoir dans quel cas on se trouve, il suffit de regarder qui choisit
 l'étape suivante.
 
@@ -522,6 +524,8 @@ enregistrés sans redemander quoi que ce soit au modèle, et elle revérifie les
 droits de l'utilisateur à ce moment-là. 12-Factor Agents en fait l'un de ses
 principes (le facteur 6) : on doit pouvoir mettre un agent en pause et le
 relancer avec une API simple.
+
+![La confirmation : rien n'est écrit avant le clic de l'utilisateur.](assets/confirmation.png){width=100%}
 
 ```text
 requête 1   POST /agent                  boucle → creer_tache proposé → AwaitingApproval

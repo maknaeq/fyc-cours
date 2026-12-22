@@ -1,0 +1,113 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "gap_x": 50,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 1,
+      "row": 0,
+      "title": "Étape 1",
+      "icon": "list-checks"
+    },
+    {
+      "id": "b",
+      "col": 2,
+      "row": 0,
+      "title": "Étape 2",
+      "icon": "list-checks"
+    },
+    {
+      "id": "c",
+      "col": 3,
+      "row": 0,
+      "title": "Étape 3",
+      "icon": "list-checks"
+    },
+    {
+      "id": "w",
+      "col": 0,
+      "row": 0,
+      "title": "Workflow",
+      "text": "le code décide",
+      "icon": "code",
+      "style": "accent"
+    },
+    {
+      "id": "g",
+      "col": 0,
+      "row": 1,
+      "title": "Agent",
+      "text": "le modèle décide",
+      "icon": "brain",
+      "style": "ink"
+    },
+    {
+      "id": "m",
+      "col": 1,
+      "row": 1,
+      "title": "Modèle",
+      "icon": "brain"
+    },
+    {
+      "id": "o",
+      "col": 3,
+      "row": 1,
+      "title": "Outils",
+      "icon": "wrench"
+    }
+  ],
+  "edges": [
+    {
+      "from": "w",
+      "to": "a",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "a",
+      "to": "b",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "g",
+      "to": "m",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "m",
+      "to": "o",
+      "from_side": "right",
+      "to_side": "left",
+      "from_shift": -22,
+      "to_shift": -22,
+      "label": "choisit",
+      "dy": -20
+    },
+    {
+      "from": "o",
+      "to": "m",
+      "from_side": "left",
+      "to_side": "right",
+      "from_shift": 22,
+      "to_shift": 22,
+      "dy": 18,
+      "label": "résultat"
+    }
+  ],
+  "gap_y": 70
+}
