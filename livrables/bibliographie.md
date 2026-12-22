@@ -515,9 +515,10 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - OpenAI (2026), _Rate limits_, OpenAI Platform Documentation,
   https://platform.openai.com/docs/guides/rate-limits, consulté le
   21 décembre 2026. [S3.2]
-  _En-tête `Retry-After`, 429 `rate_limit_exceeded` et 503
-  `server_is_overloaded`, 429 aussi pour la facturation (lire `error.code`),
-  limiter le nombre de tentatives et la durée totale, retry des SDK officiels._
+  _En-tête `Retry-After` (secondes minimum à attendre), 429 `slow_down`, 503
+  `server_is_overloaded`, codes d'erreur de facturation (`insufficient_quota`,
+  `billing_hard_limit_reached`) à ne pas réessayer ; exemples de retry à
+  tentatives plafonnées._
 - Anthropic (2026), _Errors_, Claude API Docs,
   https://docs.claude.com/en/api/errors, consulté le 21 décembre 2026. [S3.2]
   _429 de plafond de dépense sans `retry-after`, 529 de surcharge, erreur possible
