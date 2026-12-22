@@ -5,6 +5,7 @@ import fs from "fs";
 import path from "path";
 import { createRequire } from "module";
 import puppeteer from "puppeteer";
+import * as SI from "simple-icons";
 
 const require = createRequire(import.meta.url);
 const font = (pkg, file) => "data:font/woff2;base64," +
@@ -29,11 +30,30 @@ svg{position:absolute;left:0;top:0;overflow:visible}
 .n.accent h3,.n.accent .tag{color:var(--accent)}
 .n.ghost{background:transparent;border-style:dashed}
 .n.center{text-align:center}
+.pic{display:block;flex:none;width:34px;height:34px;color:var(--ink)}
+.pic svg{position:static;width:100%;height:100%}
+.pic.big{width:54px;height:54px;margin:2px auto 12px}
+.n.ink .pic{color:#FFF}.n.accent .pic{color:var(--accent)}
+.row{display:flex;align-items:center;gap:18px;text-align:left}
+.t code{display:block;margin-top:5px;font:400 16px Plex,monospace;background:var(--chip);color:var(--ink);padding:3px 8px}
+.num{display:inline-block;margin-right:8px;vertical-align:middle;width:28px;height:28px;background:var(--accent);color:#FFF;font:500 16px/28px Plex,monospace}
 .g{position:absolute;border:1.5px dashed var(--line-2)}
 .t{position:absolute;white-space:nowrap;font-size:19px;color:var(--muted);background:var(--bg);padding:1px 8px;line-height:1.35;text-align:center;transform:translate(-50%,-50%)}
 .t.accent{color:var(--accent);font-weight:500}
 .gl{position:absolute;font:400 18px Plex,monospace;color:var(--muted);background:var(--bg);padding:0 10px}
 `;
+
+// `logo` : marque d'un outil (simple-icons, couleur d'origine). `icon` : pictogramme au trait (lucide).
+const LOGOS = Object.fromEntries(Object.values(SI).filter(i => i && i.slug).map(i => [i.slug, i]));
+function picture(n) {
+  if (n.logo) {
+    const i = LOGOS[n.logo];
+    if (!i) throw new Error(`logo inconnu : ${n.logo}`);
+    return `<svg viewBox="0 0 24 24"><path fill="#${i.hex}" d="${i.path}"/></svg>`;
+  }
+  return fs.readFileSync(require.resolve(`lucide-static/icons/${n.icon}.svg`), "utf8")
+    .replace(/<!--[\s\S]*?-->/, "").replace('stroke-width="2"', 'stroke-width="1.5"');
+}
 
 // ---------- exécuté dans la page
 function draw(spec) {
@@ -44,7 +64,8 @@ function draw(spec) {
   const warns = [];
   const el = (cls, html, parent = C) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; parent.appendChild(d); return d; };
   const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/\n/g, "<br>");
-  const body = n => (n.tag ? `<span class="tag">${esc(n.tag)}</span>` : "") + (n.title ? `<h3>${esc(n.title)}</h3>` : "") +
+  const body = n => n.svg && n.icon_left ? `<div class="row"><i class="pic">${n.svg}</i><div>${body({ ...n, svg: null })}</div></div>` :
+    (n.svg ? `<i class="pic big">${n.svg}</i>` : "") + (n.tag ? `<span class="tag">${esc(n.tag)}</span>` : "") + (n.title ? `<h3>${esc(n.title)}</h3>` : "") +
     (n.text ? `<p>${esc(n.text)}</p>` : "") + (n.code ? `<code>${esc(n.code)}</code>` : "");
   const line = (pts, { dashed, accent, arrow = true } = {}) => {
     const col = accent ? "#4B2C6F" : "#21201C";
@@ -66,7 +87,7 @@ function draw(spec) {
   if (spec.kind === "sequence") {
     const A = spec.actors, step = (W - 2 * M) / A.length, x = Object.fromEntries(A.map((a, i) => [a.id, M + step * (i + .5)]));
     let y = M, headH = 0;
-    A.forEach(a => { const d = el("n center " + (a.style || ""), body({ title: a.name, text: a.text })); Object.assign(d.style, { left: x[a.id] - (step - 24) / 2 + "px", top: y + "px", width: step - 24 + "px" }); headH = Math.max(headH, d.offsetHeight); });
+    A.forEach(a => { const d = el("n center " + (a.style || ""), body({ title: a.name, text: a.text, svg: a.svg })); Object.assign(d.style, { left: x[a.id] - (step - 24) / 2 + "px", top: y + "px", width: step - 24 + "px" }); headH = Math.max(headH, d.offsetHeight); });
     C.querySelectorAll(".n").forEach(d => d.style.height = headH + "px");
     y += headH + 30;
     const top = M + headH, later = [];
@@ -107,6 +128,7 @@ function draw(spec) {
       const last = n.col + (n.span || 1) - 1;
       const full = colX[last] + cols[last] * unit - colX[n.col], w = n.width || full;
       Object.assign(d.style, { left: colX[n.col] + (full - w) / 2 + "px", width: w + "px" });
+      if (n.height) Object.assign(d.style, { height: n.height + "px", display: "flex", flexDirection: "column", justifyContent: "center" });
       N[n.id] = { n, d };
     }
     const rows = [...new Set(spec.nodes.map(n => n.row))].sort((a, b) => a - b);
@@ -150,11 +172,12 @@ function draw(spec) {
           if (hit(r, { x: Math.min(p[0], q[0]) - 1, y: Math.min(p[1], q[1]) - 1, w: Math.abs(p[0] - q[0]) + 2, h: Math.abs(p[1] - q[1]) + 2 })) warns.push(`flèche ${e.from}→${e.to} traverse ${id}`);
         }
       }
-      if (e.label) {
+      if (e.label || e.code) {
         const len = i => Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
         const i = e.label_seg ?? [...pts.keys()].slice(0, -1).reduce((m, i) => len(i) > len(m) ? i : m, 0);
-        const t = el("t " + (e.accent ? "accent" : ""), esc(e.label));
+        const t = el("t " + (e.accent ? "accent" : ""), (e.label ? esc(e.label) : "") + (e.code ? `<code>${esc(e.code)}</code>` : ""));
         t.style.left = (pts[i][0] + pts[i + 1][0]) / 2 + (e.dx || 0) + "px"; t.style.top = (pts[i][1] + pts[i + 1][1]) / 2 + (e.dy || 0) + "px";
+        if (e.num) t.innerHTML = `<b class="num">${e.num}</b>` + t.innerHTML;
         labels.push([t, `${e.from}→${e.to}`]);
       }
     }
@@ -184,6 +207,7 @@ try {
   const page = await browser.newPage();
   for (const f of files) {
     const spec = JSON.parse(fs.readFileSync(f, "utf8"));
+    for (const n of [...(spec.nodes || []), ...(spec.actors || [])]) if (n.logo || n.icon) n.svg = picture(n);
     await page.setViewport({ width: spec.width || 1200, height: 800, deviceScaleFactor: 2 });
     await page.setContent(`<!DOCTYPE html><meta charset="utf-8"><style>${CSS}</style><div id="c"></div>`);
     await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())));

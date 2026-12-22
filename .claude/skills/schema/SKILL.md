@@ -34,6 +34,24 @@ vidéos change, reporter le changement dans `render.mjs`.
 - Une seule couleur : le violet `#4B2C6F`. Pas de vert, de rouge ni d'orange :
   la différence passe par le texte, le trait tireté ou le style.
 
+## Images et logos
+
+- `logo` : marque d'un outil (slug simple-icons : `laravel`, `postgresql`,
+  `ollama`, `spring`, `docker`…), dans sa couleur d'origine. Seulement pour un
+  outil que le cours nomme à cet endroit.
+- `icon` : pictogramme lucide (`user`, `brain`, `database`, `shield-check`,
+  `file-text`, `hand`…) pour ce qui n'est pas une marque.
+- `icon_left: true` place l'image à gauche du texte (flux verticaux).
+
+Chaque boîte qui désigne un acteur, un outil ou une issue porte une image.
+
+## Choisir la forme
+
+Partir de ce que l'apprenant doit retenir, pas du type Mermaid d'origine. Pour
+un échange entre acteurs, préférer une scène (acteurs côte à côte, flèches
+numérotées, `height` pour les agrandir) à un diagramme de séquence. Montrer un
+exemple réel du cours (nom d'outil, message) dans le `code` d'une flèche.
+
 ## Styles d'une boîte
 
 - aucun : le cas courant.
@@ -53,9 +71,9 @@ document), `margin`.
 - `cols` : largeurs relatives des colonnes ; `gap_x`, `gap_y`, `row_gaps`
   (`{"2": 90}`), `margin_left` (place pour une flèche de retour).
 - `nodes` : `id`, `col`, `row`, `title`, `text`, `code`, `tag` (numéro `01`),
-  `style`, `span`, `width`, `align: "left"`.
+  `style`, `span`, `width`, `height`, `align: "left"`, `logo`, `icon`.
 - `edges` : `from`, `to`, `from_side` / `to_side` (`top`, `bottom`, `left`,
-  `right`), `label`, `label_seg`, `dx`, `dy`, `out` (écart d'une boucle qui
+  `right`), `label`, `num`, `code`, `label_seg`, `dx`, `dy`, `out` (écart d'une boucle qui
   repart du même côté), `dashed`, `accent` (le chemin à suivre).
 - `groups` : `label`, `nodes: [ids]`, `pad`.
 
