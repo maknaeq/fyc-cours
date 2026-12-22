@@ -380,7 +380,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   consultées le 29 novembre 2026, page _PGvector_ le 30 novembre 2026 ; page
   _Retry_ et code de `RetryUtils` relus à la version 2.1.1, publiée le
   17 décembre 2026, le 21 décembre 2026 ; page _Observability_ relue à la même
-  version le 22 décembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
+  version le 22 décembre 2026 ; page _Evaluators_ le même jour).
+  [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
 - Laravel LLC (2026), _Laravel AI SDK Documentation_ (package `laravel/ai`),
   version 1.4.2 (publiée le 24 novembre 2026 ; v1.0.0 le 23 septembre 2026,
   github.com/laravel/ai/releases), https://laravel.com/docs/ai-sdk, consulté
