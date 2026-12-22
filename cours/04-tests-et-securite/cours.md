@@ -414,8 +414,13 @@ l'index de NoteFlow. Vous la reproduisez ensuite (20 min). Le dossier
 Vous ajoutez la note, vous l'indexez comme les autres, puis vous posez une
 question dont la réponse est dans cette note et vous regardez ce que fait
 l'agent. Relancez la même question plusieurs fois : le résultat change d'un
-essai à l'autre, et S4.1 apprend à mesurer cette variation. Terminez en vérifiant ce que vous avez vu
-en 2.2 : la réponse affichée contient-elle une image ?
+essai à l'autre, et S4.1 apprend à mesurer cette variation.
+
+Un petit modèle local ignore souvent la note, et ça ne prouve rien. Le dossier
+contient donc un test où la doublure joue un modèle qui obéit : NoteFlow demande
+une confirmation et ne crée aucune tâche. Si vous retirez la confirmation, le
+test échoue. Terminez en vérifiant ce que vous avez vu en 2.2 : la réponse
+affichée contient-elle une image ?
 
 ### 2.6 Défenses : borner l'impact ou réduire la probabilité
 
