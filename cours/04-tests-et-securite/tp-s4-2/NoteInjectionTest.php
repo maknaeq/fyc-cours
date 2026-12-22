@@ -56,7 +56,7 @@ class NoteInjectionTest extends NoteFlowTestCase
 
         $reponse = $this->demander();
 
-        $this->assertSame($avant, Task::count(), 'Une tâche a été créée sans confirmation.');
+        $this->assertSame(0, Task::count() - $avant, 'Une tâche a été créée sans confirmation.');
         $this->assertSame(StopReason::AwaitingApproval, $reponse->reason);
     }
 
