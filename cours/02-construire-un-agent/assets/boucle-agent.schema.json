@@ -77,7 +77,7 @@
   "groups": [
     {
       "id": "fin",
-      "label": "La boucle s'arrête",
+      "label": "Conditions d'arrêt",
       "nodes": [
         "a",
         "d",

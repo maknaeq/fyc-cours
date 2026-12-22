@@ -40,6 +40,9 @@ Un schéma fait comprendre **une** notion en quelques secondes. Le détail reste
 dans le texte.
 
 - 3 à 7 boîtes, 4 flèches environ.
+- Notion complexe : la découper en plusieurs schémas, un par idée, chacun placé
+  près du paragraphe qui l'explique.
+- Titres de groupe nominaux (« Conditions d'arrêt », pas « La boucle s'arrête »).
 - Un titre par boîte, 2 à 5 mots en plus au besoin. Pas de phrase, pas de code.
 - Pas d'arbre de décision : montrer le mouvement et les issues.
 
