@@ -398,7 +398,7 @@ siennes. Dans le TP, l'énumération `StopReason` en prévoit quatre :
 
 La boucle ne s'arrête jamais sans indiquer l'une de ces raisons.
 
-![La boucle de l'agent NoteFlow et ses quatre sorties.](assets/boucle-agent.png){width=13cm}
+![La boucle de l'agent NoteFlow et ses quatre sorties.](assets/boucle-agent.png){width=14cm}
 
 Voici à quoi ressemble la boucle, en version simplifiée. La confirmation est
 traitée en 2.4, et vous écrirez le reste à l'étape 5 du TP S2.4.

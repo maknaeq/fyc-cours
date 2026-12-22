@@ -1,0 +1,18 @@
+{
+  "kind": "sequence",
+  "width": 1050,
+  "actors": [
+    {"id": "u", "name": "Utilisateur"},
+    {"id": "a", "name": "Application NoteFlow"},
+    {"id": "m", "name": "Modèle", "style": "ink"}
+  ],
+  "messages": [
+    {"from": "u", "to": "a", "text": "Question"},
+    {"from": "a", "to": "m", "num": 1, "text": "Question + contrats des outils"},
+    {"from": "m", "to": "a", "num": 2, "text": "Demande d'appel (nom + arguments)"},
+    {"note": "3. Vérifie (outil connu, arguments valides, droits), puis exécute", "on": "a", "style": "accent", "width": 400},
+    {"from": "a", "to": "m", "num": 4, "text": "Résultat de l'outil"},
+    {"from": "m", "to": "a", "num": 5, "text": "Réponse finale, ou nouvel appel"},
+    {"from": "a", "to": "u", "text": "Réponse"}
+  ]
+}
