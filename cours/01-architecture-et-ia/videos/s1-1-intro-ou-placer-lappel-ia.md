@@ -1,62 +1,66 @@
 # Vidéo : Où placer un appel à une IA dans une appli en couches
 
-- Durée cible : environ 2 min 45 (limite FYC : 8 min). Estimation pour ce texte : entre 2 min 42 et 3 min 24 (140 à 110 mots par minute, pauses comprises), à relever sur la vidéo montée.
-- Intervenant : Quentin Bauduin, voix sur écran, pas de face caméra. Texte écrit à sa voix (compétence `script-video`, « Parler comme on montre »).
-- Format : screencast, police 18 pt au moins, thème contrasté, une seule fenêtre à la fois (deux fenêtres côte à côte quand le script le dit). Actions et incrustations entre crochets, elles ne se lisent pas.
-- Mots : 355
+- Durée estimée : entre 3:34 et 4:29 (140 à 110 mots par minute, pauses comprises ; limite FYC : 8 min), à relever sur la vidéo montée.
+- Intervenant : Quentin Bauduin, en facecam. Il ne contrôle pas son ordinateur pendant la prise.
+- Format : facecam et animations ajoutées au montage, qui illustrent ce que dit la voix. Les indications entre crochets ne se lisent pas.
+- Mots : 475
 - Place dans le parcours : S1.1, tout début du chapitre 01, avant le support écrit. L'apprenant vient du chapitre 00 : environnement installé, test de positionnement fait. Il connaît PHP et Laravel, il n'a encore rien lu sur les couches ni sur l'IA. La vidéo ne leur apprend rien de nouveau : elle lui fait sentir le problème sur du code réel, puis le fait parier (où ranger l'appel ?) avant de lire. La réponse est en section 1.3 du support, le TP S1.3 la lui fait écrire.
 - Ce que le spectateur doit retenir : il existe plusieurs endroits possibles pour un appel à une IA, le plus court (le contrôleur) mélange ce qui change vite (fournisseur, modèle, consigne) avec ce qui doit durer (les règles du métier). Il repart avec sa propre réponse, notée, à confronter au support.
 - Source : le contrôleur de départ du TP S1.3 (archive `fyc-tp.zip` du dossier du chapitre, branche `fyc-tp-s1`, `app/Http/Controllers/NoteController.php`, méthodes `summarize` et `suggestTags`). Tout ce que la voix dit du code est lisible à l'écran : adresse du fournisseur, clé lue dans `env()`, modèle et consigne écrits en dur, bloc d'appel recopié dans les deux méthodes, aucun traitement du cas où le fournisseur ne répond pas. Aucune affirmation chiffrée ni sourcée n'est faite dans la vidéo.
 
 ## Script
 
-[Écran : l'application de notes dans le navigateur, une note ouverte, le bouton « Resumer avec l'IA » entouré]
+[Facecam, puis animation : le titre de la séance 1]
 
-Aujourd'hui, on va voir comment une application de notes appelle une IA, et surtout où cet appel se trouve dans le code. Je vais ouvrir le contrôleur, on va voir ce qui s'y mélange, et après c'est vous qui choisirez où ranger cet appel.
+Dans cette première séance, on va parler d'architecture, c'est-à-dire de la façon de ranger le code dans une application web. Et pour commencer, je vous propose de partir d'un cas concret : une application de notes qui utilise une IA. Je vais vous montrer un premier code, on va voir ce qu'il mélange, et ensuite ce sera à vous de choisir où ranger l'appel à l'IA.
 
-Donc là, j'ai l'application : une note, et un bouton pour la résumer. Votre responsable produit vous demande ça, et le chemin le plus rapide, c'est d'écrire l'appel directement dans le contrôleur. C'est ce qu'a fait le stagiaire qui a écrit ce code, donc on va voir ce que ça donne.
+[Animation : l'application de notes, une note ouverte, un clic sur le bouton « Resumer avec l'IA »]
 
-[Écran : `NoteController.php`, méthode `summarize`, défilement lent. Surlignage au fil de la phrase : le choix du fournisseur, l'adresse, la clé, le modèle, la consigne, la lecture de la réponse]
+Imaginez que vous travaillez sur une application de prise de notes en Laravel. On vous demande d'ajouter un bouton qui résume une note avec une IA. Le plus rapide, c'est d'écrire l'appel à l'IA directement dans le contrôleur, puisque c'est lui qui reçoit la requête quand l'utilisateur clique. C'est ce qu'a fait le stagiaire qui a écrit l'application que vous allez reprendre dans le TP de cette séance.
 
-Je vais dans NoteController, dans la méthode summarize. On commence par lire une variable d'environnement, qui dit quel fournisseur utiliser. Ensuite, selon sa valeur, on appelle soit l'API de Mistral en ligne, soit Ollama sur la machine. L'adresse est écrite en dur, la clé est lue avec env, le modèle est écrit en dur. La consigne aussi : résume la note en trois phrases. Et après, on va chercher la réponse dans le JSON. Tout ça est dans la méthode qui répond à la requête.
+[Animation, code : `NoteController.php`, la méthode `summarize`. Surlignage au fil de la phrase : le choix du fournisseur, l'adresse, le modèle, la consigne, la lecture de la réponse, l'enregistrement]
 
-[Écran : la méthode `suggestTags`, le bloc d'appel entouré de la même couleur que celui de `summarize`]
+Dans son contrôleur, c'est la méthode summarize qui fait le résumé. Elle commence par lire une variable d'environnement, pour savoir quel fournisseur d'IA utiliser. Selon sa valeur, elle appelle soit Mistral, en ligne, soit Ollama, sur la machine.
 
-Ensuite, je descends à la méthode suivante, suggestTags, qui propose des étiquettes. Là, je retrouve le même bloc, recopié, avec une autre consigne. Et dans les deux méthodes, on ne prévoit rien si le fournisseur ne répond pas.
+L'adresse du fournisseur et le nom du modèle sont écrits en dur dans le code. La consigne envoyée à l'IA aussi : résumer la note en trois phrases maximum. Ensuite, la méthode va chercher le texte du résumé dans la réponse, et il n'est pas rangé au même endroit chez Mistral et chez Ollama. Après, elle enregistre le résumé, et elle renvoie l'utilisateur sur sa note. Donc une seule méthode s'occupe de tout.
 
-[Écran : trois cartes côte à côte : « Le contrôleur », « Le modèle Note », « Une classe à part ». Elles restent 10 secondes après la question]
+[Animation, code : la méthode `suggestTags` apparaît à côté, le bloc d'appel entouré de la même couleur dans les deux méthodes]
 
-Donc la question : si vous deviez ranger ce code autrement, vous mettriez l'appel à l'IA où ? Dans le contrôleur, dans le modèle Note, ou ailleurs ? Mettez la vidéo en pause, et notez votre réponse avec la raison.
+Dans le même contrôleur, il y a aussi une méthode suggestTags, qui demande à l'IA de proposer des étiquettes pour la note. Elle contient le même bloc de code, recopié, avec une autre consigne. Donc le jour où vous changez de modèle, il faut penser à modifier les deux méthodes. Et si le fournisseur ne répond pas, rien n'est prévu, ni dans l'une ni dans l'autre.
 
-[Pause de 10 secondes]
+[Facecam, puis animation : trois cartes côte à côte : « Le contrôleur », « Le modèle Note », « Une classe à part »]
 
-[Écran : les trois cartes restent, sans surlignage : la réponse n'est pas donnée]
+Ce code fonctionne, mais il va vite devenir pénible à faire évoluer. Donc maintenant, c'est à vous : si vous deviez le réorganiser, où est-ce que vous mettriez l'appel à l'IA ? Vous pouvez le laisser dans le contrôleur, le mettre dans le modèle Note, ou créer une classe à part. Mettez la vidéo en pause, et notez votre réponse avec la raison.
 
-La réponse, je ne la donne pas ici, parce que le support la construit et que le TP vous la fait écrire. Mais je peux vous donner de quoi juger la vôtre. Dans ce code, il y a des choses qui changent vite : le fournisseur, le modèle, la consigne. Et des choses qui doivent durer : les règles de votre métier, par exemple qu'une note a besoin d'un titre. Pour moi, une bonne réponse garde les deux séparés.
+[Pause de 10 secondes, les trois cartes restent à l'écran]
 
-[Écran : carton « Support, section 1.3 »]
+[Animation : deux colonnes, « Change souvent » (fournisseur, modèle, consigne) et « Doit durer » (règles du métier)]
 
-Gardez votre réponse sous les yeux et ouvrez le support. Vous allez la retrouver à la section 1.3.
+Je ne vous donne pas la réponse tout de suite, parce qu'on va la construire ensemble dans la suite de la séance. Mais je peux vous donner un moyen de juger la vôtre. Dans ce code, certaines parties vont changer souvent : le fournisseur, le modèle, la consigne. D'autres doivent durer : les règles de votre métier, par exemple le fait qu'une note doit avoir un titre. Pour moi, une bonne réponse, c'est celle qui permet de changer les premières sans toucher aux secondes.
+
+[Facecam, puis carton « Support, section 1.3 »]
+
+Gardez votre réponse à côté de vous et commencez le support écrit. On y revient à la section 1.3, et vous pourrez comparer.
 
 ## Plan de montage
 
-À recaler sur la première prise. Temps calculés à 110 mots par minute, pauses comprises.
+Repères calculés à 125 mots par minute, à recaler sur la première prise.
 
 | Début | Plan | Fin |
 |---|---|---|
-| 0:00 | l'application de notes dans le navigateur, une note ouverte, le bouton « Resumer avec l'IA » entouré | 0:52 |
-| 0:52 | `NoteController.php`, méthode `summarize`, défilement lent. Surlignage au fil de la phrase : le choix du fournisseur, l'adresse, la clé, le modèle, la consigne, la lecture de la réponse | 1:38 |
-| 1:38 | la méthode `suggestTags`, le bloc d'appel entouré de la même couleur que celui de `summarize` | 1:59 |
-| 1:59 | trois cartes côte à côte : « Le contrôleur », « Le modèle Note », « Une classe à part ». Elles restent 10 secondes après la question | 2:31 |
-| 2:31 | les trois cartes restent, sans surlignage : la réponse n'est pas donnée | 3:14 |
-| 3:14 | carton « Support, section 1.3 » | 3:24 |
+| 0:00 | Facecam, puis animation : le titre de la séance 1 | 0:31 |
+| 0:31 | Animation : l'application de notes, une note ouverte, un clic sur le bouton « Resumer avec l'IA » | 1:04 |
+| 1:04 | Animation, code : `NoteController.php`, la méthode `summarize`. Surlignage au fil de la phrase : le choix du fournisseur, l'adresse, le modèle, la consigne, la lecture de la réponse, l'enregistrement | 1:57 |
+| 1:57 | Animation, code : la méthode `suggestTags` apparaît à côté, le bloc d'appel entouré de la même couleur dans les deux méthodes | 2:28 |
+| 2:28 | Facecam, puis animation : trois cartes côte à côte : « Le contrôleur », « Le modèle Note », « Une classe à part » | 3:08 |
+| 3:08 | Animation : deux colonnes, « Change souvent » (fournisseur, modèle, consigne) et « Doit durer » (règles du métier) | 3:47 |
+| 3:47 | Facecam, puis carton « Support, section 1.3 » | 3:58 |
 
-## À faire au tournage
+Sous-titres : vérifier « NoteController », « summarize », « suggestTags », « Mistral » et « Ollama » dans la transcription automatique.
 
-- Le code se lit dans l'éditeur : il n'y a pas d'appel à lancer. Seul le premier plan demande l'application lancée (`./vendor/bin/sail up -d`, page sur `http://localhost`) : le bouton « Resumer avec l'IA » y existe déjà, sans accent dans le dépôt.
-- Ne pas montrer la réponse (une classe à part derrière une interface) : elle est donnée par le support. La vidéo ne la dit pas, ni à l'écran ni à la voix.
+## À faire au tournage et au montage
+
+- Reprendre dans les animations le vrai code du contrôleur de départ (branche `fyc-tp-s1`), sans le corriger. Le bouton « Resumer avec l'IA » n'a pas d'accent dans le dépôt.
+- Ne pas montrer la réponse (une classe à part derrière une interface) : le support la donne. Aucune des trois cartes n'est surlignée.
 - La vidéo du TP S1.3 (« Un port, deux fournisseurs, une ligne de config ») montre la solution à partir du même contrôleur : ne pas la dévoiler ici.
-- Le texte est écrit pour être dit **pendant** que le code défile : continuer à parler pendant les défilements plutôt que laisser le silence. Seule vraie pause : celle du pari.
-- Relire à voix haute en chronométrant. Toute phrase où l'on bute est réécrite.
-
-Sous-titres : vérifier les noms propres et le code lu à voix haute dans la transcription automatique.
+- Code, commandes et textes animés : police 18 pt au moins, chaque élément calé sur le mot qui le nomme.
