@@ -1,76 +1,96 @@
 # Vidéo : Résumé rapide du chapitre 00
 
-- Durée cible : 3 min (limite FYC : 8 min). Estimation pour ce texte : entre 3 min 23 et 4 min 18 (140 à 110 mots par minute, pauses comprises), à relever sur la vidéo montée.
-- Intervenant : Quentin Bauduin, voix sur écran, pas de face caméra. Texte écrit à sa voix (compétence `script-video`, « Parler comme on montre »).
-- Format : screencast du dossier du chapitre 0 sur Teams (accueil, test, guide) puis d'un terminal pour la commande du modèle. Police 18 pt au moins. Actions et incrustations entre crochets, elles ne se lisent pas.
-- Mots : 467
-- Place dans le parcours : chapitre 00, en tête du dossier sur Teams, à côté de la vidéo de présentation. Cette vidéo-ci s'adresse à l'apprenant qui a vu la présentation mais n'a pas envie de lire les trois documents du chapitre (retour du mentor, séance 3, FYC-129). Il sait déjà ce qu'est le cours et à qui il s'adresse. Il ne sait pas encore ce qu'il doit faire avant la séance 1. Juste après, il ouvre le test de positionnement.
-- Ce que le spectateur doit retenir : trois étapes (accueil, test, installation), dans cet ordre, et la condition d'entrée en séance 1 : les quatre contrôles de l'environnement réussis.
-- Sources : `cours/00-presentation/accueil.md` (rythme d'une séance, mini-exercices, TP), `consigne-positionnement.md` et `positionnement.md` (quatorze questions, dix minutes, « Je ne sais pas », seuils 9-10, 6-8, 5 ou moins), `installation.md` (Docker Desktop, Ollama et `llama3.2:3b` de 2,0 Go, `llama3.2:1b` sous 16 Go de RAM, pgvector, clé en ligne facultative, quatre contrôles). Aucun chiffre ne vient d'ailleurs.
-- Cette vidéo ne redit pas la vidéo de présentation (accroche, équipe, pré-requis en détail) : elle est un mode d'emploi du chapitre.
+- Durée : pas de cible, le texte passe avant (limite FYC : 8 min). Estimation : entre 5:49 et 7:24 (140 à 110 mots par minute), à relever sur la vidéo montée.
+- Intervenant : Quentin Bauduin, en facecam. Il ne contrôle pas son ordinateur pendant la prise.
+- Format : facecam et animations ajoutées au montage (documents, outils, terminal), qui illustrent ce que dit la voix. Les indications entre crochets ne se lisent pas.
+- Mots : 808
+- Place dans le parcours : chapitre 00, en tête du dossier sur Teams, à côté de la vidéo de présentation. Elle s'adresse à l'apprenant qui n'a pas envie de lire les textes du chapitre (retour du mentor, séance 3, FYC-129).
+- Ce que le spectateur doit retenir : comment le cours se déroule, pourquoi faire le test, quels outils installer, et ce qui doit être prêt avant la séance 1.
+- Sources : `accueil.md`, `consigne-positionnement.md`, `positionnement.md`, `installation.md` et la rubrique « Ressources » du `README.md`, dans `cours/00-presentation/`. Aucun chiffre ne vient d'ailleurs.
 
 ## Script
 
-[Écran : le dossier du chapitre 0 sur Teams, la page d'accueil ouverte]
+[Facecam, puis animation : le titre du chapitre 00 et ses trois parties qui apparaissent une par une]
 
-Dans ce chapitre, vous n'allez rien apprendre de nouveau sur l'IA. Le but, c'est d'arriver à la séance 1 avec un environnement qui marche. Il dure quarante-cinq minutes, et si vous n'avez pas envie de tout lire, je vous donne l'essentiel dans cette vidéo.
+Cette vidéo résume le chapitre 00. Si vous avez la flemme de tout lire, elle est faite pour vous. Dans les autres vidéos du cours, on s'arrête sur une notion ou on travaille sur un TP. Ici, je vous donne juste l'essentiel : comment le cours va se passer, et ce que vous devez avoir fait avant de commencer la séance 1.
 
-[Écran : les trois documents du dossier, l'un après l'autre : accueil, test de positionnement, guide d'installation]
+D'abord, je vais vous présenter le cours. Ensuite, vous ferez un test de positionnement pour vérifier que vous avez les bases. Et pour finir, vous installerez les outils dont vous aurez besoin pendant les TP.
 
-Donc je suis dans le dossier du chapitre, et on a trois documents, qui font trois étapes. La page d'accueil, cinq minutes. Le test de positionnement, dix minutes. Et l'installation, trente minutes, plus le téléchargement du modèle. C'est elle qui va prendre le plus de temps.
+[Animation : l'application NoteFlow, puis les cinq séances du plan]
 
-[Écran : la page d'accueil, défilement jusqu'à « Comment suivre le cours »]
+Dans ce cours, vous allez apprendre à intégrer un agent IA dans une application web Laravel, et à faire en sorte qu'on puisse la maintenir, la tester et la sécuriser. Pour ça, vous allez travailler sur NoteFlow, une application de prise de notes. Vous la découvrez en séance 2, et vous la faites évoluer jusqu'à sa mise en ligne.
 
-Sur la page d'accueil, ce que je retiendrais, c'est le rythme. Chaque séance, on a une courte vidéo, un support écrit, un TP, puis un exercice et des questions. Dans le support, chaque section finit par un mini-exercice : répondez avant de lire la réponse, qui est en dessous. Et pour les TP, essayez avant d'ouvrir le corrigé.
+Le cours est découpé en cinq séances, et elles sont toutes organisées de la même façon : un support écrit avec quelques vidéos courtes, un TP, puis des questions et un exercice. Dans le support, il y a un petit exercice à la fin de chaque section, avec la réponse juste en dessous. Essayez de répondre avant de la lire. Pour les TP, c'est pareil : cherchez d'abord, et ouvrez le corrigé après.
 
-[Écran : le test vierge, la case « Je ne sais pas » entourée]
+[Animation : les quatre prérequis, un par un : PHP objet, Laravel, HTTP et API REST, Git]
 
-Ensuite, j'ouvre le test de positionnement. Il y a quatorze questions, une dizaine de minutes, et il n'est pas noté. Il sert à vérifier les pré-requis : PHP objet, Laravel, HTTP et Git. Si vous ne savez pas, cochez « Je ne sais pas » plutôt que de deviner, sinon le résultat ne vous dira rien.
+Pour suivre tout ça, il faut connaître le PHP orienté objet, les bases de Laravel, le fonctionnement de HTTP et des API REST, et savoir utiliser Git. Si vous n'êtes pas sûr d'avoir le niveau, c'est justement à ça que sert le test de positionnement.
 
-[Écran : le corrigé, section « Votre résultat »]
+[Animation : une question du test, la case « Je ne sais pas » se coche]
 
-Après, on ouvre le corrigé, et on compte les bonnes réponses sur les dix premières questions. Neuf ou dix, vous êtes prêt. Entre six et huit, vous pouvez suivre. Cinq ou moins, je vous conseille de revoir d'abord les bases : à la fin du chapitre, la rubrique Ressources en donne une par question. Les quatre dernières portent sur le cours, donc les rater, c'est normal.
+Il y a quatorze questions, et ce n'est pas noté. Les dix premières portent sur les prérequis dont je viens de parler. Les quatre dernières portent sur ce que vous allez apprendre dans le cours, donc c'est normal de ne pas savoir y répondre.
 
-[Écran : le guide d'installation, les trois outils en liste]
+Quand vous ne connaissez pas une réponse, cochez « Je ne sais pas ». Si vous répondez au hasard et que vous tombez juste, vous passerez à côté d'une notion qu'il fallait revoir.
 
-Là, on est dans le guide d'installation. Pourquoi on installe maintenant ? Parce qu'au premier TP, si l'appel au modèle échoue, vous ne saurez pas si c'est votre code ou votre machine. Donc on vérifie avant. Il y a trois choses. Docker Desktop, qui fait tourner les TP, donc pas besoin d'installer PHP ni Composer. Ollama, qui fait tourner un modèle d'IA sur votre ordinateur, gratuitement et sans compte. Et PostgreSQL avec pgvector, pour la séance 2.
+[Animation : le compteur de points sur 10 et les trois niveaux de résultat]
 
-[Écran : terminal, la commande ollama pull llama3.2:3b, la barre de téléchargement]
+Ensuite, vous comparez vos réponses avec le corrigé, et vous comptez vos points sur les dix premières questions. À partir de neuf, vous avez les bases. Entre six et huit, vous pouvez suivre le cours, en relisant les explications des questions ratées. À cinq ou moins, je vous conseille de revoir PHP et Laravel avant de continuer, sinon le cours risque d'être difficile à suivre.
 
-Je passe dans le terminal. Le modèle des TP, c'est llama 3.2 en trois milliards de paramètres, et il pèse deux gigas. Si votre machine a moins de seize gigas de mémoire, prenez la version plus petite. Elle répond moins bien, mais tout reste faisable. La clé d'une IA en ligne, elle, est facultative : sans elle, tous les TP marchent avec Ollama.
+[Animation : la rubrique « Ressources », une question reliée à sa documentation]
 
-[Écran : les quatre contrôles qui réussissent, l'un après l'autre]
+Et pour savoir quoi réviser, je vous ai mis une ressource pour chaque question sur les prérequis. Vous les retrouvez dans la rubrique Ressources, à la fin du chapitre.
 
-Une fois que tout est installé, on lance les quatre contrôles : Docker, Ollama, Ollama vu depuis un conteneur, et pgvector. Les quatre doivent passer pour commencer la séance 1.
+[Facecam, puis animation : les trois outils à installer, avec leur logo]
 
-[Écran : retour sur le dossier du chapitre 0, le test de positionnement en surbrillance]
+Une fois que vous savez que vous avez le niveau, il reste à préparer votre ordinateur. On le fait maintenant pour une raison simple : si un appel à l'IA échoue pendant votre premier TP, il faut pouvoir chercher l'erreur dans votre code, sans vous demander si c'est l'installation qui pose problème.
 
-Donc commencez par le test, c'est dix minutes. Ensuite lancez le téléchargement du modèle, et lisez le guide pendant qu'il tourne. On se retrouve en séance 1.
+Vous allez installer trois outils. Le premier, c'est Docker Desktop. Il fait tourner les projets des TP dans des conteneurs, donc vous n'avez pas besoin d'installer PHP ou Composer sur votre machine.
+
+Le deuxième, c'est Ollama. Il permet de faire tourner un modèle d'IA directement sur votre ordinateur, gratuitement et sans créer de compte. Une fois Ollama installé, il faut télécharger deux modèles.
+
+[Animation, terminal : `ollama pull llama3.2:3b`, puis `ollama pull embeddinggemma`, avec les barres de téléchargement]
+
+Dans le terminal, vous lancez une commande par modèle : la première pour Llama 3.2, qui répond aux questions, et la deuxième pour EmbeddingGemma, qui servira en séance 2 à chercher dans les notes. Si votre ordinateur a moins de seize gigas de mémoire, prenez la version plus légère de Llama. Elle répond en général un peu moins bien, mais elle demande moins de mémoire.
+
+[Animation : PostgreSQL et pgvector, deux textes proches qui se rapprochent]
+
+Et le troisième outil, c'est PostgreSQL, la base de données, avec son extension pgvector. Elle permet de chercher des textes qui se ressemblent, et on s'en sert aussi à partir de la séance 2.
+
+Si vous voulez, vous pouvez aussi utiliser une IA en ligne, comme Mistral, avec une clé d'accès. C'est facultatif : ça permet de comparer avec Ollama, et tous les TP se font très bien sans.
+
+[Animation, terminal : les quatre contrôles, validés l'un après l'autre]
+
+Une fois que tout est installé, il reste à vérifier que ça marche, avec quatre contrôles. On vérifie que Docker fonctionne, qu'Ollama répond, que les conteneurs arrivent à communiquer avec Ollama, et que pgvector est bien installé. Je ne vais pas vous dicter les commandes : elles sont toutes dans la fiche d'installation, avec le résultat que vous devez obtenir.
+
+[Animation : les trois parties du chapitre se cochent, puis retour en facecam]
+
+Pour résumer, avant la séance 1, vous devez savoir comment le cours est organisé, avoir fait le test et revu ce qui vous manquait, et avoir réussi les quatre contrôles de l'installation. Vous pouvez commencer par le test de positionnement. Et pour l'installation, gardez la fiche ouverte à côté de vous, vous n'aurez qu'à copier les commandes. On se retrouve en séance 1.
 
 [Pause de 3 secondes]
 
 ## Plan de montage
 
-À recaler sur la première prise. Temps calculés à 110 mots par minute, pauses comprises.
+Repères calculés à 125 mots par minute, à recaler sur la première prise.
 
 | Début | Plan | Fin |
 |---|---|---|
-| 0:00 | le dossier du chapitre 0 sur Teams, la page d'accueil ouverte | 0:24 |
-| 0:24 | les trois documents du dossier, l'un après l'autre : accueil, test de positionnement, guide d'installation | 0:49 |
-| 0:49 | la page d'accueil, défilement jusqu'à « Comment suivre le cours » | 1:21 |
-| 1:21 | le test vierge, la case « Je ne sais pas » entourée | 1:51 |
-| 1:51 | le corrigé, section « Votre résultat » | 2:27 |
-| 2:27 | le guide d'installation, les trois outils en liste | 3:09 |
-| 3:09 | terminal, la commande ollama pull llama3.2:3b, la barre de téléchargement | 3:44 |
-| 3:44 | les quatre contrôles qui réussissent, l'un après l'autre | 4:00 |
-| 4:00 | retour sur le dossier du chapitre 0, le test de positionnement en surbrillance | 4:18 |
+| 0:00 | Facecam, puis animation : le titre du chapitre 00 et ses trois parties qui apparaissent une par une | 0:46 |
+| 0:46 | Animation : l'application NoteFlow, puis les cinq séances du plan | 1:48 |
+| 1:48 | Animation : les quatre prérequis, un par un : PHP objet, Laravel, HTTP et API REST, Git | 2:10 |
+| 2:10 | Animation : une question du test, la case « Je ne sais pas » se coche | 2:46 |
+| 2:46 | Animation : le compteur de points sur 10 et les trois niveaux de résultat | 3:17 |
+| 3:17 | Animation : la rubrique « Ressources », une question reliée à sa documentation | 3:31 |
+| 3:31 | Facecam, puis animation : les trois outils à installer, avec leur logo | 4:26 |
+| 4:26 | Animation, terminal : `ollama pull llama3.2:3b`, puis `ollama pull embeddinggemma`, avec les barres de téléchargement | 4:57 |
+| 4:57 | Animation : PostgreSQL et pgvector, deux textes proches qui se rapprochent | 5:29 |
+| 5:29 | Animation, terminal : les quatre contrôles, validés l'un après l'autre | 5:58 |
+| 5:58 | Animation : les trois parties du chapitre se cochent, puis retour en facecam | 6:31 |
 
-Sous-titres : vérifier « llama 3.2 », « pgvector », « Ollama », « Docker Desktop » dans la transcription automatique.
+Sous-titres : vérifier « NoteFlow », « Llama 3.2 », « EmbeddingGemma », « pgvector », « Ollama » et « Docker Desktop » dans la transcription automatique.
 
-## À faire au tournage
+## À faire au montage
 
-- Ouvrir le dossier du chapitre 0 tel que l'apprenant le voit sur Teams, avec les noms de fichiers définitifs.
-- Avoir le test, le corrigé et le guide déjà ouverts dans trois onglets, et le terminal prêt avec `ollama pull llama3.2:3b` tapé sans le lancer (le téléchargement de 2,0 Go ne se rejoue pas pendant la prise : montrer le début de la barre de progression, ou un enregistrement déjà fait).
-- Les quatre contrôles « qui réussissent » : à tourner sur une machine où l'environnement est installé. Au 18/12/2026, le script de vérification d'Erwin (FYC-38, PR #70) n'est pas mergé : la voix parle de « contrôles », pas du script. Si le script est mergé avant le tournage, on peut le montrer à l'écran et ajouter une phrase.
-- Si une valeur diffère (taille du modèle, seuils du test, nombre de questions), corriger le script, pas la prise : la source est le chapitre.
-- Si la prise dépasse 3 min, couper en premier la phrase sur la clé d'IA en ligne.
+- Reprendre dans les animations les textes et les commandes exacts du chapitre, police 18 pt au moins.
+- Caler chaque élément animé sur le mot qui le nomme.
+- Si le script de vérification (FYC-38) remplace les quatre contrôles dans le guide avant le tournage, adapter les passages qui en parlent.
+- Si une valeur diffère (seuils du test, nombre de questions, modèles), corriger le script : la source est le chapitre.

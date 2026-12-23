@@ -11,20 +11,24 @@ autre. Il ne se lit pas. Tout ce qui suit découle de ça.
 ## Avant d'écrire
 
 1. Lire `charte/regles-redaction.md` et le script existant s'il y en a un.
-2. Fixer : qui parle, à qui, combien de temps (le FYC impose 8 min max, 3 min
-   pour la présentation du cours), et la seule chose que le spectateur doit
-   retenir à la fin.
-3. Estimer la durée après coup, pas avant : un intervenant en démonstration
+2. Fixer : qui parle, à qui, le type de vidéo (résumé, notion, démonstration,
+   correction), la mise en scène (animations ou écran réel, voir « Animations ou
+   écran réel »), et la seule chose que le spectateur doit retenir à la fin.
+   Pour un résumé, lire en entier les textes résumés.
+3. Ne pas écrire pour tenir une durée. Couper une explication ou un lien entre
+   deux idées pour gagner du temps donne un mauvais script. Seules limites : 8 min
+   par vidéo, 3 min pour la présentation du cours (FYC). La durée s'estime
+   après coup : un intervenant en démonstration
    dit 110 à 140 mots par minute, navigation comprise. Ce n'est pas un quota de
    mots à remplir. La durée réelle se relève sur la vidéo montée.
-4. Une idée par vidéo. Viser 4 à 6 min, jamais plus de 8. Une correction ou une
-   démo plus longue se découpe en 2 ou 3 vidéos, chacune avec son titre.
+4. Une idée par vidéo. Une correction ou une démo qui dépasse 8 min se découpe
+   en 2 ou 3 vidéos, chacune avec son titre.
 
 ## Règles du parlé
 
 - **On parle à quelqu'un.** « Vous » dès la première phrase pour s'adresser à
-  lui (« mettez en pause », « lancez-le vous-même »), « on » pour ce qu'on fait
-  ensemble à l'écran. Le spectateur est seul devant son écran, on s'adresse à
+  lui (« mettez en pause », « lancez-le vous-même »), « on » pour ce qu'on
+  observe ensemble à l'écran. Le spectateur est seul devant son écran, on s'adresse à
   lui, pas à un public.
 - **Une phrase, une idée, un souffle.** Si on ne peut pas la dire d'une
   traite, elle est trop longue. Pas de proposition relative en cascade, pas
@@ -55,6 +59,81 @@ autre. Il ne se lit pas. Tout ce qui suit découle de ça.
 - **Montrer avant d'expliquer.** On fait apparaître le phénomène à l'écran
   (la requête qui bloque, l'agent qui obéit à l'injection), puis on explique.
 
+## Donner le contexte
+
+Le spectateur n'a pas lu les documents et ne voit pas le plan du rédacteur.
+
+- Dès l'ouverture, dire à quoi sert la vidéo et ce qu'on y trouve. Ne pas
+  commencer par ce qu'elle n'apporte pas.
+- Avant une action ou un changement d'écran, dire dans quel but. « Dans le
+  terminal » seul ne dit rien ; « dans le terminal, il faut télécharger le
+  modèle utilisé dans les TP » donne la raison.
+- **L'intervenant est le prof.** Il explique un cours qu'il a écrit, il ne
+  commente pas un document. Il donne l'information directement : « vous allez
+  installer trois outils », pas « le guide vous fait installer trois outils ».
+  À éviter aussi : « le guide parle de », « à la fin du guide », « la page
+  d'accueil donne ».
+- Renvoyer à une fiche du cours seulement quand le spectateur doit l'ouvrir :
+  des commandes à copier, un test à faire, des ressources à consulter. On ne
+  dicte pas une commande compliquée, on dit à quoi elle sert et où la trouver.
+- Nommer ce qu'on compte : « trois outils à installer », pas « il y a trois
+  choses ».
+- Relier chaque paragraphe au précédent : le spectateur sait toujours où il en
+  est et pourquoi on change de sujet.
+
+### Vidéo de résumé
+
+Elle remplace la lecture pour ceux qui n'ont pas envie de lire, et elle le dit
+dès l'ouverture. Les autres vidéos s'arrêtent sur une notion ou un TP ; celle-ci
+donne l'essentiel d'un chapitre.
+
+- L'intervenant incarne le chapitre : la vidéo est le chapitre, en version
+  courte et parlée. Elle ne décrit pas les textes, elle en donne le contenu.
+- Suivre l'ordre du chapitre. Pour chaque partie : l'essentiel, à quoi ça sert,
+  ce que le spectateur doit faire.
+- Résumer l'ensemble du texte, pas un seul détail choisi dedans.
+- Pas de TP déroulé pas à pas : une animation peut montrer une commande
+  importante, la voix dit à quoi elle sert et renvoie à la fiche pour le reste.
+- Finir par ce qui doit être fait ou acquis avant la suite.
+
+Exemple : `cours/00-presentation/videos/resume-chapitre-00.md`.
+
+## Animations ou écran réel
+
+La mise en scène dépend du type de vidéo et s'indique dans la ligne « Format »
+du script :
+
+- vidéo pratique (démonstration, TP, correction de code) : écran réel ;
+- vidéo explicative ou théorique (résumé, notion, introduction, conclusion) :
+  animations. L'écran réel y est rare.
+
+Demander à l'intervenant seulement si le type de la vidéo n'est pas clair.
+
+**Écran réel** : l'intervenant contrôle son ordinateur pendant la prise. Il
+peut dire ce qu'il fait en le faisant (« je lance un clic »), en donnant le but.
+
+**Animations** : l'intervenant est en facecam et ne contrôle pas son ordinateur.
+Le terminal, le code et les documents sont ajoutés au montage, à côté de lui ou
+derrière lui. La voix explique ce qu'il faut faire ou ce qui se passe, et
+l'animation l'illustre au même moment. Dans ce cas :
+
+- Ne pas lui faire dire une action qu'il n'exécute pas : « je suis dans le
+  dossier », « je passe dans le terminal », « j'ouvre le fichier ».
+- Pour une action du spectateur : « dans le terminal, il faut lancer… »,
+  « vous installez… ».
+- Pour un phénomène à observer : « quand on lance un clic, au bout de trente
+  secondes, on a une erreur 500 ».
+- Pour du code : « dans le contrôleur, la méthode summarize lit d'abord… ».
+- « Je » reste pour ce qui vient vraiment de lui : un avis, un conseil, une
+  expérience.
+- La phrase se comprend sans l'image : elle dit où on est et dans quel but.
+
+| Écran réel seulement | Avec des animations |
+|---|---|
+| Je lance le téléchargement du modèle dans le terminal. | Dans le terminal, il faut lancer cette commande pour télécharger le modèle. |
+| Je vais dans NoteController, dans la méthode summarize. | Dans NoteController, c'est la méthode summarize qui appelle l'IA. |
+| Je règle nginx sur vingt secondes et je relance le même clic. | Si on règle nginx sur vingt secondes et qu'on refait le même clic, on a une erreur 504. |
+
 ## Parler comme on montre
 
 On écrit à la voix de la personne qui tourne, à partir d'un enregistrement
@@ -77,8 +156,9 @@ ci-dessous.
 
 ### Profil de voix : Quentin
 
-- Il dit ce qu'il fait en le faisant, à la première personne : « je vais dans
-  le dossier », « je vois que… », « je lance un clic ».
+- Il parle à la première personne pour donner son avis ou un conseil. Quand il
+  contrôle vraiment son écran, il dit aussi ce qu'il fait en le faisant :
+  « je vais dans le dossier », « je lance un clic ».
 - Son connecteur naturel est « donc ». Viennent ensuite « ensuite », « après »
   et « là ».
 - Il explique d'abord, puis nomme le terme : « …on appelle ça du tool
@@ -101,7 +181,7 @@ ci-dessous.
 Extraits de son script sur le délai d'un appel d'IA
 (`cours/01-architecture-et-ia/videos/s1-2-timeout-reel.md`).
 
-Poser le décor, devant l'arborescence :
+Poser le décor, en écran réel :
 
 > Donc je suis dans le dossier etude. Dedans, on a l'appli de notes, nginx
 > devant, PHP derrière avec huit processus, et un petit service qui joue le
@@ -120,33 +200,36 @@ Finir :
 > choisi pour cet appel. Comment les régler correctement, on le verra en
 > séance 3.
 
-## Screencast et live coding
+## Code et terminal à l'écran
 
 - Le code à l'écran est lisible (police 18 pt au moins, thème clair ou
   contrasté), une seule fenêtre à la fois.
-- On dit ce qu'on fait avant de le taper (« on ajoute un délai au client
-  HTTP »), puis pourquoi, pas chaque caractère.
-- Une erreur en direct se garde si elle apprend quelque chose : on lit le
-  message, on explique la cause, on corrige.
+- La voix dit le but de la commande ou du code, puis pourquoi, pas chaque
+  caractère. Elle ne lit pas la commande en entier : l'animation la montre.
+- Une erreur se montre si elle apprend quelque chose : on lit le message, on
+  explique la cause, on corrige.
+- Les commandes et les sorties montrées viennent du cours ou d'une exécution
+  réelle, jamais inventées.
 - Une correction commence par « Si vous n'avez pas encore essayé, mettez en
   pause » et montre d'abord le raisonnement, puis le code.
-- Le script indique les actions entre crochets : `[Code : ajouter
-  ->timeout(10)]`, `[Terminal : php artisan test]`.
+- Le script décrit ce qui est montré entre crochets. Écran réel : `[Terminal :
+  php artisan test]`. Animations : `[Animation, code : ajout de
+  ->timeout(10)]`, `[Animation, terminal : php artisan test, puis sa sortie]`.
 
 ## Test obligatoire avant de livrer
 
 Relire le script à voix haute, en entier, en chronométrant. Toute phrase où
-l'on bute est réécrite. Si la durée dépasse la cible, couper des phrases
-entières, pas des mots.
+l'on bute est réécrite. Si la vidéo dépasse la limite FYC, la découper ou
+retirer une idée entière, sans toucher aux explications de celles qui restent.
 
 ## Format du fichier
 
 ```markdown
 # Vidéo : Titre
 
-- Durée cible : X min (limite FYC : ...)
+- Durée estimée : X min (limite FYC : ...)
 - Intervenant : ...
-- Format : plan fixe, face caméra, incrustations entre crochets
+- Format : écran réel, ou facecam et animations
 - Mots : N (140 mots par minute)
 
 ## Script
