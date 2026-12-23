@@ -1,75 +1,88 @@
 # Vidéo : Correction du cas pratique, partie 1
 
-- Durée cible : 7 min (budget dans `livrables/budget-video.md`, limite FYC : 8 min par vidéo). Le script fait 5 min 01 au débit de référence de 145 mots par minute (5 min 12 à 140), pauses comprises. À chronométrer au débit réel de l'intervenant.
-- Intervenant : Quentin Bauduin, voix sur écran, pas de face caméra. Ton de quelqu'un qui corrige en direct et dit ce qu'il voit (voir la compétence `script-video`, section « Parler comme on montre »).
-- Format : screencast de la fiche de référence (document Word ou PDF) et de la grille, police 18 pt au moins, une seule fenêtre à la fois. Actions et incrustations entre crochets, elles ne se lisent pas.
-- Mots : 714 (140 mots par minute)
+- Durée estimée : entre 5:43 et 7:15 (140 à 110 mots par minute, pauses comprises ; limite FYC : 8 min), à relever sur la vidéo montée.
+- Intervenant : Quentin Bauduin, en facecam. Il ne contrôle pas son ordinateur pendant la prise.
+- Format : facecam et animations ajoutées au montage, qui illustrent ce que dit la voix. Les indications entre crochets ne se lisent pas.
+- Mots : 787
 - Place dans le parcours : séquence S5.3, juste après le cas pratique. L'apprenant a rédigé et déposé sa fiche d'architecture de NoteFlow. Il connaît la grille. Il a la fiche de référence sous les yeux (corrigé). Il regarde la partie 1 (rubriques 1 à 3), puis la partie 2 (rubriques 4 à 6), puis passe le test final.
 - Ce que le spectateur doit retenir : une fiche d'architecture se juge à ce qu'elle justifie, pas à ce qu'elle décrit : pour chaque rubrique, un choix, une alternative réaliste et une raison appuyée sur un fait.
 - Sources : `cours/05-mise-en-production/cas-pratique.md` (fiche de référence commentée, grille, erreurs fréquentes) ; corrigé de l'exercice 3 du chapitre 02 (`exercices.md`) pour les mesures de recall ; entrée Mistral de `livrables/bibliographie.md` pour les prix.
 
-## À faire au tournage
-
-- Ouvrir la fiche de référence telle que l'apprenant la reçoit (`05-exercices-corrige.docx`, section du cas pratique), avec la grille à côté.
-- Préparer les deux encadrés « Version A » et « Version B » de la rubrique 1 (texte repris du script) et le tableau de recall@5 de l'exercice 3 du chapitre 02.
-- Les chiffres dits viennent du corrigé de l'exercice 3 du chapitre 02 (recall@5, question 5, similarité de la question hors corpus). Si le corrigé change, corriger le script.
-- Si la prise dépasse la cible, couper en premier l'erreur « alternative de façade ».
-- Non tourné ni chronométré à voix haute : à faire à la première prise.
-
 ## Script
 
-[Écran : la fiche de référence du cas pratique, rubrique 1 ouverte à côté de la grille d'évaluation]
+[Facecam, puis animation : la fiche d'architecture de NoteFlow et ses six rubriques]
 
-Si vous n'avez pas encore rédigé votre fiche, mettez la vidéo en pause. Vous reviendrez quand elle sera faite, parce qu'une correction ne sert que si on a déjà buté sur les mêmes choix. Vous êtes là ? Alors on commence par ce qui distingue une bonne fiche d'une fiche moyenne : justifier, plutôt que décrire.
+Dans le cas pratique, vous deviez écrire la fiche d'architecture de NoteFlow, pour convaincre un responsable technique de valider vos choix. On va la corriger ensemble, en deux vidéos. Dans celle-ci, on voit les trois premières rubriques : l'architecture, le choix d'un agent, et la recherche dans les notes. Si vous n'avez pas encore écrit votre fiche, mettez en pause et revenez après, la correction vous servira beaucoup plus.
 
-[Écran : deux encadrés côte à côte, « Version A » et « Version B » de la rubrique 1, le texte s'affiche]
+[Animation : deux encadrés côte à côte, « Version A » et « Version B », le texte s'affiche]
 
-Voici deux versions de la première rubrique. Dans la version A, on lit : « Nous avons utilisé un port, trois adaptateurs, et nous avons écrit l'adaptateur nous-mêmes. » Dans la version B : « Le cœur métier ne connaît qu'un port. Nous avons écarté le Laravel AI SDK comme dépendance directe, parce que ses types se répandraient dans les cas d'usage. » Mettez deux secondes en pause : laquelle donne au responsable technique de quoi décider ?
+Avant de regarder les rubriques, je veux vous montrer l'erreur la plus fréquente. Voici deux façons de répondre à la première. Version A : « Nous avons utilisé un port, trois adaptateurs, et nous avons écrit l'adaptateur nous-mêmes. » Version B : « Le cœur métier ne connaît qu'un port. Nous avons écarté le Laravel AI SDK comme dépendance directe, parce que ses types se répandraient dans les cas d'usage. » Mettez-vous à la place du responsable technique : laquelle des deux vous aide à prendre une décision ?
 
 [Pause de 6 secondes]
 
-[Écran : la version A passe en gris, la version B est surlignée]
+[Animation : la version A passe en gris, la version B est surlignée]
 
-La B, évidemment. Pourtant les deux disent la même chose sur le code. La A décrit : elle dit ce qui existe. La B justifie : elle dit ce qu'on a refusé, et pourquoi. Avec la A, le responsable ne peut rien faire, puisqu'il ne sait pas si le choix est bon. Avec la B, il peut dire non, parce qu'il voit l'argument. C'est exactement ce que la grille note : un choix, une alternative réaliste, une raison appuyée sur un fait.
+C'est la B. Pourtant, les deux parlent du même code. La version A décrit : elle dit ce qui existe. La version B justifie : elle dit ce que vous avez refusé, et pourquoi. Avec elle, le responsable peut être d'accord ou pas, parce qu'il voit votre argument.
 
-[Écran : la grille d'évaluation, les colonnes 0 à 3 points]
+[Animation : la grille, les trois critères « Choix », « Alternative écartée », « Raison », puis la plus basse des trois notes entourée]
 
-Un mot sur la grille, avant de continuer. Chaque rubrique vaut trois points, selon trois critères : le choix, l'alternative, la raison. Pour chaque rubrique, vous prenez la plus basse des trois notes. Donc une raison absente fait tomber la rubrique, même si le choix est très bien écrit. Et c'est voulu : une fiche qui décrit sans justifier obtient très peu de points. Gardez ça en tête pour vous noter.
+C'est aussi ce qu'évalue la grille. Pour chaque rubrique, on attend trois éléments : un choix, une alternative que vous auriez vraiment pu prendre, et une raison qui s'appuie sur un fait, comme une mesure, un test ou un coût. Chacun est noté sur trois, et vous gardez la note la plus basse. Donc si la raison manque, la rubrique vaut zéro, même avec un choix très bien écrit.
 
-[Écran : la rubrique 1 de la fiche de référence en entier, les trois lignes « Choix », « Alternative écartée », « Raison » surlignées une à une]
+[Animation : la rubrique 1, les trois lignes « Choix », « Alternative écartée », « Raison » se remplissent]
 
-Reprenons la rubrique 1 en entier. Le choix : un port, LlmPort, trois adaptateurs, et un adaptateur écrit à la main. L'alternative : le Laravel AI SDK dans le cœur métier. La raison : avec un port, changer de fournisseur ou tester sans réseau se règle à un seul endroit. Avec le SDK au milieu, tout passerait par lui. Regardez aussi la dernière phrase. Rien n'interdit d'écrire un jour un quatrième adaptateur qui s'appuie sur le SDK. La fiche dit donc ce que le choix coûte, du code en plus, et comment on le renverserait. C'est ce qui la rend crédible.
+On applique ça à la première rubrique, l'architecture. Le choix, c'est un port, LlmPort, avec trois adaptateurs : Mistral en ligne, Ollama en local, et une doublure pour les tests. L'alternative écartée, c'est d'utiliser directement le Laravel AI SDK dans le cœur métier. Et la raison, c'est qu'on dépendrait de ses types partout, et qu'il faudrait passer par lui pour changer de fournisseur ou tester sans réseau.
 
-[Écran : le même passage, avec en marge « Alternative de façade : une solution que personne n'aurait choisie »]
+Une bonne réponse dit aussi ce que le choix coûte. Ici, il y a plus de code à écrire. Mais rien n'empêche d'ajouter plus tard un quatrième adaptateur qui utilise le SDK, donc on peut revenir en arrière en changeant un seul endroit. Pour moi, c'est ce genre de précision qui rend une fiche crédible.
 
-Une erreur revient souvent ici : l'alternative de façade. On écrit « nous avons écarté une solution sans IA », alors que personne n'y pensait. Écrivez plutôt celle que votre voisin aurait choisie, celle qui tentait vraiment.
+[Animation : « Nous avons écarté une solution sans IA » apparaît puis se barre]
 
-[Écran : la rubrique 2, puis un rappel de l'exercice 2 du chapitre 02 (les comptes-rendus du soir)]
+Attention aussi à l'alternative que vous citez. Si vous écrivez « nous avons écarté une solution sans IA », ça ne compte pas vraiment, parce que personne n'y avait pensé pour ce projet. Choisissez plutôt une solution qui vous a fait hésiter.
 
-Rubrique 2, pourquoi un agent. La faute classique, c'est de défendre l'agent par principe. Ici, la fiche le limite. Pour l'assistant, où l'utilisateur pose une question libre, on ne sait pas d'avance quels outils vont s'enchaîner : un agent se justifie. Pour le traitement du soir des comptes-rendus, c'est différent. Deux étapes sur trois sont des règles fixes, un doublon, une date valide, que le code applique mieux que le modèle. Là, un workflow suffit. Et l'agent reste borné. Il a un plafond d'étapes et un budget de tokens. Il ne crée aucune tâche sans une confirmation qui montre l'action exacte.
+[Animation : à gauche une question libre et des outils qui s'enchaînent, à droite les trois étapes du traitement du soir]
 
-[Écran : la rubrique 3, le tableau de recall@5 de l'exercice 3 du chapitre 02 en incrustation]
+Dans la deuxième rubrique, il fallait expliquer pourquoi NoteFlow utilise un agent. Le piège, c'est de vouloir en mettre un partout. Pour l'assistant, l'agent se justifie : l'utilisateur pose une question libre, et on ne sait pas à l'avance quels outils il faudra utiliser.
 
-Rubrique 3, la récupération. La fiche s'appuie sur la mesure de la séance 2. Cinq questions de référence, un recall@5 de zéro virgule sept en plein texte, et de zéro virgule huit en vectoriel. Ça ne prouve pas que le vectoriel est meilleur, et la fiche le dit. L'écart est d'une demi-note, sur une seule question. Ce qu'elle retient à la place, c'est que les deux ne se trompent pas aux mêmes endroits. Sur la question cinq, le plein texte trouve la note six, et le vectoriel obtient zéro. Sur une question hors corpus, le vectoriel renvoie quand même cinq notes, avec une meilleure similarité de zéro virgule dix. Il faut donc un seuil, autour de zéro virgule deux, calibré sur vos propres questions. Alors on garde les deux recherches, et on le dit avec sa limite : cinq questions.
+Pour le traitement des comptes-rendus, le soir, c'est différent. Le modèle sert à repérer les actions dans le texte. Mais ensuite, vérifier qu'une date est valide ou qu'une tâche n'existe pas déjà, ce sont des règles fixes, et le code les applique mieux qu'un modèle. Donc un workflow suffit, c'est-à-dire des étapes fixées à l'avance dans le code.
 
-[Écran : retour sur la grille, les trois premières lignes surlignées]
+Et même quand on choisit un agent, il faut dire ce qui le limite : un nombre d'étapes maximum, un budget de tokens, et une confirmation de l'utilisateur avant de créer une tâche.
 
-Voilà pour les trois premières rubriques. Dans la partie 2, on fait les trois dernières : le coût, la sécurité et la mise en production. Si vos trois premières rubriques donnent chacune un choix, une alternative et une raison, vous avez déjà l'essentiel. Sinon, reprenez-les maintenant, puis revenez.
+[Animation : le tableau de recall@5, 0,70 en plein texte et 0,80 en vectoriel, puis la question 5]
+
+La troisième rubrique porte sur la recherche dans les notes. En séance 2, vous avez comparé la recherche plein texte et la recherche vectorielle avec le recall à cinq, c'est-à-dire la part des bonnes notes qu'on retrouve dans les cinq premiers résultats. On obtenait zéro virgule sept en plein texte, et zéro virgule huit en vectoriel.
+
+On pourrait se dire que le vectoriel gagne et ne garder que lui. Mais on n'a que cinq questions, et l'écart revient à une demi-note sur une seule d'entre elles. Donc ça ne prouve rien. Par contre, les deux recherches ne se trompent pas au même endroit. Sur la question cinq, le plein texte retrouve une des bonnes notes, et le vectoriel n'en retrouve aucune. C'est une bonne raison de garder les deux.
+
+[Animation : une question sans rapport avec les notes, cinq résultats quand même, puis un seuil à 0,2 qui les écarte]
+
+Il y avait aussi un problème à repérer. Quand on pose une question qui n'a aucun rapport avec les notes, la recherche vectorielle renvoie quand même cinq résultats. Donc il faut fixer un seuil de ressemblance, ici autour de zéro virgule deux, en dessous duquel on considère qu'on n'a rien trouvé.
+
+[Facecam, puis animation : les rubriques 1 à 3 se cochent]
+
+Avant de passer à la suite, reprenez vos trois premières rubriques. Vérifiez que chacune a un choix, une vraie alternative et une raison appuyée sur un fait, et complétez ce qui manque. Dans la deuxième vidéo, on corrige la résilience et le coût, la sécurité, et la mise en production.
 
 ## Plan de montage
 
-À recaler sur la première prise. Temps calculés à 140 mots par minute, pauses comprises.
+Repères calculés à 125 mots par minute, à recaler sur la première prise.
 
 | Début | Plan | Fin |
 |---|---|---|
-| 0:00 | la fiche de référence du cas pratique, rubrique 1 ouverte à côté de la grille d'évaluation | 0:24 |
-| 0:24 | deux encadrés côte à côte, « Version A » et « Version B » de la rubrique 1, le texte s'affiche | 1:03 |
-| 1:03 | la version A passe en gris, la version B est surlignée | 1:38 |
-| 1:38 | la grille d'évaluation, les colonnes 0 à 3 points | 2:09 |
-| 2:09 | la rubrique 1 de la fiche de référence en entier, les trois lignes « Choix », « Alternative écartée », « Raison » surlignées une à une | 2:52 |
-| 2:52 | le même passage, avec en marge « Alternative de façade : une solution que personne n'aurait choisie » | 3:08 |
-| 3:08 | la rubrique 2, puis un rappel de l'exercice 2 du chapitre 02 (les comptes-rendus du soir) | 3:51 |
-| 3:51 | la rubrique 3, le tableau de recall@5 de l'exercice 3 du chapitre 02 en incrustation | 4:51 |
-| 4:51 | retour sur la grille, les trois premières lignes surlignées | 5:12 |
+| 0:00 | Facecam, puis animation : la fiche d'architecture de NoteFlow et ses six rubriques | 0:33 |
+| 0:33 | Animation : deux encadrés côte à côte, « Version A » et « Version B », le texte s'affiche | 1:18 |
+| 1:18 | Animation : la version A passe en gris, la version B est surlignée | 1:40 |
+| 1:40 | Animation : la grille, les trois critères « Choix », « Alternative écartée », « Raison », puis la plus basse des trois notes entourée | 2:12 |
+| 2:12 | Animation : la rubrique 1, les trois lignes « Choix », « Alternative écartée », « Raison » se remplissent | 3:10 |
+| 3:10 | Animation : « Nous avons écarté une solution sans IA » apparaît puis se barre | 3:30 |
+| 3:30 | Animation : à gauche une question libre et des outils qui s'enchaînent, à droite les trois étapes du traitement du soir | 4:33 |
+| 4:33 | Animation : le tableau de recall@5, 0,70 en plein texte et 0,80 en vectoriel, puis la question 5 | 5:35 |
+| 5:35 | Animation : une question sans rapport avec les notes, cinq résultats quand même, puis un seuil à 0,2 qui les écarte | 6:00 |
+| 6:00 | Facecam, puis animation : les rubriques 1 à 3 se cochent | 6:24 |
 
-Sous-titres : vérifier « NoteFlow », « LlmPort », « recall@5 », « Mistral », « idempotence » dans la transcription automatique.
+Sous-titres : vérifier « NoteFlow », « LlmPort », « recall@5 », « Mistral » et « Ollama » dans la transcription automatique.
+
+## À faire au tournage et au montage
+
+- Reprendre dans les animations les textes de la grille et du corrigé de `cas-pratique.md`, et le tableau de recall@5 du corrigé de l'exercice 3 du chapitre 02. Si le corrigé change, corriger le script.
+- Le texte des versions A et B s'affiche en entier, au rythme de la lecture.
+- « recall à cinq » à l'oral, « recall@5 » à l'écran.
+- Non chronométré à voix haute : à faire à la première prise.
+- Code, commandes et textes animés : police 18 pt au moins, chaque élément calé sur le mot qui le nomme.
