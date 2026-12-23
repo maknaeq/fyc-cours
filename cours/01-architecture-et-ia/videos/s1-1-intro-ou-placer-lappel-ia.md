@@ -1,9 +1,9 @@
 # Vidéo : Où placer un appel à une IA dans une appli en couches
 
-- Durée estimée : entre 3:34 et 4:29 (140 à 110 mots par minute, pauses comprises ; limite FYC : 8 min), à relever sur la vidéo montée.
+- Durée estimée : entre 3:32 et 4:27 (140 à 110 mots par minute, pauses comprises ; limite FYC : 8 min), à relever sur la vidéo montée.
 - Intervenant : Quentin Bauduin, en facecam. Il ne contrôle pas son ordinateur pendant la prise.
 - Format : facecam et animations ajoutées au montage, qui illustrent ce que dit la voix. Les indications entre crochets ne se lisent pas.
-- Mots : 475
+- Mots : 472
 - Place dans le parcours : S1.1, tout début du chapitre 01, avant le support écrit. L'apprenant vient du chapitre 00 : environnement installé, test de positionnement fait. Il connaît PHP et Laravel, il n'a encore rien lu sur les couches ni sur l'IA. La vidéo ne leur apprend rien de nouveau : elle lui fait sentir le problème sur du code réel, puis le fait parier (où ranger l'appel ?) avant de lire. La réponse est en section 1.3 du support, le TP S1.3 la lui fait écrire.
 - Ce que le spectateur doit retenir : il existe plusieurs endroits possibles pour un appel à une IA, le plus court (le contrôleur) mélange ce qui change vite (fournisseur, modèle, consigne) avec ce qui doit durer (les règles du métier). Il repart avec sa propre réponse, notée, à confronter au support.
 - Source : le contrôleur de départ du TP S1.3 (archive `fyc-tp.zip` du dossier du chapitre, branche `fyc-tp-s1`, `app/Http/Controllers/NoteController.php`, méthodes `summarize` et `suggestTags`). Tout ce que la voix dit du code est lisible à l'écran : adresse du fournisseur, clé lue dans `env()`, modèle et consigne écrits en dur, bloc d'appel recopié dans les deux méthodes, aucun traitement du cas où le fournisseur ne répond pas. Aucune affirmation chiffrée ni sourcée n'est faite dans la vidéo.
@@ -16,17 +16,17 @@ Dans cette première séance, on va parler d'architecture, c'est-à-dire de la f
 
 [Animation : l'application de notes, une note ouverte, un clic sur le bouton « Resumer avec l'IA »]
 
-Imaginez que vous travaillez sur une application de prise de notes en Laravel. On vous demande d'ajouter un bouton qui résume une note avec une IA. Le plus rapide, c'est d'écrire l'appel à l'IA directement dans le contrôleur, puisque c'est lui qui reçoit la requête quand l'utilisateur clique. C'est ce qu'a fait le stagiaire qui a écrit l'application que vous allez reprendre dans le TP de cette séance.
+Imaginez que vous travaillez sur une application de prise de notes en Laravel. On vous demande d'ajouter un bouton qui résume une note avec une IA. Le plus rapide, c'est d'écrire l'appel à l'IA directement dans le contrôleur, puisque c'est lui qui reçoit la requête quand l'utilisateur clique. C'est exactement ce qu'on trouve dans l'application que vous allez reprendre dans le TP de cette séance.
 
 [Animation, code : `NoteController.php`, la méthode `summarize`. Surlignage au fil de la phrase : le choix du fournisseur, l'adresse, le modèle, la consigne, la lecture de la réponse, l'enregistrement]
 
-Dans son contrôleur, c'est la méthode summarize qui fait le résumé. Elle commence par lire une variable d'environnement, pour savoir quel fournisseur d'IA utiliser. Selon sa valeur, elle appelle soit Mistral, en ligne, soit Ollama, sur la machine.
+Dans le contrôleur, c'est la méthode summarize qui fait le résumé. Elle commence par lire une variable d'environnement, pour savoir quel fournisseur d'IA utiliser. Selon sa valeur, elle appelle soit Mistral, en ligne, soit Ollama, sur la machine.
 
 L'adresse du fournisseur et le nom du modèle sont écrits en dur dans le code. La consigne envoyée à l'IA aussi : résumer la note en trois phrases maximum. Ensuite, la méthode va chercher le texte du résumé dans la réponse, et il n'est pas rangé au même endroit chez Mistral et chez Ollama. Après, elle enregistre le résumé, et elle renvoie l'utilisateur sur sa note. Donc une seule méthode s'occupe de tout.
 
 [Animation, code : la méthode `suggestTags` apparaît à côté, le bloc d'appel entouré de la même couleur dans les deux méthodes]
 
-Dans le même contrôleur, il y a aussi une méthode suggestTags, qui demande à l'IA de proposer des étiquettes pour la note. Elle contient le même bloc de code, recopié, avec une autre consigne. Donc le jour où vous changez de modèle, il faut penser à modifier les deux méthodes. Et si le fournisseur ne répond pas, rien n'est prévu, ni dans l'une ni dans l'autre.
+Dans le même contrôleur, il y a aussi une méthode suggestTags, qui demande à l'IA de proposer des tags pour la note. Elle contient le même bloc de code, recopié, avec une autre consigne. Donc le jour où vous changez de modèle, il faut penser à modifier les deux méthodes. Et si le fournisseur ne répond pas, rien n'est prévu, ni dans l'une ni dans l'autre.
 
 [Facecam, puis animation : trois cartes côte à côte : « Le contrôleur », « Le modèle Note », « Une classe à part »]
 
@@ -49,12 +49,12 @@ Repères calculés à 125 mots par minute, à recaler sur la première prise.
 | Début | Plan | Fin |
 |---|---|---|
 | 0:00 | Facecam, puis animation : le titre de la séance 1 | 0:31 |
-| 0:31 | Animation : l'application de notes, une note ouverte, un clic sur le bouton « Resumer avec l'IA » | 1:04 |
-| 1:04 | Animation, code : `NoteController.php`, la méthode `summarize`. Surlignage au fil de la phrase : le choix du fournisseur, l'adresse, le modèle, la consigne, la lecture de la réponse, l'enregistrement | 1:57 |
-| 1:57 | Animation, code : la méthode `suggestTags` apparaît à côté, le bloc d'appel entouré de la même couleur dans les deux méthodes | 2:28 |
-| 2:28 | Facecam, puis animation : trois cartes côte à côte : « Le contrôleur », « Le modèle Note », « Une classe à part » | 3:08 |
-| 3:08 | Animation : deux colonnes, « Change souvent » (fournisseur, modèle, consigne) et « Doit durer » (règles du métier) | 3:47 |
-| 3:47 | Facecam, puis carton « Support, section 1.3 » | 3:58 |
+| 0:31 | Animation : l'application de notes, une note ouverte, un clic sur le bouton « Resumer avec l'IA » | 1:02 |
+| 1:02 | Animation, code : `NoteController.php`, la méthode `summarize`. Surlignage au fil de la phrase : le choix du fournisseur, l'adresse, le modèle, la consigne, la lecture de la réponse, l'enregistrement | 1:55 |
+| 1:55 | Animation, code : la méthode `suggestTags` apparaît à côté, le bloc d'appel entouré de la même couleur dans les deux méthodes | 2:27 |
+| 2:27 | Facecam, puis animation : trois cartes côte à côte : « Le contrôleur », « Le modèle Note », « Une classe à part » | 3:06 |
+| 3:06 | Animation : deux colonnes, « Change souvent » (fournisseur, modèle, consigne) et « Doit durer » (règles du métier) | 3:46 |
+| 3:46 | Facecam, puis carton « Support, section 1.3 » | 3:57 |
 
 Sous-titres : vérifier « NoteController », « summarize », « suggestTags », « Mistral » et « Ollama » dans la transcription automatique.
 

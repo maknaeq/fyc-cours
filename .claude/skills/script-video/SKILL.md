@@ -76,6 +76,8 @@ Le spectateur n'a pas lu les documents et ne voit pas le plan du rédacteur.
 - Renvoyer à une fiche du cours seulement quand le spectateur doit l'ouvrir :
   des commandes à copier, un test à faire, des ressources à consulter. On ne
   dicte pas une commande compliquée, on dit à quoi elle sert et où la trouver.
+- Le spectateur est développeur : garder les mots du métier (« logs », « tags »),
+  pas une traduction que personne n'emploie (« journal », « étiquettes »).
 - Nommer ce qu'on compte : « trois outils à installer », pas « il y a trois
   choses ».
 - Relier chaque paragraphe au précédent : le spectateur sait toujours où il en
@@ -178,27 +180,25 @@ ci-dessous.
 
 ### Exemples validés par Quentin
 
-Extraits de son script sur le délai d'un appel d'IA
-(`cours/01-architecture-et-ia/videos/s1-2-timeout-reel.md`).
+Ouvrir une vidéo de résumé (`cours/00-presentation/videos/resume-chapitre-00.md`) :
 
-Poser le décor, en écran réel :
+> Cette vidéo résume le chapitre 00. Si vous avez la flemme de tout lire, elle
+> est faite pour vous. Dans les autres vidéos du cours, on s'arrête sur une
+> notion ou on travaille sur un TP. Ici, je vous donne juste l'essentiel :
+> comment le cours va se passer, et ce que vous devez avoir fait avant de
+> commencer la séance 1.
 
-> Donc je suis dans le dossier etude. Dedans, on a l'appli de notes, nginx
-> devant, PHP derrière avec huit processus, et un petit service qui joue le
-> rôle du fournisseur d'IA. Son seul travail, c'est de répondre lentement.
+Expliquer une différence, puis finir sur une action
+(`cours/05-mise-en-production/videos/s5-3-correction-cas-pratique-partie-1.md`) :
 
-Lire un résultat et donner son avis :
+> C'est la B. Pourtant, les deux parlent du même code. La version A décrit :
+> elle dit ce qui existe. La version B justifie : elle dit ce que vous avez
+> refusé, et pourquoi. Avec elle, le responsable peut être d'accord ou pas,
+> parce qu'il voit votre argument.
 
-> Là, je vois cURL error 28, operation timed out, après trente secondes. Donc
-> ce n'est pas PHP, c'est le client HTTP de Laravel qui a abandonné. Il a un
-> délai de trente secondes par défaut, et personne ne l'a choisi. […]
-> Franchement, c'est le genre de réglage qu'on ne va jamais regarder.
-
-Finir :
-
-> Donc on a trois délais, posés par trois couches différentes, et aucun n'a été
-> choisi pour cet appel. Comment les régler correctement, on le verra en
-> séance 3.
+> Avant de passer à la suite, reprenez vos trois premières rubriques. Vérifiez
+> que chacune a un choix, une vraie alternative et une raison appuyée sur un
+> fait, et complétez ce qui manque.
 
 ## Code et terminal à l'écran
 
