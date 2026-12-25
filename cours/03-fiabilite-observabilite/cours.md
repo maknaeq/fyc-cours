@@ -2,7 +2,75 @@
 
 > Durée estimée : _X min_ · Objectifs : _..._
 
-<!-- S3.1 : Délais, files et idempotence (section 1, FYC-107). À écrire. -->
+## 1. Délais, files et idempotence
+
+Un utilisateur pose une question à l'agent. La boucle fait deux ou trois appels à un modèle lent, et la page attend. Au bout d'un moment, le serveur web coupe la requête. L'utilisateur clique de nouveau, et une deuxième proposition de tâche apparaît. Comment rendre la réponse sans faire le travail deux fois ?
+
+### 1.1 Trois façons d'exposer une tâche IA
+
+| Mode | Ce que voit l'utilisateur | Adapté quand | Coût |
+|---|---|---|---|
+| Réponse **synchrone** | La page attend la réponse complète | Un appel court, et un délai HTTP inférieur à celui du serveur web | Presque rien à écrire. Un processus PHP reste occupé pendant l'attente (S1.2). |
+| **File d'attente** | Un accusé de réception, puis le résultat quand il est prêt | Plusieurs appels, des outils, une durée variable | Un worker à faire tourner, et un moyen de rendre le résultat |
+| **Streaming** | Le texte s'affiche au fur et à mesure | Une réponse longue lue par une personne | La requête reste ouverte. Laravel a des [réponses en flux](https://laravel.com/docs/13.x/responses#streamed-responses). |
+
+Le streaming raccourcit l'attente ressentie, pas la durée du traitement. Pour l'agent de NoteFlow, qui enchaîne des appels et des outils, on choisit la file : la requête HTTP ne fait qu'envoyer un **job**, qu'un autre processus, le **worker**, exécute.
+
+### 1.2 Des délais qui s'emboîtent
+
+Trois délais bornent un job. Chacun doit être plus court que celui qui l'englobe :
+
+**délai de l'appel HTTP < `$timeout` du job < `retry_after` de la file**
+
+`retry_after` est le temps après lequel la file considère qu'un job pris par un worker est perdu, et le redonne. Si le job tourne encore à ce moment-là, un second worker l'exécute en même temps. La [documentation de Laravel](https://laravel.com/docs/13.x/queues#job-expirations-and-timeouts) demande un `$timeout` plus court de plusieurs secondes, sinon les jobs « may be processed twice » (peuvent être traités deux fois). Le `$timeout` d'un job demande l'extension PHP `pcntl`.
+
+Dans le TP, on règle 60 s pour l'appel à Ollama, 150 s pour le job et 180 s pour `retry_after`. Ces trois nombres sont des choix pour un petit modèle local, à mesurer sur votre machine. Le délai du job borne toute la boucle : trois appels de 60 s le dépassent.
+
+### 1.3 Une clé d'idempotence
+
+Même avec de bons délais, un job peut être joué deux fois : un worker s'arrête en cours de route, ou la demande est envoyée deux fois. Une opération est **idempotente** quand la répéter donne le même état qu'une seule exécution. Lire une note l'est. Proposer une tâche ne l'est pas.
+
+On crée une **clé d'idempotence** au moment de la demande, une seule fois, et elle voyage avec le job :
+
+```php
+RunNoteAgent::dispatch($question, $user->id, idempotencyKey: (string) Str::uuid());
+```
+
+La clé est utilisée à deux endroits. Dans le job, elle évite de payer le modèle une seconde fois :
+
+```php
+public function handle(NoteAgent $agent): void
+{
+    $resultat = "agent:{$this->idempotencyKey}";
+
+    // Déjà traitée : on ne paie pas le modèle une seconde fois.
+    if (Cache::has($resultat)) {
+        return;
+    }
+
+    $reponse = $agent->ask($this->question, User::findOrFail($this->userId), $this->idempotencyKey);
+
+    Cache::put($resultat, ['raison' => $reponse->reason->value, 'texte' => $reponse->text], now()->addDay());
+}
+```
+
+En base, une colonne unique `pending_actions.idempotency_key` refuse la seconde proposition. Il faut les deux : si le worker s'arrête après l'écriture en base et avant `Cache::put`, le cache est vide au rejeu, et seule la contrainte tient.
+
+La confirmation de la tâche est protégée de son côté : `ConfirmPendingAction` n'exécute qu'une action encore en attente. Un double clic sur « Confirmer » ne crée pas deux tâches.
+
+On voit souvent une clé calculée à partir des arguments de l'outil, par exemple une empreinte du titre. Le problème, c'est qu'au rejeu le modèle peut écrire un autre titre pour la même tâche : la clé change et le doublon passe. À la place, identifiez la demande.
+
+**Mini-exercice (3 min).** Un job a un `$timeout` de 120 s et la file un `retry_after` de 90 s. Un appel dure 100 s. Que se passe-t-il ?
+
+> **Réponse.** À 90 s, la file redonne le job alors que le premier worker travaille encore. Deux workers appellent le modèle. La clé en base empêche la seconde proposition, mais le second appel est payé. Il faut `retry_after` au-dessus de 120 s.
+
+Avant de passer à la suite :
+
+- choisissez le mode d'exposition d'après la durée et le nombre d'appels ;
+- vérifiez l'ordre des trois délais à chaque changement de l'un d'eux ;
+- donnez une clé à toute demande qui écrit.
+
+Le [TP S3.1](tp-s3-1/README.md) met l'agent dans un job et fait constater l'absence de doublon. S3.2 ajoute le retry sur l'appel au modèle, à l'intérieur de ce job.
 
 ## 2. Retry, coupe-circuit et repli
 
@@ -149,6 +217,71 @@ Laravel AI SDK, Spring AI et Resilience4j fournissent une partie de ces mécanis
 Vous écrivez ces trois décorateurs contre une doublure qui renvoie 429 et 503 ([TP S3.2](tp-s3-2/README.md)). S3.3 ajoute le journal qui montre combien de requêtes passent par le repli, et le TP S3.4 les branche sur l'agent.
 
 <!-- S3.3 : Observer l'agent (section 3, FYC-109). À écrire. -->
+
+## 3. Observer l'agent
+
+Un utilisateur dit que l'assistant a mis une minute à répondre, et la facture du mois a doublé. Le journal de l'application contient une ligne : `200 OK`. Combien d'appels au modèle sont partis, lequel a été long, et pourquoi ?
+
+### 3.1 Une trace par requête
+
+Une **trace** est l'ensemble de ce qui s'est passé pour une requête. Chaque étape y est un **span** : une opération avec un début, une durée et des attributs. Pour un agent, on écrit un span par appel au modèle, par outil et par recherche.
+
+Sans outil dédié, des **logs structurés** suffisent pour commencer : une ligne par étape, des champs nommés, et le même `request_id` sur toutes les lignes d'une requête.
+
+![Une requête, une ligne de journal par étape, toutes avec le même request_id.](assets/trace-requete.png){width=100%}
+
+Voici la trace réelle d'une question à l'agent de NoteFlow, avec `llama3.2:3b` sur une machine sans carte graphique (l'identifiant est abrégé) :
+
+```text
+21d8  llm.appel    local  ok  entrée 788   sortie 33   5 687 ms
+21d8  outil.appel  chercher_notes                            3 ms
+21d8  llm.appel    local  ok  entrée 1 099  sortie 383  63 667 ms
+```
+
+La recherche prend 3 ms. Presque toute la minute est dans le second appel, celui qui rédige. Le second appel envoie aussi plus de tokens : il contient les résultats de la recherche.
+
+### 3.2 Ce que contient une ligne
+
+| Champ | À quoi il sert |
+|---|---|
+| `request_id` | relier les lignes d'une requête |
+| `fournisseur` | voir un repli (`en-ligne` ou `local`) |
+| `modele_demande`, `modele_servi` | détecter un changement de version derrière un alias |
+| `prompt` (`nom@version`) | relier un changement de comportement à un changement de prompt |
+| `tokens_entree`, `tokens_sortie` | expliquer le coût |
+| `resultat`, `erreur` | compter les échecs |
+| `duree_ms` | trouver l'étape lente |
+
+Les tokens se comptent par catégorie, car elles n'ont pas le même prix : l'entrée, la sortie, et pour les fournisseurs qui les facturent, la lecture et l'écriture de cache.
+
+On voit souvent des journaux qui enregistrent les prompts et les réponses en entier, « pour déboguer ». Le problème, c'est qu'ils recopient le contenu des notes, donc des données personnelles ou confidentielles, dans un endroit avec d'autres droits d'accès. À la place, n'enregistrez le contenu que sur activation explicite, et masqué. Par défaut : des noms, des nombres et des identifiants.
+
+Dans le code, l'identifiant vient du [contexte Laravel](https://laravel.com/docs/13.x/context), et les lignes d'appel d'un décorateur `TracedLlm`, placé entre `RetryLlm` et l'adaptateur. Il voit donc chaque essai. L'[encart des SDK](s3-3/extraits-sdk-observabilite.md) donne le code et compare avec le Laravel AI SDK et Spring AI. Les conventions [OpenTelemetry pour l'IA générative](https://opentelemetry.io/docs/specs/semconv/gen-ai/) nomment les mêmes champs, mais elles sont encore au statut « Development ».
+
+### 3.3 Choisir des indicateurs et alerter
+
+Un **indicateur** est un chiffre calculé sur les traces, qu'on suit dans le temps.
+
+| Indicateur | Calcul | Il signale |
+|---|---|---|
+| Durée par étape | médiane et 95e centile de `duree_ms` | une étape lente |
+| Coût par requête | somme de `cout_usd` par `request_id` | un contexte ou une boucle qui grossit |
+| Taux d'échec | lignes en échec / lignes `llm.appel` | un fournisseur en difficulté |
+| Taux de repli | requêtes avec une ligne `local` après un échec `en-ligne` / requêtes | un repli devenu permanent |
+
+Le repli mérite une alerte à lui : l'utilisateur reçoit une réponse, donc personne ne se plaint, alors que le fournisseur principal ne répond plus. Pour le budget, fixez un montant mensuel et une alerte avant de l'atteindre. La [grille de coût](s3-3/grille-cout-mensuel.md) fait le calcul.
+
+**Mini-exercice (3 min).** Notez, pour votre agent, les trois indicateurs que vous regarderiez chaque semaine, et le seuil qui vous ferait agir.
+
+> **Exemple de réponse.** Coût par requête (plus 50 % sur une semaine), 95e centile de la durée (au-delà du délai du job divisé par deux), taux de repli (au-delà de 5 %). Les seuils dépendent de votre usage : partez de ce que vous mesurez.
+
+Avant de passer à la suite :
+
+- mettez le même identifiant sur toutes les lignes d'une requête ;
+- tracez des nombres et des noms, pas le contenu ;
+- donnez à chaque indicateur suivi un seuil et une action.
+
+L'[exercice 3](exercices.md) vous fait expliquer un coût à partir de traces, et le TP S3.4 ajoute ce journal à votre agent.
 
 ## 4. TP : instrumenter et couper le réseau
 
