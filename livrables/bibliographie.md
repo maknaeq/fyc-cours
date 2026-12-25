@@ -410,7 +410,9 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   26 novembre 2026 ; pages citées en ligne dans les énoncés des TP S1.3 et S2.4
   consultées le 29 novembre 2026, page _Blade Templates_ le 2 décembre 2026,
   pages _HTTP Client_ (section _Retries_), _Queues_ et _Cache_ le 21 décembre
-  2026, page _Context_ le 22 décembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
+  2026, page _Context_ le 22 décembre 2026, page _Responses_
+  (section _Streamed Responses_) et _Queues_ (section _Job Expirations and
+  Timeouts_) le 25 décembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
   S2.4, S3.1, S3.2, S3.3, S4.2, S5.2]
   _Documentation distincte de celle du Laravel AI SDK (`laravel.com/docs/ai-sdk`,
   package `laravel/ai` séparé)._
