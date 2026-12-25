@@ -533,3 +533,8 @@ avant d'approuver reste à votre charge.
 
 En S4.3, vous écrirez des tests qui vérifient ces protections sans dépendre de ce
 que le modèle répond.
+
+## 3. TP : la suite de tests de l'agent
+
+La [fiche du TP S4.3](s4-3/README.md) reprend le jeu de référence de S4.1 et les
+attaques de S4.2 pour en faire des tests.

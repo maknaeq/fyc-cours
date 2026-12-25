@@ -2,9 +2,9 @@
 
 - Durée apprenant : 3h
 - Séquences (trame V2, `livrables/scenarisation.md`) :
-  - S4.1 Tester un système non déterministe (45 min)
-  - S4.2 Risques et sécurité d'un agent (55 min)
-  - S4.3 TP : la suite de tests de l'agent (80 min)
+  - S4.1 Tester un système non déterministe (45 min) : mesure dans [`tp-s4-1/`](tp-s4-1/README.md), doublure et jeu de référence dans [`s4-1/`](s4-1/README.md)
+  - S4.2 Risques et sécurité d'un agent (55 min) : TP dans [`tp-s4-2/`](tp-s4-2/README.md)
+  - S4.3 TP : la suite de tests de l'agent (80 min), fiche dans [`s4-3/`](s4-3/README.md)
 - Note : l'ancienne séquence « Comparer les approches » (S4.3 en V1) est intégrée à la fiche d'architecture du chapitre 05
 - Objectifs pédagogiques :
   - Tester l'agent avec une doublure, des assertions de propriétés et un jeu de référence, en exprimant le résultat en taux sur N essais (O6)
