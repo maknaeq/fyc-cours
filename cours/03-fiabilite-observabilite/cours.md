@@ -149,3 +149,8 @@ Laravel AI SDK, Spring AI et Resilience4j fournissent une partie de ces mécanis
 Vous écrivez ces trois décorateurs contre une doublure qui renvoie 429 et 503 ([TP S3.2](tp-s3-2/README.md)). S3.3 ajoute le journal qui montre combien de requêtes passent par le repli, et le TP S3.4 les branche sur l'agent.
 
 <!-- S3.3 : Observer l'agent (section 3, FYC-109). À écrire. -->
+
+## 4. TP : instrumenter et couper le réseau
+
+La [fiche du TP S3.4](tp-s3-4/README.md) reprend le job de S3.1
+([TP S3.1](tp-s3-1/README.md)) et les décorateurs de S3.2 sur votre agent.
