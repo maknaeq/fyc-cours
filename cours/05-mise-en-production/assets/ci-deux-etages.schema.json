@@ -1,0 +1,93 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 80,
+  "gap_y": 40,
+  "nodes": [
+    {
+      "id": "p",
+      "col": 0,
+      "row": 0,
+      "title": "Push ou PR",
+      "icon": "git-pull-request",
+      "height": 150
+    },
+    {
+      "id": "e1",
+      "col": 1,
+      "row": 0,
+      "title": "Étage 1",
+      "icon": "shield-check",
+      "height": 150,
+      "text": "doublures, sans clé"
+    },
+    {
+      "id": "f",
+      "col": 2,
+      "row": 0,
+      "title": "Fusion",
+      "icon": "check",
+      "height": 150,
+      "text": "bloquée si échec",
+      "style": "accent"
+    },
+    {
+      "id": "s",
+      "col": 0,
+      "row": 1,
+      "title": "Planifié ou manuel",
+      "icon": "clock",
+      "height": 150
+    },
+    {
+      "id": "e2",
+      "col": 1,
+      "row": 1,
+      "title": "Étage 2",
+      "icon": "brain",
+      "height": 150,
+      "text": "vrai modèle"
+    },
+    {
+      "id": "l",
+      "col": 2,
+      "row": 1,
+      "title": "Résultat",
+      "icon": "file-text",
+      "height": 150,
+      "text": "à analyser",
+      "style": "accent"
+    }
+  ],
+  "edges": [
+    {
+      "from": "p",
+      "to": "e1",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "e1",
+      "to": "f",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "s",
+      "to": "e2",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "e2",
+      "to": "l",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ]
+}
