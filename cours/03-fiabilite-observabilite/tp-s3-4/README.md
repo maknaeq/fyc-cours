@@ -73,11 +73,13 @@ réponse `local` avec le même `request_id`, puis « L'IA est indisponible » qu
 Ollama est arrêté. Sans clé, des lignes en échec puis « L'IA est
 indisponible ».
 
-Pour voir le circuit s'ouvrir, ajoutez `LLM_CIRCUIT_SEUIL=3` dans `.env` et,
-le fournisseur toujours coupé, posez quatre questions en moins d'une minute. Le
-circuit compte une question en échec, pas chaque essai : à la quatrième, aucune
-ligne ne s'écrit pour le fournisseur coupé, pendant 30 s. Retirez ensuite la
-ligne et rétablissez la connexion.
+Pour voir le circuit s'ouvrir, ajoutez `LLM_CIRCUIT_SEUIL=3` dans `.env`,
+laissez les deux fournisseurs coupés et posez quatre questions en moins d'une
+minute. À la quatrième, aucune ligne ne s'écrit : les deux circuits sont ouverts
+pendant 30 s. Le circuit compte chaque appel au modèle qui échoue après ses
+essais. Avec l'IA locale en marche, une question fait souvent deux appels, et le
+circuit en ligne s'ouvre donc plus vite. Retirez ensuite la ligne et rétablissez
+la connexion.
 
 ## Étape 5 : vérifier le rejeu (5 min)
 
