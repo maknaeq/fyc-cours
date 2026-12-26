@@ -1,0 +1,70 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 110,
+  "nodes": [
+    {
+      "id": "u",
+      "col": 0,
+      "row": 0,
+      "title": "10 clics « Résumer »",
+      "icon": "users",
+      "height": 200
+    },
+    {
+      "id": "s",
+      "col": 1,
+      "row": 0,
+      "title": "8 processus",
+      "text": "tous occupés",
+      "logo": "laravel",
+      "height": 200,
+      "style": "accent"
+    },
+    {
+      "id": "ia",
+      "col": 2,
+      "row": 0,
+      "title": "IA",
+      "text": "8 secondes",
+      "icon": "brain",
+      "height": 200,
+      "style": "ink"
+    },
+    {
+      "id": "v",
+      "col": 0,
+      "row": 1,
+      "title": "Page d'accueil",
+      "text": "attend aussi",
+      "icon": "user"
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "s",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "s",
+      "to": "ia",
+      "from_side": "right",
+      "to_side": "left",
+      "label": "attente",
+      "dy": -20
+    },
+    {
+      "from": "v",
+      "to": "s",
+      "from_side": "right",
+      "to_side": "bottom"
+    }
+  ]
+}

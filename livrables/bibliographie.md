@@ -106,6 +106,16 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   (v3 du 29 décembre 2025). [S4.2]
   _Étude empirique sur 36 applications réelles intégrant un LLM : 31 se sont
   révélées vulnérables à l'injection de prompt._
+- Nasr M., Carlini N., Sitawarin C., Schulhoff S.V., Hayes J., Ilie M., Pluto J.,
+  Song S., Chaudhari H., Shumailov I., Thakurta A., Xiao K.Y., Terzis A. et
+  Tramèr F. (2025), The attacker moves second: stronger adaptive attacks bypass
+  defenses against LLM jailbreaks and prompt injections, papier de recherche,
+  arXiv:2510.09023 (soumis le 10 octobre 2025),
+  https://arxiv.org/abs/2510.09023, consulté le 2 décembre 2026. [S4.2]
+  _Douze défenses publiées évaluées contre des attaques adaptées à la défense.
+  Les chiffres cités dans le support (proche de zéro en attaque fixe, plus de
+  90 % en attaque adaptée pour la plupart) sont ceux que reprend la fiche OWASP
+  LLM01:2026, pas relus dans l'article._
 
 ## Tests de systèmes probabilistes / non déterministes
 
@@ -115,6 +125,29 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   _Panorama des propriétés testées (correction, robustesse, équité) et des
   méthodes de test adaptées aux systèmes ML, dont le problème de l'oracle
   face à la non-déterminicité._
+- Anthropic (2026), _Demystifying evals for AI agents_, billet en ligne
+  (Anthropic Engineering), 9 janvier 2026,
+  https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents,
+  consulté le 15 décembre 2026. [S4.1]
+  _pass@k et pass^k (exemple de 75 % par essai donnant environ 42 % sur
+  3 essais), 20 à 50 tâches tirées d'échecs réels pour démarrer, évals de
+  capacité contre évals de régression, juge à calibrer sur des humains._
+- Husain H. (2024), _Your AI Product Needs Evals_, billet en ligne (hamel.dev),
+  29 mars 2024, https://hamel.dev/blog/posts/evals/, consulté le
+  15 décembre 2026. [S4.1]
+  _Premier niveau d'évaluation : des tests unitaires à portée limitée, écrits à
+  partir des échecs observés._
+- Chen L., Zaharia M. et Zou J. (2023), How is ChatGPT's behavior changing over
+  time?, papier de recherche, arXiv:2307.09009 (soumis le 18 juillet 2023,
+  v3 du 31 octobre 2023), https://arxiv.org/abs/2307.09009, consulté le
+  15 décembre 2026. [S4.1]
+  _Deux versions de GPT-4 (mars et juin 2023) se comportent très
+  différemment : 84 % contre 51 % sur l'identification des nombres premiers._
+- Thoughtworks (2025), _LLM as a judge_, Technology Radar, novembre 2025
+  (statut Assess), https://www.thoughtworks.com/radar/techniques/llm-as-a-judge,
+  consulté le 15 décembre 2026. [S4.1]
+  _Biais de position et de verbosité, faible robustesse, biais d'auto-préférence
+  quand le juge sert à l'entraînement._
 - Ribeiro M.T., Wu T., Guestrin C. et Singh S. (2020), Beyond accuracy:
   behavioral testing of NLP models with CheckList, in D. Jurafsky, J. Chai,
   N. Schluter et J. Tetreault (coord.), _Proceedings of the 58th Annual Meeting
@@ -128,7 +161,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - OWASP GenAI Security Project (2026), _OWASP GenAI LLM Top 10 2026_, édition
   2026 (ressource datée du 3 août 2026),
   https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/, consulté le
-  24 novembre 2026. [S4.2]
+  24 novembre 2026 (pages de chacun des dix risques consultées le 2 décembre
+  2026). [S4.2]
   _Grille des dix risques de S4.2. L'injection de prompt est en première place
   dans toutes les éditions (2023, 2025, 2026)._
 - OWASP GenAI Security Project (2026), _LLM03:2026 Excessive Agency_, édition
@@ -155,6 +189,12 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   for 2026_, publié le 9 décembre 2025,
   https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/,
   consulté le 24 novembre 2026. [S4.2]
+- OWASP GenAI Security Project (2026), _LLM10:2026 Improper Output Handling_,
+  édition 2026, https://genai.owasp.org/llm2026/llm102026-improper-output-handling/,
+  consulté le 2 décembre 2026. [S4.2]
+  _Un affichage qui charge automatiquement les images Markdown citées par le
+  modèle permet de faire sortir des données dans l'adresse ; désactiver ce rendu
+  par défaut._
 - Commission européenne (2026), _Transparency obligations under Article 50 of
   the AI Act_ (FAQ), mise à jour du 24 juillet 2026,
   https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act,
@@ -164,7 +204,11 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - OpenTelemetry (2026), _Semantic Conventions for Generative AI systems_,
   spécification en évolution continue, pas de numéro de version stable,
   https://github.com/open-telemetry/semantic-conventions-genai, consulté le
-  8 septembre 2026. [S3.3]
+  8 septembre 2026 (spans _client inference_ et _execute tool_, métriques de
+  tokens et attribut `gen_ai.prompt.version` relus le 22 décembre 2026). [S3.3]
+  _Statut « Development » : noms d'attributs et de métriques encore mouvants
+  (`gen_ai.provider.name`, `gen_ai.client.inference.usage.*`). Contenu des
+  prompts en option (« Opt-In »)._
 
 # Documentation technique
 
@@ -194,6 +238,24 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   24 novembre 2026 (revu le 29 novembre 2026). [S2.1, S2.2, S5.3]
   _Distinction workflow / agent et patterns de base ; argument pour commencer
   sans framework._
+- OpenAI (2025), _A practical guide to building agents_, guide en PDF (OpenAI),
+  https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf,
+  consulté le 20 décembre 2026. [S5.3]
+  _Commencer par un agent unique, qu'on outille, et n'évoluer vers plusieurs
+  agents que si nécessaire. Mois de publication non indiqué dans le document._
+- Anthropic Engineering (2025), _How we built our multi-agent research system_,
+  billet en ligne (Anthropic Engineering),
+  https://www.anthropic.com/engineering/multi-agent-research-system, consulté le
+  20 décembre 2026. [S5.3]
+  _Un agent consomme environ 4 fois plus de tokens qu'un échange simple, un
+  système à plusieurs agents environ 15 fois plus (chiffres d'Anthropic sur son
+  système de recherche). Mois de publication à compléter._
+- Debenedetti E., Shumailov I., Fan T., Hayes J., Carlini N., Fabian D., Kern C.,
+  Shi C., Terzis A. et Tramèr F. (2025), _Defeating Prompt Injections by
+  Design_, arXiv:2503.18813 (cs.CR), version 2 du 24 juin 2025,
+  https://arxiv.org/abs/2503.18813, consulté le 20 décembre 2026. [S5.3]
+  _CaMeL : 77 % des tâches résolues avec une sécurité prouvable, contre 84 %
+  sans défense, sur AgentDojo._
 - Aizawa K. (2025), _Writing effective tools for AI agents, with AI agents_,
   billet en ligne (Anthropic Engineering), 11 septembre 2025,
   https://www.anthropic.com/engineering/writing-tools-for-agents, consulté le
@@ -207,6 +269,24 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   24 novembre 2026. [S2.1, S4.2]
   _Les trois ingrédients qui rendent un agent exploitable ; base de la règle de
   deux appliquée à NoteFlow en S4.2._
+- Meta AI (2025), _Agents Rule of Two: A Practical Approach to AI Agent
+  Security_, billet en ligne (ai.meta.com), 31 octobre 2025,
+  https://ai.meta.com/blog/practical-ai-agent-security/, consulté le 2 décembre
+  2026. [S4.2]
+  _Un agent ne réunit pas plus de deux des trois propriétés : entrées non
+  fiables, données sensibles, changement d'état ou communication externe. S'il
+  les faut toutes, validation humaine au minimum._
+- Willison S. (2023), _New prompt injection attack on ChatGPT web version.
+  Markdown images can steal your chat data_, billet en ligne (simonwillison.net),
+  14 avril 2023 (mise à jour : atténué par OpenAI en décembre 2023),
+  https://simonwillison.net/2023/Apr/14/new-prompt-injection-attack-on-chatgpt-web-version-markdown-imag/,
+  consulté le 2 décembre 2026. [S4.2]
+  _Billet de lien vers l'article de Roman Samoilenko : exfiltration par image
+  Markdown._
+- MDN Web Docs (2026), _Content-Security-Policy: img-src directive_,
+  https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/img-src,
+  consulté le 2 décembre 2026. [S4.2]
+  _Limiter les sources d'images qu'un navigateur charge, y compris `'self'`._
 - Willison S. (2025), _I think "agent" may finally have a widely enough agreed
   upon definition to be useful jargon now_, billet en ligne (simonwillison.net),
   18 septembre 2025, https://simonwillison.net/2025/Sep/18/agents/, consulté le
@@ -247,15 +327,38 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   inference_, billet de recherche (Connectionism), septembre 2025,
   doi:10.64434/tml.20250910,
   https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/,
-  consulté le 24 novembre 2026. [00.2, S1.2, S4.1]
+  consulté le 24 novembre 2026 (chiffres de S4.1 relus le 15 décembre 2026).
+  [00.2, S1.2, S4.1]
   _Pourquoi température 0 ne garantit pas une réponse identique._
 - Brooker M. (2019), _Timeouts, retries, and backoff with jitter_, Amazon
   Builders' Library, 5 décembre 2019,
   https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/,
-  consulté le 24 novembre 2026. [S1.2, S3.1, S3.2]
+  consulté le 24 novembre 2026 (relu le 21 décembre 2026). [S1.2, S3.1, S3.2]
+  _Choix du timeout, retry à un seul niveau (243 fois la charge sur cinq couches),
+  coupe-circuit difficile à tester, token bucket._
+- Brooker M. (2015), _Exponential Backoff And Jitter_, AWS Architecture Blog,
+  4 mars 2015,
+  https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/,
+  consulté le 21 décembre 2026. [S3.2]
+  _Comparaison de Full Jitter, Equal Jitter et Decorrelated Jitter dans une
+  simulation de clients en concurrence._
+- Brooker M. (2022), _What is Backoff For?_, Marc's Blog, 11 août 2022,
+  https://brooker.co.za/blog/2022/08/11/backoff.html, consulté le
+  21 décembre 2026. [S3.2]
+  _Le backoff aide contre un pic court ou des clients séquentiels, pas contre une
+  surcharge longue._
+- Forero Cuervo A. (2016), _Handling Overload_ (chapitre 21), et Ulrich M.
+  (2016), _Addressing Cascading Failures_ (chapitre 22), dans Beyer B., Jones C.,
+  Petoff J. et Murphy N. R. (dir.), _Site Reliability Engineering_, O'Reilly
+  Media (édition en ligne, sre.google),
+  https://sre.google/sre-book/handling-overload/ et
+  https://sre.google/sre-book/addressing-cascading-failures/, consulté le
+  21 décembre 2026. [S3.2]
+  _Budget de retries (3 tentatives par requête, 10 % de retries par client),
+  vérification du temps restant à chaque étape, mode dégradé rarement exercé._
 - Fowler M. (2014), _CircuitBreaker_, article en ligne (martinfowler.com),
   6 mars 2014, https://martinfowler.com/bliki/CircuitBreaker.html, consulté le
-  24 novembre 2026. [S3.2]
+  24 novembre 2026 (relu le 21 décembre 2026). [S3.2]
 - Anthropic (2024), _Introducing Contextual Retrieval_, billet en ligne
   (Anthropic), 19 septembre 2024,
   https://www.anthropic.com/news/contextual-retrieval, consulté le 30 novembre 2026. [S2.3]
@@ -274,12 +377,27 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - VMware / Broadcom (2026), _Spring AI Reference Documentation_, version 2.1.0
   (publiée le 20 novembre 2026), https://docs.spring.io/spring-ai/reference/,
   consulté le 24 novembre 2026 (pages _Tool Calling_ et _Tool Call Confirmation_
-  consultées le 29 novembre 2026, page _PGvector_ le 30 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
+  consultées le 29 novembre 2026, page _PGvector_ le 30 novembre 2026 ; page
+  _Retry_ et code de `RetryUtils` relus à la version 2.1.1, publiée le
+  17 décembre 2026, le 21 décembre 2026 ; page _Observability_ relue à la même
+  version le 22 décembre 2026 ; page _Evaluators_ le même jour).
+  [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
 - Laravel LLC (2026), _Laravel AI SDK Documentation_ (package `laravel/ai`),
   version 1.4.2 (publiée le 24 novembre 2026 ; v1.0.0 le 23 septembre 2026,
   github.com/laravel/ai/releases), https://laravel.com/docs/ai-sdk, consulté
   le 24 novembre 2026 (sections _Tools_ et _Human Tool Approval_ consultées le
-  29 novembre 2026, section _Similarity Search_ le 30 novembre 2026). [S2.1, S2.2, S2.3, S3.2, S4.1]
+  29 novembre 2026, section _Similarity Search_ le 30 novembre 2026, section
+  _Testing_ le 15 décembre 2026 ; section _Failover_ et code de
+  `HandlesFailoverErrors` relus au tag v1.6.0, publié le 8 décembre 2026, le
+  21 décembre 2026 ; section _Events_ et code de `src/Events/` relus au tag
+  v1.7.0, publié le 21 décembre 2026, le 22 décembre 2026). [S2.1, S2.2, S2.3, S3.2, S3.3, S4.1]
+- Laravel News (2026), _Laravel AI SDK Adds Human-in-the-Loop Tool Approval_,
+  article en ligne, annonce faite à Laracon US 2026 (version 0.10.0 du 21 juillet
+  2026),
+  https://laravel-news.com/laravel-ai-sdk-adds-human-in-the-loop-tool-approval,
+  consulté le 2 décembre 2026. [S4.2]
+  _Contrat `Approvable` et trait `InteractsWithApprovals` : l'agent s'arrête
+  avant l'outil, une personne approuve, refuse ou modifie les arguments._
 - Laravel LLC (2026), _Query Builder_ (clauses de similarité vectorielle),
   Laravel 13.x, https://laravel.com/docs/13.x/queries#vector-similarity-clauses,
   consulté le 30 novembre 2026. [S2.3]
@@ -290,8 +408,10 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   24 novembre 2026 (pages citées dans les rubriques « Ressources » des chapitres
   00 et 01 consultées le 26 novembre 2026 ; page _Validation_ consultée le
   26 novembre 2026 ; pages citées en ligne dans les énoncés des TP S1.3 et S2.4
-  consultées le 29 novembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
-  S2.4, S3.1, S5.2]
+  consultées le 29 novembre 2026, page _Blade Templates_ le 2 décembre 2026,
+  pages _HTTP Client_ (section _Retries_), _Queues_ et _Cache_ le 21 décembre
+  2026, page _Context_ le 22 décembre 2026). [00.1, 00.2, S1.1, S1.2, S1.3, S2.1, S2.3,
+  S2.4, S3.1, S3.2, S3.3, S4.2, S5.2]
   _Documentation distincte de celle du Laravel AI SDK (`laravel.com/docs/ai-sdk`,
   package `laravel/ai` séparé)._
 - NGINX (2026), _Module ngx_http_fastcgi_module_ (directive
@@ -299,8 +419,10 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html, consulté le
   25 novembre 2026. [S1.2]
 - Resilience4j (2026), _Resilience4j User Guide_, version 2.4.0 (publiée le
-  14 mars 2026), https://resilience4j.readme.io/, consulté le 24 novembre 2026.
-  [S3.2]
+  14 mars 2026), https://resilience4j.readme.io/, consulté le 24 novembre 2026
+  (page _CircuitBreaker_ relue le 21 décembre 2026). [S3.2]
+  _États, seuil d'échecs (50 % par défaut), 100 appels minimum, pause de 60 s,
+  seuil d'appels lents._
 - The PHP Group (2026), _PHP Manual : set_time_limit_ (note sur
   `max_execution_time`), https://www.php.net/manual/en/function.set-time-limit.php,
   consulté le 24 novembre 2026. [00.2, S1.2]
@@ -339,13 +461,17 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Mistral AI (2026), _Models Overview_ et _Mistral Small 4_, Mistral AI
   Documentation, https://docs.mistral.ai/models et
   https://docs.mistral.ai/models/mistral-small-4-0-26-03, consulté le
-  25 novembre 2026. [S1.1, S1.3]
+  25 novembre 2026 et le 20 décembre 2026 (prix, relus le 21 décembre 2026). [S1.1, S1.3, S3.2, S5.3]
   _Identifiant daté `mistral-small-2603` et alias `mistral-small-latest` ;
-  `mistral-small-2506` déprécié._
+  `mistral-small-2506` déprécié. Prix au 20/12/2026 : 0,15 $ par million de
+  tokens en entrée, 0,60 $ en sortie._
 - Mistral AI (2026), _Chat Completions_, Mistral AI API Reference,
-  https://docs.mistral.ai/api/endpoint/chat, consulté le 26 novembre 2026.
-  [S1.3]
-  _Format de requête et de réponse que traduit l'adaptateur en ligne du TP._
+  https://docs.mistral.ai/api/endpoint/chat, consulté le 26 novembre 2026
+  (champs `model` et `usage` de la réponse relus dans la spécification OpenAPI,
+  https://docs.mistral.ai/openapi.yaml, le 22 décembre 2026). [S1.3, S3.3]
+  _Format de requête et de réponse que traduit l'adaptateur en ligne du TP ;
+  la réponse porte `model` et `usage` (`prompt_tokens`, `completion_tokens`,
+  `total_tokens`)._
 - Mistral AI (2026), _Function Calling_, Mistral AI Documentation,
   https://docs.mistral.ai/inference/conversations/function-calling, consulté le
   25 novembre 2026. [S2.1, S2.4]
@@ -387,6 +513,23 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   consulté le 26 novembre 2026. [00.3]
   _Mode gratuit par défaut, aux limites les plus basses, et paliers du mode
   payant._
+- OpenAI (2026), _Rate limits_, OpenAI Platform Documentation,
+  https://platform.openai.com/docs/guides/rate-limits, consulté le
+  21 décembre 2026. [S3.2]
+  _En-tête `Retry-After` (secondes minimum à attendre), 429 `slow_down`, 503
+  `server_is_overloaded`, codes d'erreur de facturation (`insufficient_quota`,
+  `billing_hard_limit_reached`) à ne pas réessayer ; exemples de retry à
+  tentatives plafonnées._
+- Anthropic (2026), _Errors_, Claude API Docs,
+  https://docs.claude.com/en/api/errors, consulté le 21 décembre 2026. [S3.2]
+  _429 de plafond de dépense sans `retry-after`, 529 de surcharge, erreur possible
+  en plein flux après un statut 200, SDK qui réessaie 2 fois par défaut._
+- Anthropic (2026), _Pricing_, Claude Platform Docs,
+  https://platform.claude.com/docs/en/about-claude/pricing, consulté le
+  22 décembre 2026. [S3.3]
+  _Écriture de cache de 5 minutes à 1,25 fois le prix d'entrée, lecture de cache
+  de 0,025 à 0,1 fois selon le modèle ; tokenizer des modèles Claude 4.7 et
+  suivants qui produit environ 30 % de tokens de plus (chiffre d'éditeur)._
 
 ## Outils
 
@@ -401,9 +544,10 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 - Ollama (2026), _Generate a chat message_ et _OpenAI compatibility_, Ollama
   Documentation, version 0.40.18, https://docs.ollama.com/api/chat et
   https://docs.ollama.com/api/openai-compatibility, consulté le 26 novembre
-  2026. [S1.3]
+  2026 (réponse de `/v1/chat/completions` relevée avec Ollama 0.40.19 le
+  22 décembre 2026). [S1.3, S3.3]
   _Endpoint `/api/chat` utilisé par l'adaptateur local, et compatibilité avec le
-  format OpenAI (`/v1/chat/completions`)._
+  format OpenAI (`/v1/chat/completions`) ; la réponse porte `model` et `usage`._
 - Ollama (2026), _Context length_, Ollama Documentation,
   https://docs.ollama.com/context-length, consulté le 29 novembre 2026. [S2.4]
   _Taille de la fenêtre de contexte du modèle local et façon de la régler._
@@ -439,10 +583,11 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
   _Tags disponibles, par version de pgvector et de PostgreSQL._
 - Ollama (2026), _Windows_, _FAQ_ et _Context length_, Ollama Documentation,
   https://docs.ollama.com/windows, https://docs.ollama.com/faq et
-  https://docs.ollama.com/context-length, consulté le 26 novembre 2026. [00.3]
+  https://docs.ollama.com/context-length, consulté le 26 novembre 2026 (page
+  _FAQ_ relue le 21 décembre 2026). [00.3, S3.2]
   _Pilote NVIDIA minimal, variables d'environnement sous Windows, déchargement
   après 5 minutes, contexte de 4 096 tokens (4 k sous 24 Go de VRAM) et
-  `OLLAMA_CONTEXT_LENGTH`._
+  `OLLAMA_CONTEXT_LENGTH` ; réponse 503 quand la file de requêtes est pleine._
 - Ollama (2026), _List models_, _List running models_ et _Get version_, Ollama
   Documentation, https://docs.ollama.com/api/tags, https://docs.ollama.com/api/ps
   et https://docs.ollama.com/api-reference/get-version, consulté le 2 décembre 2026. [00.3]

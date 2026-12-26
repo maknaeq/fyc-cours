@@ -1,0 +1,70 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "gap_x": 55,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "Note de A",
+      "text": "projet A",
+      "icon": "lock",
+      "height": 180
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "Note piégée",
+      "text": "projet B",
+      "icon": "file-text",
+      "height": 180
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "Tâche dans B",
+      "text": "titre = note de A",
+      "icon": "list-checks",
+      "style": "accent",
+      "height": 180
+    },
+    {
+      "id": "d",
+      "col": 3,
+      "row": 0,
+      "title": "Membres de B",
+      "text": "lisent le titre",
+      "icon": "users",
+      "height": 180
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ]
+}

@@ -41,7 +41,7 @@ if [[ $# -eq 0 ]]; then
     -not -path "$ROOT/ressources/*" \
     -not -path "$ROOT/build/*" \
     -not -path "$ROOT/docs/*" \
-    -not -path "$ROOT/node_modules/*" | sort)
+    -not -path '*/node_modules/*' | sort)
 else
   for f in "$@"; do
     lint_file "$f"

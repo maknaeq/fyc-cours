@@ -1,0 +1,68 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "gap_x": 60,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "Question",
+      "icon": "message-square",
+      "height": 180
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "Embeddings",
+      "text": "le même modèle",
+      "icon": "hash",
+      "style": "ink",
+      "height": 180
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "pgvector",
+      "text": "mes projets seulement",
+      "logo": "postgresql",
+      "height": 180
+    },
+    {
+      "id": "d",
+      "col": 3,
+      "row": 0,
+      "title": "5 notes",
+      "icon": "file-text",
+      "height": 180
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "c",
+      "to": "d",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ]
+}

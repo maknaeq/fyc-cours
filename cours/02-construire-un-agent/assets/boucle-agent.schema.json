@@ -1,0 +1,126 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "gap_x": 30,
+  "row_gaps": {
+    "0": 120
+  },
+  "nodes": [
+    {
+      "id": "q",
+      "col": 0,
+      "row": 0,
+      "icon": "message-square",
+      "title": "Question",
+      "height": 170
+    },
+    {
+      "id": "m",
+      "col": 1,
+      "row": 0,
+      "style": "ink",
+      "icon": "brain",
+      "title": "Modèle",
+      "height": 170
+    },
+    {
+      "id": "o",
+      "col": 3,
+      "row": 0,
+      "icon": "wrench",
+      "title": "Outils",
+      "height": 170
+    },
+    {
+      "id": "a",
+      "col": 0,
+      "row": 1,
+      "icon": "circle-check",
+      "title": "Répondu",
+      "text": "Answered",
+      "height": 180
+    },
+    {
+      "id": "d",
+      "col": 1,
+      "row": 1,
+      "icon": "circle-help",
+      "title": "Je ne sais pas",
+      "text": "DontKnow",
+      "height": 180
+    },
+    {
+      "id": "p",
+      "col": 2,
+      "row": 1,
+      "icon": "hand",
+      "title": "À confirmer",
+      "text": "AwaitingApproval",
+      "height": 180
+    },
+    {
+      "id": "s",
+      "col": 3,
+      "row": 1,
+      "icon": "octagon-x",
+      "title": "Plafond",
+      "text": "StepLimit",
+      "height": 180
+    }
+  ],
+  "groups": [
+    {
+      "id": "fin",
+      "label": "Conditions d'arrêt",
+      "nodes": [
+        "a",
+        "d",
+        "p",
+        "s"
+      ],
+      "pad": 20
+    }
+  ],
+  "edges": [
+    {
+      "from": "q",
+      "to": "m",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "m",
+      "to": "o",
+      "from_side": "right",
+      "to_side": "left",
+      "from_shift": -30,
+      "to_shift": -30,
+      "label": "demande un outil",
+      "dy": -20,
+      "accent": true
+    },
+    {
+      "from": "o",
+      "to": "m",
+      "from_side": "left",
+      "to_side": "right",
+      "from_shift": 30,
+      "to_shift": 30,
+      "label": "résultat",
+      "dy": 20,
+      "accent": true
+    },
+    {
+      "from": "m",
+      "to": "fin",
+      "to_side": "top",
+      "to_shift": -125
+    }
+  ]
+}

@@ -74,9 +74,12 @@ scripts/stats.sh                 # signes, pages équivalentes, durées par chap
 `livrables/scenarisation.md` est la source du découpage. Linear doit la suivre :
 
 - Une issue par séquence du plan, sous l'issue du chapitre. Titre :
-  `NN · Sx.y · …` ; description : `Durée apprenant : N min` ; assignée au
-  responsable de la séquence. Elle passe Done quand toutes ses ressources non
-  `annexe` sont Done.
+  `NN · Sx.y · …` ; description : `Durée apprenant : N min`. Les issues parentes
+  (chapitres, séquences, regroupements) ne sont jamais assignées : le travail
+  s'assigne aux sous-issues. Une séquence est Backlog ou Todo tant qu'aucune
+  ressource n'a démarré, In Progress dès qu'une a démarré, Done seulement quand
+  toutes ses ressources non `annexe` sont Done (une ressource In Review compte
+  comme non terminée). Les chapitres suivent la même règle.
 - Une sous-issue par ressource de la colonne « Ressources », sous l'issue de
   sa séquence. Titre : `NN · Sx.y · …` (ou `NN · Vidéo · …`, `Teams · …`,
   `Avancement · …`, `Évaluation · …` pour le transversal).

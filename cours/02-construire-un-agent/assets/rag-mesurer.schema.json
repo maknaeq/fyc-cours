@@ -1,0 +1,51 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 110,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "Questions de référence",
+      "icon": "list-checks",
+      "height": 180
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "Recherche",
+      "icon": "search",
+      "height": 180
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "recall@5",
+      "icon": "circle-check",
+      "style": "accent",
+      "height": 180
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "from_side": "right",
+      "to_side": "left"
+    }
+  ]
+}

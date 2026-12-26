@@ -1,0 +1,83 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1
+  ],
+  "gap_x": 90,
+  "nodes": [
+    {
+      "id": "m",
+      "col": 0,
+      "row": 1,
+      "title": "Métier",
+      "text": "résumer une note",
+      "icon": "file-text"
+    },
+    {
+      "id": "p",
+      "col": 1,
+      "row": 1,
+      "title": "LlmPort",
+      "text": "une interface",
+      "icon": "code",
+      "style": "accent"
+    },
+    {
+      "id": "h",
+      "col": 2,
+      "row": 0,
+      "title": "En ligne",
+      "text": "HttpLlmAdapter",
+      "icon": "cloud",
+      "icon_left": true
+    },
+    {
+      "id": "o",
+      "col": 2,
+      "row": 1,
+      "title": "En local",
+      "text": "OllamaAdapter",
+      "logo": "ollama",
+      "icon_left": true
+    },
+    {
+      "id": "f",
+      "col": 2,
+      "row": 2,
+      "title": "Tests",
+      "text": "FakeLlmAdapter",
+      "icon": "circle-check",
+      "icon_left": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "m",
+      "to": "p",
+      "from_side": "right",
+      "to_side": "left"
+    },
+    {
+      "from": "h",
+      "to": "p",
+      "from_side": "left",
+      "to_side": "top"
+    },
+    {
+      "from": "o",
+      "to": "p",
+      "from_side": "left",
+      "to_side": "right"
+    },
+    {
+      "from": "f",
+      "to": "p",
+      "from_side": "left",
+      "to_side": "bottom"
+    }
+  ],
+  "gap_y": 24
+}

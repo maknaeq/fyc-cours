@@ -14,8 +14,8 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 
 - Environ 1 h 30 de vidéo au total (consigne FYC), 8 minutes au plus par
   vidéo, vidéos sous-titrées.
-- Budget de la trame V2 : **86 minutes** en 15 vidéos, soit
-  4 minutes de marge sous l'enveloppe de 90 minutes. La vidéo la
+- Budget : **89 minutes** en 16 vidéos (86 minutes de la trame V2 en 15 vidéos, plus le résumé du chapitre 00 demandé par le mentor à la séance 3), soit
+  1 minute de marge sous l'enveloppe de 90 minutes. La vidéo la
   plus longue dure 8 minutes (conclusion).
 
 # Liste des vidéos
@@ -23,6 +23,7 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 | Ch. | Vidéo | Séq. | Issue | Qui tourne | Échéance | Durée cible | Durée réelle |
 |-----|-------|------|-------|------------|----------|-------------|--------------|
 | 00 | Présentation du cours, de l'équipe et des pré-requis | 00.1 | FYC-30 | Quentin | fait (12/09) | 3 min | à relever sur le fichier monté |
+| 00 | Résumé rapide du chapitre 00 (retour mentor S3) | 00 | FYC-129 | Quentin | 23/12 | 3 min |  |
 | 01 | Où placer un appel à une IA dans une appli en couches | S1.1 | FYC-45 | Quentin | 30/11 | 6 min |  |
 | 01 | Lecture guidée des deux dépôts Laravel et Spring Boot | S1.1 | FYC-46 | Quentin | 30/11 | 5 min |  |
 | 01 | Le timeout réel d'un appel d'IA dans un contrôleur | S1.2 | FYC-47 | Quentin | 30/11 | 3 min |  |
@@ -37,7 +38,7 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 | 05 | Correction du cas pratique, partie 1 | S5.3 | FYC-93 | Quentin | 30/12 | 7 min |  |
 | 05 | Correction du cas pratique, partie 2 | S5.3 | FYC-125 | Quentin | 30/12 | 7 min |  |
 | 05 | Conclusion « pour aller plus loin » | S5.3 | FYC-85 | Quentin | 30/12 | 8 min |  |
-| | **Total** | | | | | **86 min** | |
+| | **Total** | | | | | **89 min** | |
 
 Les échéances sont celles de Linear au 26/11/2026 : les vidéos des
 chapitres 01 et 02 sont attendues pour la séance 3 (02/12/2026), les autres
@@ -57,8 +58,8 @@ toutes les vidéos ; chaque membre tourne celles de ses séquences.
 # Bonus live coding (FYC-36)
 
 Piste suggérée par le mentor (séance 2) : une vidéo de live coding par TP. Il
-y a quatre TP (S1.3, S2.4, S3.4, S4.3) pour 4 minutes de marge,
-soit une minute par TP si les durées cibles sont tenues. La marge ne permet donc
-au mieux qu'une seule vidéo courte, sur un seul TP. Proposition : FYC-36 reste
+y a quatre TP (S1.3, S2.4, S3.4, S4.3) pour 1 minute de marge depuis
+l'ajout du résumé du chapitre 00 (4 minutes avant). La marge ne permet donc
+aucune vidéo de live coding sans raccourcir une autre vidéo. Proposition : FYC-36 reste
 en réserve, et on ne la rouvre que si le total réel des vidéos tournées
 laisse au moins 8 minutes de marge au moment du dernier tournage.

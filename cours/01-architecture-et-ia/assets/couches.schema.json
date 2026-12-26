@@ -1,0 +1,52 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1
+  ],
+  "gap_x": 60,
+  "nodes": [
+    {
+      "id": "p",
+      "col": 0,
+      "row": 0,
+      "title": "Présentation",
+      "text": "contrôleurs",
+      "icon": "message-square",
+      "width": 520,
+      "icon_left": true
+    },
+    {
+      "id": "a",
+      "col": 0,
+      "row": 1,
+      "title": "Application",
+      "text": "cas d'usage",
+      "icon": "list-checks",
+      "width": 520,
+      "icon_left": true
+    },
+    {
+      "id": "d",
+      "col": 0,
+      "row": 2,
+      "title": "Domaine",
+      "text": "les règles du métier",
+      "icon": "shield-check",
+      "width": 520,
+      "style": "accent",
+      "icon_left": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "p",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "d"
+    }
+  ],
+  "gap_y": 48
+}

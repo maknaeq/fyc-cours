@@ -215,10 +215,33 @@ export_chapter_corriges() {
   postprocess "$OUT/$prefix-exercices-corrige.docx"
 }
 
+# Chapitre découpé (FYC-132, retour du mentor séance 3) : un document par
+# séquence de cours, puis le fil rouge, les exercices, les QCM, les ressources,
+# pour ne pas livrer un seul fichier de 30 pages. Le découpage est fait par
+# scripts/decouper.py ; le docx du chapitre entier reste exporté.
+export_chapter_parts() {
+  local dir="$1" tmp name
+  tmp="$(mktemp -d)"
+  local meta=(--metadata fyc-corriges=retires)
+  COURSE_TITLE="$COURSE_TITLE" BUILD_EXCLUDE="${BUILD_EXCLUDE[*]}" \
+    python3 "$ROOT/scripts/decouper.py" "$dir" "$tmp" > "$tmp/liste.txt"
+  if [[ -s "$tmp/liste.txt" ]]; then
+    echo "→ $dir (découpé en $(wc -l < "$tmp/liste.txt" | tr -d ' ') documents)"
+    while IFS= read -r name; do
+      pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --resource-path "$dir:$ROOT" \
+        "$tmp/$name.md" -o "$OUT/$name.docx"
+      postprocess "$OUT/$name.docx"
+    done < "$tmp/liste.txt"
+  fi
+  rm -rf "$tmp"
+  return 0
+}
+
 if [[ $# -eq 0 ]]; then
   for d in "$ROOT"/cours/*/; do
     [[ -d "$d" ]] || continue
     export_chapter "${d%/}"
+    export_chapter_parts "${d%/}"
     export_chapter_corriges "${d%/}"
     export_chapter_questionnaires "${d%/}"
   done
@@ -230,6 +253,7 @@ else
     target="${target%/}"
     if [[ -d "$target" ]]; then
       export_chapter "$target"
+      export_chapter_parts "$target"
       export_chapter_corriges "$target"
       export_chapter_questionnaires "$target"
     elif [[ -f "$target" ]] && questionnaire_name "$(basename "$target")" >/dev/null; then

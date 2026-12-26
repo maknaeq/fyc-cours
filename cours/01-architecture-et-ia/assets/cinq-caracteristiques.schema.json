@@ -1,0 +1,55 @@
+{
+  "kind": "flow",
+  "width": 1050,
+  "cols": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "gap_x": 24,
+  "nodes": [
+    {
+      "id": "a",
+      "col": 0,
+      "row": 0,
+      "title": "Lent",
+      "icon": "clock",
+      "height": 160
+    },
+    {
+      "id": "b",
+      "col": 1,
+      "row": 0,
+      "title": "Payant",
+      "icon": "wallet",
+      "height": 160
+    },
+    {
+      "id": "c",
+      "col": 2,
+      "row": 0,
+      "title": "Externe",
+      "icon": "cloud",
+      "height": 160
+    },
+    {
+      "id": "d",
+      "col": 3,
+      "row": 0,
+      "title": "Variable",
+      "icon": "shuffle",
+      "height": 160
+    },
+    {
+      "id": "e",
+      "col": 4,
+      "row": 0,
+      "title": "Attaquable",
+      "icon": "shield-alert",
+      "height": 160
+    }
+  ],
+  "edges": []
+}
