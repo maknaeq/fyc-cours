@@ -90,6 +90,8 @@ Vous voulez tester chaque _pull request_. Mais un appel au vrai modèle coûte d
 | Clé d'API | Aucune | Un secret du dépôt |
 | Échec | Bloque la fusion | Se lit et s'analyse |
 
+![CI à deux étages : l'étage 1 bloque la fusion, l'étage 2 se lit à part](assets/ci-deux-etages.png){width=100%}
+
 L'étage 2 ne bloque pas chaque fusion, mais il doit tourner. Lancez-le avant tout changement de modèle ou de prompt.
 
 ### 2.2 Le workflow GitHub Actions
@@ -114,6 +116,8 @@ jobs:
 ```
 
 Les tests de NoteFlow remplacent le modèle par des doublures : ce workflow n'a besoin ni de clé ni d'Ollama.
+
+À lui seul, un workflow en échec n'empêche pas la fusion. Il faut déclarer le job `tests` comme vérification obligatoire dans la protection de la branche principale.
 
 Étage 2, dans `.github/workflows/eval.yml` :
 
