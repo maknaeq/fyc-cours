@@ -12,7 +12,7 @@
   - Instrumenter l'agent : une trace par requête, le coût par requête, le modèle et la version de prompt dans chaque trace (O5)
 - Vidéos : correction du TP S3.4 en 3 parties de 5 à 7 min
 - Exercices : rejeu d'un appel idempotent (S3.1), diagnostic sur traces (S3.3), QCM du chapitre
-- Auteurs : Erwin Gossin (S3.1, S3.3), Timothé Geoffroy (S3.2), Kaan Topkaya (S3.4)
+- Auteurs : Kaan Topkaya (S3.1, S3.3, S3.4), Timothé Geoffroy (S3.2)
 
 ## Ressources
 

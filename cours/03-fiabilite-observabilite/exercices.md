@@ -92,4 +92,76 @@ s'agit d'un essai et le limite à une tentative. Le code du TP ne le fait pas : 
 accepte 2 appels de plus toutes les 30 s pour garder deux décorateurs
 indépendants.
 
-<!-- Exercice 3 (S3.3, diagnostic sur traces) : FYC-135. -->
+## Exercice 3 : Pourquoi cette requête coûte-t-elle plus cher ?
+
+**Objectif :** expliquer le coût et la durée d'une requête à partir de ses traces (S3.3).
+**Durée :** 10 min
+
+### Énoncé
+
+Trois requêtes réelles à l'agent de NoteFlow, avec `llama3.2:3b` en local sur
+une machine sans carte graphique. Les identifiants sont abrégés. Dans la
+requête C, l'IA en ligne a été rendue injoignable.
+
+**A.** « Qu'a-t-on décidé pour la base de données ? »
+
+```text
+8181  llm.appel    local     ok     entrée 776    sortie 50    28 507 ms
+8181  outil.appel  chercher_notes                                   6 ms
+8181  llm.appel    local     ok     entrée 1 093  sortie 100   29 694 ms
+```
+
+**B.** « Fais un point complet : décisions, tâches ouvertes, incidents et
+spécifications du projet Produit. »
+
+```text
+21d8  llm.appel    local     ok     entrée 788    sortie 33     5 687 ms
+21d8  outil.appel  chercher_notes                                   3 ms
+21d8  llm.appel    local     ok     entrée 1 099  sortie 383   63 667 ms
+```
+
+**C.** « Pourquoi l'export PDF est-il reporté ? »
+
+```text
+10e2  llm.appel    en-ligne  echec                                  3 ms
+10e2  llm.appel    en-ligne  echec                                  2 ms
+10e2  llm.appel    en-ligne  echec                                  1 ms
+10e2  llm.appel    local     ok     entrée 774    sortie 24     3 492 ms
+10e2  outil.appel  chercher_notes                                   4 ms
+10e2  llm.appel    en-ligne  echec                                  1 ms
+10e2  llm.appel    en-ligne  echec                                  2 ms
+10e2  llm.appel    en-ligne  echec                                  3 ms
+10e2  llm.appel    local     ok     entrée 957    sortie 69    21 833 ms
+```
+
+Le modèle local ne coûte rien par appel. Calculez ce que ces requêtes auraient
+coûté chez un fournisseur en ligne à 0,15 $ par million de tokens en entrée et
+0,60 $ en sortie, pour les mêmes nombres de tokens.
+
+1. Quel est le coût de chaque requête ?
+2. De combien B est-elle plus chère que A, et pourquoi ?
+3. C est la moins chère. Qu'est-ce qui doit pourtant vous alerter ?
+4. Avec un délai HTTP de 60 s (S3.1), qu'arrive-t-il à B ?
+
+### Indices
+
+1. Comparez l'entrée et la sortie de A et de B séparément.
+2. Comptez les lignes en échec de C.
+
+### Corrigé
+
+1. A : 1 869 tokens en entrée et 150 en sortie, soit 0,00037 $. B : 1 887 et
+   416, soit 0,00053 $. C : 1 731 et 93, soit 0,00032 $.
+2. B coûte 44 % de plus. Les entrées sont presque égales. La sortie passe de
+   150 à 416 tokens, et un token de sortie coûte quatre fois plus : la demande
+   « un point complet » fait écrire une réponse longue.
+3. Six essais en échec pour une seule question : l'IA en ligne ne répond plus et
+   seul le repli permet de répondre. Ici les échecs sont immédiats. Avec des
+   timeouts, chaque essai attendrait le délai complet, et le fournisseur
+   pourrait facturer des appels dont vous n'avez pas reçu la réponse.
+4. Son second appel dure 63,7 s : il est coupé à 60 s, puis réessayé. Il faut
+   raccourcir la réponse demandée ou allonger les délais, dans l'ordre vu en
+   S3.1.
+
+Ces montants sont petits. Multipliez par le nombre de requêtes du mois avec la
+[grille de coût](s3-3/grille-cout-mensuel.md).
