@@ -639,3 +639,39 @@ relier chaque point de rupture à une famille de solutions.
   hypothèses ne tient.
 - Chaque caractéristique a sa réponse dans la suite du cours (tableau de la
   section 2.2). Prochaine étape : l'exercice 1, puis le TP S1.3.
+
+## 3. IA en ligne ou IA en local
+
+Votre équipe veut faire résumer des notes qui parlent de ses clients. L'une
+propose l'API d'un fournisseur, l'autre un modèle sur ses propres machines.
+Laquelle choisir ?
+
+Une IA **en ligne** tourne chez un fournisseur : on l'appelle par HTTP et on
+paie à l'usage. Une IA **en local** tourne sur votre machine ou votre serveur,
+par exemple avec Ollama, qui ne reçoit alors ni vos prompts ni vos données
+([Ollama, FAQ](https://docs.ollama.com/faq)). Ses modèles hébergés en ligne sont
+un autre cas.
+
+| Critère | En ligne | En local |
+|---|---|---|
+| Coût | À l'usage, selon les tokens | Machine, électricité, maintenance |
+| Données | Sortent vers le fournisseur | Restent sur votre infrastructure |
+| Qualité | Accès à de grands modèles | Limitée par la mémoire et le processeur disponibles |
+| Vitesse | Dépend du réseau et de la charge du fournisseur | Dépend de votre matériel, lente sans carte graphique |
+| Mise en route | Un compte et une clé | Un logiciel et un modèle à télécharger (2 Go pour `llama3.2:3b`) |
+| Pannes | Celles du fournisseur et du réseau | Les vôtres |
+
+Il n'y a pas de gagnant général. On part de la contrainte la plus forte : des
+données qui ne doivent pas sortir orientent vers le local, une exigence de
+qualité sans matériel adapté vers le service en ligne. Dans les deux cas, on
+mesure sur ses propres exemples avant de décider.
+
+Le port de la section 1.3 évite que ce choix soit définitif : on change
+`LLM_PROVIDER`, pas le code métier. Pour installer le modèle local, suivez le
+[guide d'installation](../00-presentation/installation.md).
+
+**Mini-exercice (2 min).** Des comptes-rendus médicaux, aucun droit de les
+transmettre à un tiers : que choisissez-vous, et que vérifiez-vous ensuite ?
+
+> **Réponse :** le local. On vérifie ensuite que la qualité et la durée des
+> réponses suffisent sur des exemples représentatifs.
