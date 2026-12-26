@@ -1,0 +1,20 @@
+name: eval
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1' # le lundi, 05 h 17 UTC
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    env:
+      LLM_PROVIDER: http
+      LLM_HTTP_API_KEY: ${{ secrets.LLM_HTTP_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+      - run: composer install --no-interaction
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php vendor/bin/phpunit tests/Eval
