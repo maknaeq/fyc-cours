@@ -374,6 +374,8 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 
 ## Frameworks et SDK
 
+- Laravel (2026), _Deployment_, documentation Laravel 13.x,
+  https://laravel.com/docs/13.x/deployment, consulté le 26 décembre 2026. [S5.2]
 - VMware / Broadcom (2026), _Spring AI Reference Documentation_, version 2.1.0
   (publiée le 20 novembre 2026), https://docs.spring.io/spring-ai/reference/,
   consulté le 24 novembre 2026 (pages _Tool Calling_ et _Tool Call Confirmation_
@@ -458,6 +460,9 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 
 ## Fournisseurs de modèles
 
+- Mistral AI (2026), _Models_ (tableau des modèles dépréciés et retirés),
+  Mistral AI Documentation, https://docs.mistral.ai/getting-started/models/,
+  consulté le 26 décembre 2026. [S5.1]
 - Mistral AI (2026), _Models Overview_ et _Mistral Small 4_, Mistral AI
   Documentation, https://docs.mistral.ai/models et
   https://docs.mistral.ai/models/mistral-small-4-0-26-03, consulté le
@@ -533,6 +538,12 @@ Les versions sont à revérifier avant chaque dépôt sur Teams.
 
 ## Outils
 
+- GitHub (2026), _Events that trigger workflows_, GitHub Actions Docs,
+  https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows,
+  consulté le 26 décembre 2026. [S5.2]
+- GitHub (2026), _Secure use reference_, GitHub Actions Docs,
+  https://docs.github.com/en/actions/reference/security/secure-use, consulté le
+  26 décembre 2026. [S5.2]
 - Ollama (2026), _Ollama Documentation_, version 0.40.18 (publiée le
   24 novembre 2026), https://docs.ollama.com/, consulté le 24 novembre 2026.
   [00.3, S1.3]

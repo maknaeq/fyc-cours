@@ -15,6 +15,10 @@
 
 ## Ressources
 
-<!-- À remplir : une ligne par notion extérieure manipulée dans le chapitre (tableau Notion / Ressource officielle / À consulter si…, format dans charte/guide-de-style.md). -->
+| Notion | Ressource officielle | À consulter si… |
+|--------|----------------------|-----------------|
+| Workflow GitHub Actions | [Quickstart, GitHub Actions](https://docs.github.com/en/actions/get-started/quickstart) | vous n'avez jamais écrit de workflow |
+| File et worker Laravel | [Queues, Laravel 13.x](https://laravel.com/docs/13.x/queues) | vous n'avez jamais lancé `queue:work` |
+| Déploiement Laravel | [Deployment, Laravel 13.x](https://laravel.com/docs/13.x/deployment) | vous n'avez jamais déployé une application Laravel |
 
 <!-- Suivi interne, non exporté : FYC-9 (chapitre), séquences FYC-114 (S5.1), FYC-115 (S5.2), FYC-116 (S5.3) -->
