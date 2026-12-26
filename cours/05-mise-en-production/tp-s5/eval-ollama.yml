@@ -1,0 +1,23 @@
+name: eval-ollama
+on:
+  workflow_dispatch:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LLM_PROVIDER: ollama
+      LLM_OLLAMA_HOST: http://127.0.0.1:11434
+      LLM_OLLAMA_MODEL: llama3.2:1b
+      EVAL_K: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+      - run: composer install --no-interaction
+      - run: cp .env.example .env && php artisan key:generate
+      - run: curl -fsSL https://ollama.com/install.sh | sh
+      - run: ollama pull llama3.2:1b
+      - run: php vendor/bin/phpunit tests/Eval

@@ -149,6 +149,9 @@ Deux pièges ([GitHub Docs](https://docs.github.com/en/actions/reference/workflo
 - `schedule` ne tourne que sur la branche par défaut. Il peut être retardé, voire abandonné, en cas de forte charge : évitez le début d'heure.
 - Une _pull request_ venant d'un _fork_ ne reçoit pas les secrets. L'étage 1 doit donc fonctionner sans.
 
+Les fichiers complets, avec le `docker compose` de déploiement, sont dans
+[`tp-s5`](tp-s5/README.md).
+
 ### 2.3 Déployer le worker de file
 
 L'agent peut tourner dans un job (`RunNoteAgent`, chapitre 03). Un worker est un processus qui reste en mémoire : après un déploiement, il exécute encore l'ancien code tant qu'on ne l'a pas redémarré ([Laravel, Queues](https://laravel.com/docs/13.x/queues)).
