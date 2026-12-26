@@ -68,7 +68,7 @@ final class TracedLlm implements ToolCallingPort
 
 `cout()` multiplie les tokens par les prix de `config('ia.prix.<fournisseur>')`, en dollars par million de tokens.
 
-Dans le dépôt du TP, `AssistantTurn` ne contient ni les tokens ni le modèle servi. L'adaptateur doit les lire dans la réponse du fournisseur (`model` et `usage`, présents chez Mistral et chez Ollama) et les ajouter à `AssistantTurn`. Les outils se journalisent dans la boucle de l'agent, autour de `$tool->run()`, avec le nom et la durée, sans les arguments ni le résultat.
+Les tokens et le modèle servi viennent de la réponse du fournisseur. L'adaptateur les lit et les range dans `AssistantTurn` ; le TP S3.4 fournit cette partie. Les outils se journalisent dans la boucle de l'agent, autour de `$tool->run()`, avec le nom et la durée, sans les arguments ni le résultat.
 
 Exemple sur deux requêtes. Dans `r1`, trois tours de boucle réussissent. Dans `r2`, l'IA en ligne répond 503 deux fois, puis l'IA locale répond. Les six lignes, regroupées par `request_id` :
 
