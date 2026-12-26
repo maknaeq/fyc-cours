@@ -69,6 +69,9 @@ docker exec fyc-pgvector psql -U noteflow -d noteflow -c "SELECT count(*) FROM n
 Pour un fichier de requêtes, copiez-le dans le conteneur avec `docker cp` puis
 lancez `psql -f`, comme à l'étape 1.
 
+**Résultat attendu** : la question entière renvoie `0`. La requête « OU » renvoie
+cinq notes, dans l'ordre 8, 24, 1, 22, 3.
+
 ## Étape 3 : indexer les notes (8 min)
 
 1. Créez la table `note_embeddings` (section 3.3 du support).
@@ -87,6 +90,14 @@ lancez `psql -f`, comme à l'étape 1.
 3. Envoyez `embeddings.sql` à la base, comme à l'étape 1. Vérifiez :
    `SELECT count(*), min(vector_dims(embedding)) FROM note_embeddings` renvoie
    26 et 768.
+
+**Résultat attendu** :
+
+```text
+ count | min
+-------+-----
+    26 | 768
+```
 
 Coincé ? Remplacez `indexer-squelette.php` par `indexer-corrige.php`.
 
@@ -107,10 +118,27 @@ docker exec fyc-pgvector psql -U noteflow -d noteflow -v q="$q" -f /tmp/ma-reque
 Avec les droits (section 3.4), ajoutez `-v utilisateur=bruno`, puis `alice` :
 Alice ne doit voir aucune note d'Infra.
 
+**Résultat attendu** : pour la question sur la base de données, les notes 8, 24,
+7, 12, 11, la première avec une similarité proche de 0,51. Avec les droits, Bruno
+voit la note 24 (Infra) en tête de sa question sur les données de production,
+Alice ne la voit pas.
+
 ## Étape 5 : mesurer (exercice 3)
 
 La suite est dans `exercices.md`, exercice 3 : `php questions.php`, puis
 `mesure-squelette.sql`.
+
+**Résultat attendu** : `php questions.php` affiche
+`6 questions écrites dans questions.sql`. Une fois `mesure-squelette.sql`
+complété :
+
+| Recherche | Recall@5 des questions 1 à 5 | Moyenne |
+|---|---|---|
+| Plein texte | 1,00 ; 0,50 ; 0,50 ; 1,00 ; 0,50 | 0,70 |
+| Vectorielle | 1,00 ; 1,00 ; 1,00 ; 1,00 ; 0,00 | 0,80 |
+
+Si le tableau affiche `{}` et `0.00`, la requête n'est pas encore écrite. Essayez
+avant de lire ces valeurs en détail dans le corrigé de l'exercice 3.
 
 ## En cas de problème
 

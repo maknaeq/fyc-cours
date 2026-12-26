@@ -627,6 +627,9 @@ manipulées en TP, ni évaluées.
 - Une erreur que le modèle peut corriger lui est renvoyée. Une écriture arrête
   la boucle jusqu'à ce que l'utilisateur confirme l'action exacte.
 
+**Résultat attendu du TP** : 26 notes vectorisées en 768 dimensions, puis un
+recall@5 moyen de 0,70 en plein texte et de 0,80 en vectoriel.
+
 **Avant de continuer (5 min).** Dessinez la boucle de l'agent NoteFlow sur une
 feuille, avec un tour, ses deux issues possibles (demande d'outil ou texte) et
 les quatre sorties de `StopReason`. Ce dessin vous servira à l'étape 5 du TP
