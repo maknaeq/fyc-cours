@@ -29,7 +29,7 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 | 01 | Le timeout réel d'un appel d'IA dans un contrôleur | S1.2 | FYC-47 | Quentin | 30/11 | 3 min |  |
 | 01 | Un port, deux fournisseurs, une ligne de config | S1.3 | FYC-48 | Kaan | 30/11 | 5 min |  |
 | 02 | La boucle d'agent dessinée pas à pas (sujet complexe n° 1) | S2.2 | FYC-119 | Timothé | 30/11 | 6 min |  |
-| 02 | pgvector et la mesure du recall | S2.3 | FYC-120 | Erwin | 30/11 | 6 min |  |
+| 02 | pgvector et la mesure du recall | S2.3 | FYC-120 | Erwin | 30/11 | 6 min | 3 min 20 |
 | 03 | Correction du TP, partie 1 (instrumentation) | S3.4 | FYC-72 | Kaan | 30/12 | 6 min |  |
 | 03 | Correction du TP, partie 2 (panne simulée) | S3.4 | FYC-121 | Kaan | 30/12 | 6 min |  |
 | 03 | Correction du TP, partie 3 (cas de référence) | S3.4 | FYC-122 | Kaan | 30/12 | 6 min |  |

@@ -1,0 +1,286 @@
+1
+00:00:00,598 --> 00:00:03,438
+Ici, dans la base de NoteFlow,
+j'ai trois questions.
+
+2
+00:00:03,691 --> 00:00:06,611
+Pour chacune, j'ai écrit la liste
+des notes qui y répondent.
+
+3
+00:00:06,728 --> 00:00:09,808
+Je l'ai fait en lisant les notes,
+avant de lancer la moindre recherche.
+
+4
+00:00:10,099 --> 00:00:12,779
+Après, on juge ce qu'on
+voit pour se donner raison.
+
+5
+00:00:13,148 --> 00:00:14,788
+Alors, regardons la dernière,
+
+6
+00:00:14,848 --> 00:00:17,508
+celle qui demande si on peut lire
+une note sans avoir de compte.
+
+7
+00:00:17,790 --> 00:00:21,080
+Deux notes y répondent,
+la spécification du partage, la 13,
+
+8
+00:00:21,400 --> 00:00:24,490
+et la définition du lien de partage
+dans le glossaire, la 25.
+
+9
+00:00:25,351 --> 00:00:28,881
+On a deux recherches,
+celle par les mots et celle par le sens.
+
+10
+00:00:29,217 --> 00:00:31,757
+Laquelle retrouve les deux
+notes dans ses cinq premières ?
+
+11
+00:00:31,926 --> 00:00:33,835
+Mettez la vidéo en pause et pariez.
+
+12
+00:00:42,242 --> 00:00:46,182
+Voilà. On lance la mesure sur les trois
+questions, d'abord avec les mots,
+
+13
+00:00:46,222 --> 00:00:47,422
+puis avec le sens.
+
+14
+00:00:47,750 --> 00:00:48,770
+Pour la question 9,
+
+15
+00:00:48,820 --> 00:00:51,920
+les mots renvoient la 13 et
+la 25 dans leurs cinq premières :
+
+16
+00:00:51,990 --> 00:00:53,590
+le recall@5 vaut 1.
+
+17
+00:00:53,894 --> 00:00:59,314
+Le sens renvoie la 13, mais pas la 25 :
+une note attendue sur deux, donc 0,5.
+
+18
+00:00:59,592 --> 00:01:02,742
+Si vous aviez parié sur le sens,
+c'est raté, et ce n'est pas grave :
+
+19
+00:01:02,782 --> 00:01:05,972
+il n'est pas meilleur à tous les coups,
+et c'est justement ce qu'on veut voir.
+
+20
+00:01:06,230 --> 00:01:07,460
+Regardez ses cinq notes.
+
+21
+00:01:07,657 --> 00:01:10,847
+À vue de nez, on aurait pu s'en contenter,
+puisque la bonne est en tête.
+
+22
+00:01:10,985 --> 00:01:13,705
+C'est la liste écrite d'avance
+qui montre qu'il en manque une.
+
+23
+00:01:14,429 --> 00:01:17,159
+Maintenant, regardons
+où se range cette note 25.
+
+24
+00:01:17,656 --> 00:01:20,616
+Elle est deuxième pour les mots,
+et septième pour le sens.
+
+25
+00:01:20,941 --> 00:01:22,651
+Elle est juste derrière la barre des cinq,
+
+26
+00:01:22,761 --> 00:01:24,861
+et le recall@5 ne compte
+pas ce qui est derrière.
+
+27
+00:01:25,364 --> 00:01:27,294
+La question 8 demande comment éviter les
+
+28
+00:01:27,334 --> 00:01:29,224
+doublons quand le client renvoie une note.
+
+29
+00:01:29,501 --> 00:01:32,301
+Les deux recherches trouvent
+la 19 et ratent la 17,
+
+30
+00:01:32,341 --> 00:01:33,761
+le brouillon du mode hors ligne.
+
+31
+00:01:34,031 --> 00:01:35,751
+Pour le sens, elle est sixième.
+
+32
+00:01:35,871 --> 00:01:37,631
+Pour les mots, elle est dix-septième.
+
+33
+00:01:37,822 --> 00:01:41,522
+Et pour la question 7, sur l'export PDF,
+les deux recherches réussissent.
+
+34
+00:01:42,232 --> 00:01:47,412
+Au total, les mots
+font 0,83 et le sens 0,67.
+
+35
+00:01:47,799 --> 00:01:49,939
+Sur ces trois questions, les mots gagnent.
+
+36
+00:01:50,072 --> 00:01:51,432
+Mais regardez ce que ça pèse :
+
+37
+00:01:51,527 --> 00:01:55,407
+une seule note de plus ou de moins
+déplace la moyenne de 0,17.
+
+38
+00:01:55,747 --> 00:01:58,227
+Trois questions suffisent pour
+voir qu'une recherche a un trou,
+
+39
+00:01:58,315 --> 00:01:59,855
+pas pour dire laquelle est la meilleure.
+
+40
+00:01:59,905 --> 00:02:01,908
+D'accord ? Et ces chiffres sont à moi.
+
+41
+00:02:02,074 --> 00:02:05,886
+Au TP, vous mesurerez sur cinq autres
+questions, et vous aurez les vôtres.
+
+42
+00:02:06,616 --> 00:02:08,836
+Il reste une dernière chose, l'index.
+
+43
+00:02:09,123 --> 00:02:11,793
+On entend souvent qu'il faut
+en mettre un pour que ce soit rapide.
+
+44
+00:02:12,124 --> 00:02:13,334
+Voyons ce que ça change ici.
+
+45
+00:02:13,713 --> 00:02:16,963
+Je crée un index HNSW sur les vecteurs.
+
+46
+00:02:17,919 --> 00:02:20,469
+Et je demande à PostgreSQL
+comment il va chercher.
+
+47
+00:02:20,831 --> 00:02:24,311
+Il lit les vingt-six lignes
+une par une, c'est le Seq Scan,
+
+48
+00:02:24,621 --> 00:02:25,861
+et il ignore l'index.
+
+49
+00:02:25,993 --> 00:02:29,533
+Il estime que c'est moins cher que de
+passer par l'index, pour si peu de notes.
+
+50
+00:02:30,289 --> 00:02:34,329
+Alors je lui interdis la lecture ligne
+à ligne, et là, il prend l'index.
+
+51
+00:02:35,566 --> 00:02:41,566
+Je relance la recherche pour la question
+9 : la 13, la 14, la 7, la 17 et la 16.
+
+52
+00:02:41,886 --> 00:02:44,786
+Ce sont exactement les mêmes
+cinq notes que sans index.
+
+53
+00:02:45,161 --> 00:02:49,421
+Ici, l'index ne change pas le résultat,
+et PostgreSQL n'en voulait même pas.
+
+54
+00:02:50,233 --> 00:02:54,483
+Avec beaucoup plus de notes, c'est autre
+chose : l'index accélère la recherche,
+
+55
+00:02:54,533 --> 00:02:58,253
+mais il la rend approximative, et vous
+pouvez perdre une bonne note au passage.
+
+56
+00:02:58,618 --> 00:02:59,988
+Donc la règle ne change pas.
+
+57
+00:03:00,136 --> 00:03:01,376
+On mesure d'abord.
+
+58
+00:03:01,652 --> 00:03:05,212
+Puis on remesure chaque fois qu'on
+touche à la recherche : un index,
+
+59
+00:03:05,252 --> 00:03:08,212
+un autre modèle d'embeddings,
+un autre découpage des notes.
+
+60
+00:03:08,940 --> 00:03:10,100
+Voilà pour la mesure.
+
+61
+00:03:10,330 --> 00:03:15,230
+Maintenant, à vous : ouvrez le dossier
+tp-s2-3, écrivez l'indexation des notes,
+
+62
+00:03:15,270 --> 00:03:18,960
+puis faites l'exercice 3, qui reprend
+ce calcul sur cinq autres questions.
