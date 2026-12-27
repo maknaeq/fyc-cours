@@ -156,6 +156,9 @@ def main() -> int:
             en_tete(f"Ressources (chapitre {n_chap})", sous_titre) + res + "\n", encoding="utf-8")
         noms.append(nom)
 
+    # build.sh lit cette liste ligne par ligne : sous Windows, Python écrirait
+    # des fins de ligne CRLF, et le \r resterait collé au nom du fichier.
+    sys.stdout.reconfigure(newline="\n")
     print("\n".join(noms))
     return 0
 
