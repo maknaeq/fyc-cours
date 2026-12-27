@@ -20,7 +20,7 @@ function lireNotes(string $dossier): array
     sort($fichiers);
 
     return array_map(function (string $fichier): array {
-        if (! preg_match('/\A---\n(.*?)\n---\n(.*)\z/s', (string) file_get_contents($fichier), $parties)) {
+        if (! preg_match('/\A---\n(.*?)\n---\n(.*)\z/s', str_replace("\r\n", "\n", (string) file_get_contents($fichier)), $parties)) {
             fwrite(STDERR, "En-tête manquant dans {$fichier}\n");
             exit(1);
         }

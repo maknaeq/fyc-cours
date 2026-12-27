@@ -24,7 +24,7 @@ function lireNotes(string $dossier): array
     sort($fichiers);
 
     return array_map(function (string $fichier): array {
-        preg_match('/\A---\ntitre: (.*?)\n.*?\n---\n(.*)\z/s', (string) file_get_contents($fichier), $parties);
+        preg_match('/\A---\ntitre: (.*?)\n.*?\n---\n(.*)\z/s', str_replace("\r\n", "\n", (string) file_get_contents($fichier)), $parties);
 
         return ['id' => (int) basename($fichier), 'titre' => $parties[1], 'contenu' => trim($parties[2])];
     }, $fichiers);

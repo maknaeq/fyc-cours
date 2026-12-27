@@ -27,6 +27,9 @@ services:
   worker:
     <<: *app
     command: sh -c "php artisan optimize && php artisan queue:work --max-time=3600"
+    # L'image FrankenPHP vérifie la santé du serveur web, que le worker ne lance pas.
+    healthcheck:
+      disable: true
     depends_on:
       migrate:
         condition: service_completed_successfully
