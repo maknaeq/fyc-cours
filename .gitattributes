@@ -1,0 +1,3 @@
+# Fins de ligne LF partout, y compris sous Windows : les scripts des TP
+# lisent les notes ligne par ligne.
+* text=auto eol=lf

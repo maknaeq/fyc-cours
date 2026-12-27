@@ -200,10 +200,12 @@ if ($dockerOk -and $ollamaOk) {
     $port = ([uri]$OllamaUrl).Port
     Write-Host "        (conteneur de test : la premiere fois, Docker telecharge l'image curlimages/curl)"
     $r = Invoke-Native "docker" @("run", "--rm", "curlimages/curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "15", "http://host.docker.internal:$port/api/tags")
-    if ($r.Code -eq 0 -and $r.Out -eq "200") {
+    # Au premier lancement, la sortie contient aussi les messages de telechargement de l'image :
+    # on cherche donc le code 200 seul sur sa ligne, et on affiche la derniere ligne en cas d'echec.
+    if ($r.Code -eq 0 -and $r.Out -match '(?m)^\s*200\s*$') {
         Write-Result "OK" "Un conteneur joint Ollama (host.docker.internal:$port)."
     } else {
-        Write-Result "ECHEC" ("Un conteneur ne joint pas Ollama (reponse : {0})." -f (FirstLine $r.Out)) "Relancez Ollama, puis Docker Desktop (guide, etape 5, controle 3)."
+        Write-Result "ECHEC" ("Un conteneur ne joint pas Ollama (reponse : {0})." -f ($r.Out -split "`r?`n")[-1]) "Relancez Ollama, puis Docker Desktop (guide, etape 5, controle 3)."
     }
 } else {
     Write-Result "AVERT" "Ollama vu depuis un conteneur : controle ignore (il faut Docker et Ollama qui repondent)."
