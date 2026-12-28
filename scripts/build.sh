@@ -43,12 +43,12 @@ COURSE_TITLE="$(sed -n 's/^title: *"\(.*\)"$/\1/p' "$ROOT/livrables/scenarisatio
 # Ordre d'export et de comptage d'un chapitre : les fichiers connus dans
 # l'ordre de lecture de l'apprenant, puis tout autre .md du dossier (ordre
 # alphabétique). Les sous-dossiers (videos/, assets/) sont ignorés.
-CHAPTER_ORDER=(accueil.md README.md consigne-positionnement.md installation.md cours.md fil-rouge.md exercices.md cas-pratique.md qcm.md test-final.md)
+CHAPTER_ORDER=(accueil.md README.md consigne-positionnement.md installation.md cours.md fil-rouge.md exercices.md cas-pratique.md qcm.md)
 
 # Questionnaires exportés à part, hors du docx du chapitre, en deux versions :
 # vierge et corrigé. Paires « fichier source:nom de sortie » (préfixé par NN) ;
 # pas de tableau associatif, bash 3.2 sur macOS.
-QUESTIONNAIRES=(positionnement.md:test-positionnement)
+QUESTIONNAIRES=(positionnement.md:test-positionnement test-final.md:test-final)
 
 # Fichiers gardés dans le dépôt mais retirés du docx de leur chapitre, en
 # chemin « dossier du chapitre/fichier ». Les QCM des chapitres 01 et 02 sont
