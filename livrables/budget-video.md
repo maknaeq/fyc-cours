@@ -23,13 +23,13 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 | Ch. | Vidéo | Séq. | Issue | Qui tourne | Échéance | Durée cible | Durée réelle |
 |-----|-------|------|-------|------------|----------|-------------|--------------|
 | 00 | Présentation du cours, de l'équipe et des pré-requis | 00.1 | FYC-30 | Quentin | fait (12/09) | 3 min | à relever sur le fichier monté |
-| 00 | Résumé rapide du chapitre 00 (retour mentor S3) | 00 | FYC-129 | Quentin | 23/12 | 3 min |  |
-| 01 | Où placer un appel à une IA dans une appli en couches | S1.1 | FYC-45 | Quentin | 30/11 | 6 min |  |
-| 01 | Lecture guidée des deux dépôts Laravel et Spring Boot | S1.1 | FYC-46 | Quentin | 30/11 | 5 min |  |
-| 01 | Le timeout réel d'un appel d'IA dans un contrôleur | S1.2 | FYC-47 | Quentin | 30/11 | 3 min |  |
-| 01 | Un port, deux fournisseurs, une ligne de config | S1.3 | FYC-48 | Kaan | 30/11 | 5 min |  |
+| 00 | Résumé rapide du chapitre 00 (retour mentor S3) | 00 | FYC-129 | Quentin | fait (26/12) | 3 min | 3 min 19 |
+| 01 | Où placer un appel à une IA dans une appli en couches | S1.1 | FYC-45 | Quentin | 30/12 | 6 min |  |
+| 01 | Lecture guidée des deux dépôts Laravel et Spring Boot | S1.1 | FYC-46 | Quentin | fait (27/12) | 5 min | 2 min 22 |
+| 01 | Le timeout réel d'un appel d'IA dans un contrôleur | S1.2 | FYC-47 | Quentin | 30/12 | 3 min |  |
+| 01 | Un port, deux fournisseurs, une ligne de config | S1.3 | FYC-48 | Kaan | 30/12 | 5 min |  |
 | 02 | La boucle d'agent dessinée pas à pas (sujet complexe n° 1) | S2.2 | FYC-119 | Timothé | 30/11 | 6 min |  |
-| 02 | pgvector et la mesure du recall | S2.3 | FYC-120 | Erwin | 30/11 | 6 min | 3 min 20 |
+| 02 | pgvector et la mesure du recall | S2.3 | FYC-120 | Erwin | 30/12 | 6 min | 3 min 20 |
 | 03 | Correction du TP, partie 1 (instrumentation) | S3.4 | FYC-72 | Kaan | 30/12 | 6 min |  |
 | 03 | Correction du TP, partie 2 (panne simulée) | S3.4 | FYC-121 | Kaan | 30/12 | 6 min |  |
 | 03 | Correction du TP, partie 3 (cas de référence) | S3.4 | FYC-122 | Kaan | 30/12 | 6 min |  |
@@ -40,9 +40,8 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 | 05 | Conclusion « pour aller plus loin » | S5.3 | FYC-85 | Quentin | 30/12 | 8 min |  |
 | | **Total** | | | | | **89 min** | |
 
-Les échéances sont celles de Linear au 26/11/2026 : les vidéos des
-chapitres 01 et 02 sont attendues pour la séance 3 (02/12/2026), les autres
-pour le dépôt de janvier. Quentin écrit les scripts (`/script-video`) et monte
+Les échéances sont celles de Linear au 28/12/2026 : toutes les vidéos
+restantes sont attendues pour le mercredi 30/12/2026. Quentin écrit les scripts (`/script-video`) et monte
 toutes les vidéos ; chaque membre tourne celles de ses séquences.
 
 # Règles de suivi
