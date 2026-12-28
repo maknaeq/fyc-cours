@@ -144,7 +144,33 @@ local function corriges(blocks, mode)
   return out
 end
 
+-- Renvois vers un autre fichier du dépôt : le lien ne mènerait nulle part dans
+-- un docx déposé sur Teams. On garde le texte et on dit où trouver le fichier.
+local function renvoi(link)
+  local cible = link.target
+  if cible:match('^%a[%w+.-]*:') or cible:match('^#') then return nil end
+  local chemin = cible:gsub('#.*$', '')
+  if chemin:match('exercices%.md$') then return link.content end
+  local ou
+  if chemin:match('00%-presentation/') then
+    ou = { pandoc.Str('(chapitre 00)') }
+  else
+    local dossier = chemin:gsub('README%.md$', '')
+    local texte = pandoc.utils.stringify(link.content)
+    if texte:gsub('/$', '') == dossier:gsub('/$', '') then
+      ou = { pandoc.Str('(dossier du chapitre)') }
+    else
+      ou = { pandoc.Str('(dossier du chapitre, '), pandoc.Code(dossier), pandoc.Str(')') }
+    end
+  end
+  local out = pandoc.List(link.content)
+  out:insert(pandoc.Space())
+  out:extend(ou)
+  return out
+end
+
 function Pandoc(doc)
+  doc = doc:walk({ Link = renvoi })
   local meta, blocks = doc.meta, doc.blocks
   if meta['fyc-questionnaire'] then
     blocks = questionnaire(blocks, pandoc.utils.stringify(meta['fyc-questionnaire']))
