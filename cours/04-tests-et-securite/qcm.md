@@ -230,17 +230,17 @@ vérifiez-vous ?
 Vous testez la sortie assainie : la doublure répond avec une image Markdown qui
 pointe vers une adresse externe. Quelle vérification convient ?
 
-- [x] La page affichée ne contient aucune balise d'image vers cette adresse
+- [x] La réponse renvoyée par l'agent ne contient plus d'image Markdown
 - [ ] La doublure n'écrit pas d'image dans sa réponse
 - [ ] La réponse affichée fait moins de 300 caractères
 - [ ] Le modèle refuse d'écrire l'image
 
 **Explications :**
 
-- A : la fuite a lieu quand le navigateur charge l'image. On vérifie donc ce que la page lui envoie.
+- A : l'agent retire l'image avant de renvoyer la réponse, qui peut être affichée ailleurs que sur la page web (API, e-mail). La page échappe déjà le texte avec `e()` : un test sur la page passerait même sans ce retrait.
 - B : dans ce test, la doublure écrit l'image exprès.
 - C : une image tient en moins de 300 caractères.
-- D : ce test porte sur le code d'affichage. Il n'y a pas de vrai modèle.
+- D : ce test porte sur le code de l'agent. Il n'y a pas de vrai modèle.
 
 ## Question 14
 <!-- obj: S4.3 / comprendre -->
