@@ -35,8 +35,8 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 | 03 | Correction du TP, partie 3 (cas de référence) | S3.4 | FYC-122 | Kaan | 30/12 | 6 min |  |
 | 04 | Injection indirecte en direct sur l'index (sujet complexe n° 2) | S4.2 | FYC-123 | Timothé | 30/12 | 6 min |  |
 | 04 | Tester les garde-fous | S4.3 | FYC-124 | Kaan | 30/12 | 6 min |  |
-| 05 | Correction du cas pratique, partie 1 | S5.3 | FYC-93 | Quentin | 30/12 | 7 min |  |
-| 05 | Correction du cas pratique, partie 2 | S5.3 | FYC-125 | Quentin | 30/12 | 7 min |  |
+| 05 | Correction du cas pratique, partie 1 | S5.3 | FYC-93 | Quentin | fait (28/12) | 7 min | 3 min 32 |
+| 05 | Correction du cas pratique, partie 2 | S5.3 | FYC-125 | Quentin | fait (28/12) | 7 min | 3 min 15 |
 | 05 | Conclusion « pour aller plus loin » | S5.3 | FYC-85 | Quentin | 30/12 | 8 min |  |
 | | **Total** | | | | | **89 min** | |
 
