@@ -27,14 +27,14 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 | 01 | Où placer un appel à une IA dans une appli en couches | S1.1 | FYC-45 | Quentin | 30/12 | 6 min |  |
 | 01 | Lecture guidée des deux dépôts Laravel et Spring Boot | S1.1 | FYC-46 | Quentin | fait (27/12) | 5 min | 2 min 22 |
 | 01 | Le timeout réel d'un appel d'IA dans un contrôleur | S1.2 | FYC-47 | Quentin | 30/12 | 3 min |  |
-| 01 | Un port, deux fournisseurs, une ligne de config | S1.3 | FYC-48 | Kaan | 30/12 | 5 min |  |
+| 01 | Un port, deux fournisseurs, une ligne de config | S1.3 | FYC-48 | Kaan | fait (28/12) | 5 min | 2 min 58 |
 | 02 | La boucle d'agent dessinée pas à pas (sujet complexe n° 1) | S2.2 | FYC-119 | Timothé | 30/11 | 6 min |  |
 | 02 | pgvector et la mesure du recall | S2.3 | FYC-120 | Erwin | 30/12 | 6 min | 3 min 20 |
-| 03 | Correction du TP, partie 1 (instrumentation) | S3.4 | FYC-72 | Kaan | 30/12 | 6 min |  |
-| 03 | Correction du TP, partie 2 (panne simulée) | S3.4 | FYC-121 | Kaan | 30/12 | 6 min |  |
-| 03 | Correction du TP, partie 3 (cas de référence) | S3.4 | FYC-122 | Kaan | 30/12 | 6 min |  |
+| 03 | Correction du TP, partie 1 (instrumentation) | S3.4 | FYC-72 | Kaan | fait (28/12) | 6 min | 1 min 52 |
+| 03 | Correction du TP, partie 2 (panne simulée) | S3.4 | FYC-121 | Kaan | fait (28/12) | 6 min | 1 min 46 |
+| 03 | Correction du TP, partie 3 (cas de référence) | S3.4 | FYC-122 | Kaan | fait (28/12) | 6 min | 1 min 39 |
 | 04 | Injection indirecte en direct sur l'index (sujet complexe n° 2) | S4.2 | FYC-123 | Timothé | fait (28/12) | 6 min |  2 min 27 |
-| 04 | Tester les garde-fous | S4.3 | FYC-124 | Kaan | 30/12 | 6 min |  |
+| 04 | Tester les garde-fous | S4.3 | FYC-124 | Kaan | fait (28/12) | 6 min | 1 min 47 |
 | 05 | Correction du cas pratique, partie 1 | S5.3 | FYC-93 | Quentin | fait (28/12) | 7 min | 3 min 32 |
 | 05 | Correction du cas pratique, partie 2 | S5.3 | FYC-125 | Quentin | fait (28/12) | 7 min | 3 min 15 |
 | 05 | Conclusion « pour aller plus loin » | S5.3 | FYC-85 | Quentin | 30/12 | 8 min |  |
