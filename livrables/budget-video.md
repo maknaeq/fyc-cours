@@ -20,7 +20,8 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 
 # Liste des vidéos
 
-Ajout du 29/12 : 15 vidéos (FYC-139 à FYC-153, 47 min 30) pour atteindre le
+Ajout du 29/12 : 15 vidéos (FYC-139 à FYC-156, hors FYC-141, 144 et 151 retirées pour doublon,
+47 min 30) pour atteindre le
 quota et appuyer le texte. Les vidéos tournées sortant plus courtes que leur
 cible, les 89 minutes de la trame V2 ne seront pas atteintes sans elles : on
 suit le total des durées réelles, visé autour de 90 minutes.
@@ -45,19 +46,19 @@ suit le total des durées réelles, visé autour de 90 minutes.
 | 05 | Conclusion « pour aller plus loin » | S5.3 | FYC-85 | Quentin | 30/12 | 8 min |  |
 | 02 | NoteFlow, ce que vous allez construire dans les TP | S2.4 | FYC-139 | Timothé | 15/01 | 4 min |  |
 | 00 | Installer son environnement sans se planter (Docker, Ollama, pgvector) | 00.3 | FYC-140 | Erwin | 15/01 | 6 min |  |
-| 01 | Un lundi, 8 requêtes, et toute l'appli est bloquée | S1.2 | FYC-141 | Timothé | 15/01 | 2 min |  |
 | 02 | Retrouver la bonne note, comment marche la recherche par le sens | S2.3 | FYC-142 | Timothé | 15/01 | 3 min |  |
 | 02 | Workflow ou agent, qui décide de la suite ? | S2.2 | FYC-143 | Timothé | 15/01 | 2,5 min |  |
-| 03 | Le fournisseur d'IA tombe, que fait votre appli ? | S3.2 | FYC-144 | Erwin | 15/01 | 2,5 min |  |
 | 04 | Voler vos notes avec une simple image | S4.2 | FYC-145 | Timothé | 15/01 | 2 min |  |
 | 05 | Déployer sans casser l'agent, la CI à deux étages | S5.2 | FYC-146 | Erwin | 15/01 | 4 min |  |
 | 01 | Résumé : Où ranger l'IA dans son appli | résumé | FYC-147 | Erwin | 20/01 | 1,5 min |  |
 | 02 | Résumé : Un agent en trois briques, outils, boucle, recherche | résumé | FYC-148 | Timothé | 20/01 | 2,5 min |  |
 | 03 | Résumé : Une appli qui tient quand l'IA flanche | résumé | FYC-149 | Erwin | 20/01 | 2 min |  |
 | 04 | Résumé : Tester l'agent et limiter les dégâts | résumé | FYC-150 | Timothé | 20/01 | 2 min |  |
-| 05 | Résumé : Mettre NoteFlow en production | résumé | FYC-151 | Timothé | 20/01 | 2,5 min |  |
 | 02 | QCM sur les agents, les pièges expliqués | S2.4 | FYC-152 | Timothé | 20/01 | 4 min |  |
 | 05 | Test final, les 8 questions qui piègent | S5.3 | FYC-153 | Erwin | 20/01 | 7 min |  |
+| 00 | Pourquoi votre modèle oublie le début de la conversation | 00.3 | FYC-155 | Erwin | 15/01 | 2,5 min |  |
+| 04 | Pourquoi un test d'IA qui passe une fois ne prouve rien | S4.1 | FYC-154 | Timothé | 15/01 | 1,5 min |  |
+| 05 | L'IA répond moins bien, panne ou dérive ? | S5.1 | FYC-156 | Erwin | 15/01 | 3 min |  |
 | | **Total** | | | | | **136,5 min** | |
 
 Les échéances sont celles de Linear au 28/12/2026 : toutes les vidéos
