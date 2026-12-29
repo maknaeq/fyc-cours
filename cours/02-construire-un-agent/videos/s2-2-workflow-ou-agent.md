@@ -1,6 +1,6 @@
 # Vidéo : Workflow ou agent, qui décide de la suite ?
 
-- Durée estimée : environ 2 min (ticket : 2 min 30, limite FYC : 8 min)
+- Durée estimée : 1 min 29, relevée sur la voix de Timothé (limite FYC : 8 min)
 - Intervenant : Timothé Geoffroy, voix seule
 - Format : motion design à partir du schéma `assets/workflow-agent.png`
 - Mots : 281
@@ -46,19 +46,5 @@ Donc commencez par vous demander si vous pouvez écrire les étapes à l'avance.
 [Écran : Carton : « Support S2.2, section 2.1 : mini-exercice »]
 
 Pour vérifier, faites le mini-exercice de la section 2.1, il prend deux minutes.
-
-## Plan de montage
-
-| Temps | Écran |
-|---|---|
-| 0:00 | Animation : le titre « Workflow ou agent ? », puis une liste de comptes-rendus de réunion dans NoteFlow |
-| 0:14 | Ligne du haut du schéma : le bloc « Workflow, le code décide », puis les trois étapes une par une |
-| 0:29 | Les trois étapes prennent les noms « Extraire les actions », « Chercher les tâches », « Proposer ». Une icône modèle apparaît sur la première seulement |
-| 0:40 | La question « Qui s'occupe de l'export PDF, et est-ce qu'on a une tâche pour ça ? » s'affiche |
-| 0:53 | Ligne du bas du schéma : « Agent, le modèle décide », les flèches « choisit » et « résultat » tournent deux fois entre Modèle et Outils |
-| 1:10 | Les deux lignes du schéma ensemble. La question « Qui choisit l'étape suivante ? » au milieu |
-| 1:20 | Sur la ligne Agent, trois étiquettes apparaissent : « peut se tromper », « coûte un appel », « à tester » |
-| 1:33 | Carton : « Pouvez-vous écrire les étapes à l'avance ? Oui : workflow. Non : agent. » |
-| 1:42 | Carton : « Support S2.2, section 2.1 : mini-exercice » |
 
 Sous-titres : vérifier « workflow » et « NoteFlow ».
