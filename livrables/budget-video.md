@@ -20,6 +20,12 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 
 # Liste des vidéos
 
+Ajout du 29/12 : 15 vidéos (FYC-139 à FYC-156, hors FYC-141, 144 et 151 retirées pour doublon,
+47 min 30) pour atteindre le
+quota et appuyer le texte. Les vidéos tournées sortant plus courtes que leur
+cible, les 89 minutes de la trame V2 ne seront pas atteintes sans elles : on
+suit le total des durées réelles, visé autour de 90 minutes.
+
 | Ch. | Vidéo | Séq. | Issue | Qui tourne | Échéance | Durée cible | Durée réelle |
 |-----|-------|------|-------|------------|----------|-------------|--------------|
 | 00 | Présentation du cours, de l'équipe et des pré-requis | 00.1 | FYC-30 | Quentin | fait (12/09) | 3 min | à relever sur le fichier monté |
@@ -38,7 +44,22 @@ montée : durée réelle relevée sur le fichier final, au format « 5 min 40 »
 | 05 | Correction du cas pratique, partie 1 | S5.3 | FYC-93 | Quentin | fait (28/12) | 7 min | 3 min 32 |
 | 05 | Correction du cas pratique, partie 2 | S5.3 | FYC-125 | Quentin | fait (28/12) | 7 min | 3 min 15 |
 | 05 | Conclusion « pour aller plus loin » | S5.3 | FYC-85 | Quentin | 30/12 | 8 min |  |
-| | **Total** | | | | | **89 min** | |
+| 02 | NoteFlow, ce que vous allez construire dans les TP | S2.4 | FYC-139 | Timothé | 06/01 | 4 min |  |
+| 00 | Installer son environnement sans se planter (Docker, Ollama, pgvector) | 00.3 | FYC-140 | Erwin | 06/01 | 6 min |  |
+| 02 | Retrouver la bonne note, comment marche la recherche par le sens | S2.3 | FYC-142 | Timothé | 06/01 | 3 min |  |
+| 02 | Workflow ou agent, qui décide de la suite ? | S2.2 | FYC-143 | Timothé | 06/01 | 2,5 min |  |
+| 04 | Voler vos notes avec une simple image | S4.2 | FYC-145 | Timothé | 06/01 | 2 min |  |
+| 05 | Déployer sans casser l'agent, la CI à deux étages | S5.2 | FYC-146 | Erwin | 06/01 | 4 min |  |
+| 01 | Résumé : Où ranger l'IA dans son appli | résumé | FYC-147 | Erwin | 06/01 | 1,5 min |  |
+| 02 | Résumé : Un agent en trois briques, outils, boucle, recherche | résumé | FYC-148 | Timothé | 06/01 | 2,5 min |  |
+| 03 | Résumé : Une appli qui tient quand l'IA flanche | résumé | FYC-149 | Erwin | 06/01 | 2 min |  |
+| 04 | Résumé : Tester l'agent et limiter les dégâts | résumé | FYC-150 | Timothé | 06/01 | 2 min |  |
+| 02 | QCM sur les agents, les pièges expliqués | S2.4 | FYC-152 | Timothé | 06/01 | 4 min |  |
+| 05 | Test final, les 8 questions qui piègent | S5.3 | FYC-153 | Erwin | 06/01 | 7 min |  |
+| 00 | Pourquoi votre modèle oublie le début de la conversation | 00.3 | FYC-155 | Erwin | 06/01 | 2,5 min |  |
+| 04 | Pourquoi un test d'IA qui passe une fois ne prouve rien | S4.1 | FYC-154 | Timothé | 06/01 | 1,5 min |  |
+| 05 | L'IA répond moins bien, panne ou dérive ? | S5.1 | FYC-156 | Erwin | 06/01 | 3 min |  |
+| | **Total** | | | | | **136,5 min** | |
 
 Les échéances sont celles de Linear au 28/12/2026 : toutes les vidéos
 restantes sont attendues pour le mercredi 30/12/2026. Quentin écrit les scripts (`/script-video`) et monte
