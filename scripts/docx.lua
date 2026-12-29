@@ -6,7 +6,8 @@
 --   - un titre déjà numéroté à la main (« 1. », « 2.3 », « Chapitre 02 : »,
 --     « 02 : ») n'est pas renuméroté par --number-sections ;
 --   - avec la métadonnée toc-title, un sommaire déjà rempli (niveaux 1 et 2)
---     sur sa propre page, puis le contenu sur une nouvelle page.
+--     sur sa propre page, puis le contenu sur une nouvelle page ;
+--   - les puces « - (a) … » deviennent une seule liste (a), (b), (c).
 --
 -- Questionnaire à part (métadonnée fyc-questionnaire, test de positionnement) :
 --   - « vierge » sans réponses ni explications, « corrige » avec la bonne
@@ -169,8 +170,27 @@ local function renvoi(link)
   return out
 end
 
+-- « - (a) … » : pandoc lit une liste numérotée dans chaque puce, ce qui sort en
+-- puce vide suivie d'une sous-liste. Quand toutes les puces sont dans ce cas,
+-- on les réunit en une seule liste (a), (b), (c).
+local function lettered_list(list)
+  local items, attr = {}, nil
+  for n, item in ipairs(list.content) do
+    local sub = item[1]
+    if #item ~= 1 or sub.t ~= 'OrderedList' or #sub.content ~= 1 then return nil end
+    attr = attr or sub.listAttributes
+    if sub.listAttributes.style ~= attr.style
+        or sub.listAttributes.delimiter ~= attr.delimiter
+        or sub.listAttributes.start ~= attr.start + n - 1 then
+      return nil
+    end
+    items[n] = sub.content[1]
+  end
+  return attr and pandoc.OrderedList(items, attr)
+end
+
 function Pandoc(doc)
-  doc = doc:walk({ Link = renvoi })
+  doc = doc:walk({ Link = renvoi, BulletList = lettered_list })
   local meta, blocks = doc.meta, doc.blocks
   if meta['fyc-questionnaire'] then
     blocks = questionnaire(blocks, pandoc.utils.stringify(meta['fyc-questionnaire']))

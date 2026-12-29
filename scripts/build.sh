@@ -93,7 +93,8 @@ chapter_files() {
 #   - pas de trait au-dessus des notes de bas de page (séparateurs vidés dans
 #     footnotes.xml) ;
 #   - tableaux sur toute la largeur du texte : pandoc calcule les colonnes
-#     pour une page plus étroite que l'A4 de la charte, on les met à l'échelle.
+#     pour une page plus étroite que l'A4 de la charte, on les met à l'échelle ;
+#   - le paragraphe qui annonce une liste reste sur la même page que son début.
 postprocess() {
   python3 - "$1" <<'PY'
 import sys, zipfile, shutil, os, re
@@ -122,6 +123,18 @@ def full_width_tables(x):
 
     return re.sub(r'<w:tblGrid>.*?</w:tblGrid>', scale, x, flags=re.S)
 
+def keep_with_list(x):
+    paras = list(re.finditer(r'<w:p>.*?</w:p>', x, re.S))
+    out, last = [], 0
+    for p, nxt in zip(paras, paras[1:]):
+        if ('<w:numPr>' in p.group(0) or '<w:numPr>' not in nxt.group(0)
+                or x[p.end():nxt.start()].strip() or '<w:keepNext' in p.group(0)):
+            continue
+        new = re.sub(r'(<w:pPr>\s*(?:<w:pStyle [^>]*/>)?)', r'\1<w:keepNext />', p.group(0), count=1)
+        out += [x[last:p.start()], new]
+        last = p.end()
+    return ''.join(out) + x[last:]
+
 with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
     for item in zin.infolist():
         data = zin.read(item.filename)
@@ -132,7 +145,7 @@ with zipfile.ZipFile(path) as zin, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATE
                 x = x.replace(sep, empty)
             data = x.encode('utf-8')
         elif item.filename == 'word/document.xml':
-            data = full_width_tables(data.decode('utf-8')).encode('utf-8')
+            data = keep_with_list(full_width_tables(data.decode('utf-8'))).encode('utf-8')
         zout.writestr(item, data)
 shutil.move(tmp, path)
 PY
