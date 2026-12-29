@@ -1,6 +1,6 @@
 # Chapitre 03 : Rendre son appli fiable et surveillable
 
-> Durée estimée : _X min_ · Objectifs : _..._
+> Durée estimée : 3 h (dont 80 min de TP) · Objectifs : rendre résilient l'appel à l'IA (délais enchaînés, idempotence, retry borné, coupe-circuit, repli à trois niveaux), puis instrumenter l'agent avec une trace par requête, qui donne le coût, le modèle et la version de prompt.
 
 ## 1. Délais, files et idempotence
 
