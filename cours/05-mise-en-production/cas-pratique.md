@@ -75,13 +75,13 @@ Cette fiche est une réponse possible, pas la seule. Elle s'appuie sur ce que le
 **Rubrique 1. Architecture et fournisseur d'IA (SDK ou code maison).**
 *Choix :* le cœur métier ne connaît qu'un port, `LlmPort`. Trois adaptateurs l'implémentent : un fournisseur en ligne (Mistral), un modèle local (Ollama) et une doublure de test. Le fournisseur se change par la configuration (`LLM_PROVIDER`), sans toucher au cœur métier. L'adaptateur est écrit à la main.
 *Alternative écartée :* le Laravel AI SDK comme dépendance directe du cœur métier.
-*Raison :* le SDK ferait la même chose que notre adaptateur, mais ses types se répandraient dans les cas d'usage, et changer de fournisseur ou tester sans réseau demanderait de passer par lui. Écrit à la main, l'adaptateur nous a appris ce qu'il cache : le format de l'appel d'outil, le délai d'attente, la lecture des tokens. Rien n'interdit d'écrire demain un quatrième adaptateur qui s'appuie sur le SDK : c'est un choix qui se renverse à un seul endroit.
+*Raison :* le SDK ferait la même chose que notre adaptateur, mais ses types se répandraient dans les cas d'usage, et changer de fournisseur ou tester sans réseau demanderait de passer par lui. Écrit à la main, l'adaptateur nous a appris ce qu'il cache : le format de l'appel d'outil, le délai d'attente, la lecture des tokens. Rien n'interdit d'écrire demain un quatrième adaptateur qui s'appuie sur le SDK : on pourra donc changer d'avis en modifiant un seul endroit du code.
 *Commentaire : l'alternative écartée est réaliste (c'est ce que fait la majorité des tutoriels). La raison parle de ce que le choix coûte (du code en plus) et de ce qu'il rend possible (le renverser).*
 
 **Rubrique 2. Pourquoi un agent.**
 *Choix :* un agent borné pour l'assistant, où l'utilisateur pose une question libre et où l'enchaînement des outils (chercher des notes, lister les tâches ouvertes, proposer une tâche) n'est pas connu d'avance. Un workflow pour le traitement du soir des comptes-rendus : trouver les actions (modèle), vérifier, proposer (code). L'agent a un plafond d'étapes, un budget de tokens, et ne crée aucune tâche sans une confirmation qui montre l'action exacte.
 *Alternative écartée :* un agent partout, y compris pour les comptes-rendus du soir.
-*Raison :* pour les comptes-rendus, deux des trois étapes sont des règles fixes que le code applique mieux que le modèle (doublon, membre du projet, date valide). Laisser le modèle les enchaîner ajoute des appels, du coût et une chance de se tromper, pour rien. L'agent se justifie là où la question détermine les outils.
+*Raison :* pour les comptes-rendus, deux des trois étapes sont des règles fixes que le code applique mieux que le modèle (doublon, membre du projet, date valide). Si le modèle les enchaînait, on paierait des appels en plus et il pourrait se tromper, sans rien y gagner. Pour l'assistant, par contre, les outils à utiliser dépendent de la question posée.
 *Commentaire : la fiche garde l'agent pour les questions libres, et dit ce qui le limite.*
 
 **Rubrique 3. Récupération.**
@@ -98,16 +98,16 @@ Cette fiche est une réponse possible, pas la seule. Elle s'appuie sur ce que le
 *Commentaire : la fiche donne ses hypothèses, date son prix et dit ce qui ferait varier le résultat. Sans ces hypothèses, on ne pourrait pas vérifier le calcul.*
 
 **Rubrique 5. Tests et sécurité.**
-*Choix :* des tests déterministes avec la doublure, qui vérifient le cas normal et les garde-fous. Quatre cas : une injection directe (dans la question), une injection indirecte (texte piégé dans une note indexée), aucune image externe dans la sortie, et la recherche qui ne renvoie pas les notes d'un autre projet. Contre un vrai modèle, les mêmes cas sont rejoués plusieurs fois et donnent un taux, pas une preuve.
+*Choix :* des tests déterministes avec la doublure, qui vérifient le cas normal et les garde-fous. Quatre cas : une injection directe (dans la question), une injection indirecte (texte piégé dans une note indexée), aucune image externe dans la sortie, et la recherche qui ne renvoie pas les notes d'un autre projet. Contre un vrai modèle, on rejoue les mêmes cas plusieurs fois et on note le taux de réussite.
 *Alternative écartée :* demander au modèle, dans le prompt, de ne pas obéir aux textes piégés.
-*Raison :* NoteFlow cumule les trois propriétés que la règle de deux veut séparer : il lit du contenu non fiable (les notes), accède à des données privées (les notes de l'équipe) et peut changer un état (`creer_tache`). Aucune défense par prompt n'est fiable à elle seule. On borne donc l'impact avec du code : droits dans la requête SQL, confirmation de l'action exacte avant `creer_tache`, aucun canal vers l'extérieur dans le rendu. Ces garde-fous se testent sans modèle ; la consigne dans le prompt, non.
+*Raison :* NoteFlow cumule les trois propriétés que la règle de deux veut séparer : il lit du contenu non fiable (les notes), accède à des données privées (les notes de l'équipe) et peut changer un état (`creer_tache`). Aucune défense par prompt n'est fiable à elle seule. On borne donc l'impact avec du code : droits dans la requête SQL, confirmation de l'action exacte avant `creer_tache`, aucun canal vers l'extérieur dans le rendu. Ces garde-fous se testent sans modèle, ce qui est impossible avec une consigne dans le prompt.
 *Commentaire : la fiche nomme les trois propriétés avant de citer la règle. L'alternative écartée est une vraie tentation, et la raison dit pourquoi elle ne tient pas.*
 
 **Rubrique 6. Mise en production.**
-*Choix :* une chaîne en deux étages. À chaque commit, les tests déterministes avec la doublure, sans clé ni réseau, qui bloquent. À côté, planifiée, la suite contre un vrai modèle, qui ne bloque pas mais alerte. L'agent tourne dans un worker, déployé avec son application. Des alertes surveillent le taux de repli, le coût par requête et le taux de réussite du jeu de référence, pour voir une dérive lente. Les utilisateurs savent qu'ils parlent à un assistant IA (article 50 de l'AI Act).
+*Choix :* une chaîne en deux étages. À chaque commit, les tests déterministes avec la doublure, sans clé ni réseau, qui bloquent. La suite contre un vrai modèle est planifiée à part : elle ne bloque rien, mais elle donne l'alerte. L'agent tourne dans un worker, déployé avec son application. Des alertes surveillent le taux de repli, le coût par requête et le taux de réussite du jeu de référence, pour voir une dérive lente. Les utilisateurs savent qu'ils parlent à un assistant IA (article 50 de l'AI Act).
 *Alternative écartée :* lancer tous les tests, vrai modèle compris, à chaque commit.
-*Raison :* un vrai modèle donne un résultat qui varie d'un essai à l'autre et coûte à chaque exécution : si un test échoue au hasard, l'équipe finit par ne plus regarder la CI. La mise à jour d'un modèle par son fournisseur est une modification de l'application que nous ne contrôlons pas : seule la suite planifiée la voit.
-*Commentaire : la raison relie la chaîne à une propriété de l'agent (le non-déterminisme), pas à une habitude d'équipe.*
+*Raison :* un vrai modèle donne un résultat qui varie d'un essai à l'autre et coûte à chaque exécution : si un test échoue au hasard, l'équipe finit par ne plus regarder la CI. Et quand le fournisseur met à jour son modèle, l'application peut changer de comportement sans que nous ayons rien modifié : seule la suite planifiée permet de s'en rendre compte.
+*Commentaire : la raison part d'une propriété de l'agent, le non-déterminisme.*
 
 #### Les erreurs fréquentes
 
@@ -116,4 +116,4 @@ Cette fiche est une réponse possible, pas la seule. Elle s'appuie sur ce que le
 - **Un chiffre sans sa limite.** Un recall de 0,80 sur cinq questions ne classe pas deux méthodes. Dites-le.
 - **Un coût sans hypothèses.** Le nombre d'appels par requête change le résultat de 60 % ici (3 appels, puis 5).
 - **Un argument d'autorité.** « C'est la bonne pratique » ne répond pas à « pourquoi ici ».
-- **Oublier ce que le choix coûte.** Écrire l'adaptateur à la main coûte du code ; le dire rend la fiche crédible.
+- **Oublier ce que le choix coûte.** Écrire l'adaptateur à la main demande plus de code, et la fiche doit le dire.

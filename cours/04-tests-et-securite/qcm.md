@@ -182,7 +182,7 @@ trouvée dans une note » et considère le risque comme réglé. Que répondez-v
 **Explications :**
 
 - A : OWASP écrit qu'il n'existe pas de prévention fiable aujourd'hui, et qu'une attaque reformulée passe.
-- B : répéter la consigne ne change pas sa nature.
+- B : même si on la répète trois fois, le modèle peut toujours ne pas la suivre.
 - C : la règle 4 de `v1.md` fait baisser un taux. Les défenses qui bornent l'impact tiennent même quand l'injection réussit (section 2.6 de S4.2).
 - D : elle reste utile en complément, OWASP la classe comme mesure partielle.
 

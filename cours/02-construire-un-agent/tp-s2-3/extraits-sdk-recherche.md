@@ -2,8 +2,8 @@
 
 Encart de la séquence S2.3 (5 min de lecture). Vous venez d'indexer 26 notes et
 de les interroger en SQL. Voici la même chose avec le Laravel AI SDK et avec
-Spring AI. Le but n'est pas de choisir : c'est de repérer ce que le SDK écrit à
-votre place, et ce qui reste à votre charge.
+Spring AI. En lisant, repérez ce que le SDK écrit à votre place et ce qui reste
+à votre charge.
 
 Les extraits sont adaptés de la documentation et **ne sont pas exécutés**. Les
 noms `Note`, `readableProjectIds()` et `project` sont ceux de NoteFlow, pas
@@ -95,7 +95,6 @@ change pour le recall.
 
 ## 4. Ce qu'il faut en retenir
 
-- Le SDK raccourcit l'appel, pas la décision : dimension, modèle, droits, seuil
-  et mesure restent à votre charge.
+- Avec un SDK, l'appel demande moins de code, mais la dimension, le modèle, les droits, le seuil et la mesure restent à votre charge.
 - Sans avoir écrit la requête une fois, on ne voit pas ce que le SDK cache. C'est
   pour cela que S2.3 la fait écrire à la main.

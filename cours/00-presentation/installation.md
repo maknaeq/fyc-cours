@@ -173,8 +173,8 @@ volumes:
 ```
 
 La version de l'image est **épinglée** (`0.8.7-pg18`, pgvector 0.8.7 sur
-PostgreSQL 18) : un `latest` changerait sous vos pieds, et les résultats du
-cours ne seraient plus reproductibles
+PostgreSQL 18) : avec `latest`, l'image pourrait changer d'un jour à l'autre,
+et les résultats du cours ne seraient plus reproductibles
 ([pgvector](https://github.com/pgvector/pgvector)). Le mot de passe `secret`
 convient à une base locale de test, jamais à autre chose.
 

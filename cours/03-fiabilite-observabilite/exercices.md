@@ -43,9 +43,9 @@ le modèle est lent : chaque exécution dure 100 s.
    par le job, avec une colonne unique sur `pending_actions`.
 
 Un cache du résultat ne suffit pas ici : le second worker démarre à 90 s, avant
-que le premier ait écrit quoi que ce soit. Seule la contrainte en base refuse le
-doublon. Elle n'évite pas de payer le modèle deux fois : ce sont les délais qui
-l'évitent.
+que le premier ait écrit quoi que ce soit. Seule la contrainte en base refuse
+le doublon. Mais le modèle est payé deux fois. Pour l'éviter, il faut corriger
+les délais.
 
 ## Exercice 2 : Compter les appels pendant une panne
 

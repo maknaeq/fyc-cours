@@ -466,25 +466,25 @@ aussi, parce qu'aucun processus n'est libre. Pour lui, le site est en panne.
 
 ![Lundi, 9 h : tous les processus attendent l'IA, le reste du site aussi.](assets/site-bloque.png){width=100%}
 
-**Lundi, 9 h 01.** Le fournisseur ralentit. Les appels prennent maintenant
-plus d'une minute. L'équipe comptait sur le délai maximal de PHP
+**Lundi, 9 h 01.** Le fournisseur ralentit. Les appels prennent maintenant plus
+d'une minute. L'équipe comptait sur le délai maximal de PHP
 (`max_execution_time`, trente secondes, voir la note de
 [set_time_limit](https://www.php.net/manual/en/function.set-time-limit.php))
-pour couper. Il ne coupe pas : sous
-Linux, il ne compte que le temps passé à exécuter le script, pas le temps
-passé à attendre le réseau. Ce qui coupe, c'est le client HTTP de Laravel :
-sans consigne, il abandonne toute requête au bout de trente secondes
-([HTTP Client, Laravel 13.x](https://laravel.com/docs/13.x/http-client)) et lève
-une exception, d'où une erreur 500. Ce délai, personne ne l'a choisi, le
+pour couper. Il ne coupe pas : sous Linux, il ne compte que le temps passé à
+exécuter le script, pas le temps passé à attendre le réseau. Ce qui coupe,
+c'est le client HTTP de Laravel : sans consigne, il abandonne toute requête au
+bout de trente secondes
+([HTTP Client, Laravel 13.x](https://laravel.com/docs/13.x/http-client)) et
+lève une exception, d'où une erreur 500. Ce délai, personne ne l'a choisi, le
 contrôleur en hérite du framework. Si un proxy plus pressé est placé devant
 (nginx attend soixante secondes par défaut, directive
 [`fastcgi_read_timeout`](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html#fastcgi_read_timeout) ;
-un répartiteur de charge parfois moins), c'est lui qui renvoie une erreur 504 en premier, pendant que le
-processus PHP continue d'attendre un fournisseur que plus personne n'écoute.
-Dans tous les cas, l'appel vers le fournisseur a bien été envoyé et sera
-probablement facturé, selon le fournisseur, même si personne n'attend plus la
-réponse. Les utilisateurs recliquent. Chaque clic relance un appel qui
-échouera et peut être facturé.
+un répartiteur de charge parfois moins), c'est lui qui renvoie une erreur 504
+en premier, pendant que le processus PHP continue d'attendre une réponse que
+l'utilisateur ne verra pas. Dans tous les cas, l'appel vers le fournisseur a
+bien été envoyé et sera probablement facturé, selon le fournisseur, même si
+personne n'attend plus la réponse. Les utilisateurs recliquent. Chaque clic
+relance un appel qui échouera et peut être facturé.
 
 Ces deux premiers incidents se reproduisent sur votre machine : le dossier
 `etude/` de la branche `fyc-etude-s1-2` du dépôt du TP (l'archive
@@ -492,10 +492,10 @@ Ces deux premiers incidents se reproduisent sur votre machine : le dossier
 faux fournisseur dont on règle la lenteur. La vidéo « Le timeout réel d'un
 appel d'IA dans un contrôleur » en montre l'exécution.
 
-**Lundi, 9 h 05.** Un utilisateur colle dans une note un document de deux
-cents pages, puis clique sur « Résumer ». Le corps de la note part en entier
-dans le prompt. Cet appel coûte cent fois plus que les autres. Rien dans le
-code ne l'a empêché.
+**Lundi, 9 h 05.** Un utilisateur colle dans une note un document de deux cents
+pages, puis clique sur « Résumer ». Le corps de la note part en entier dans le
+prompt. Cet appel coûte cent fois plus que les autres, et le code n'a aucune
+limite pour l'empêcher.
 
 **Mardi.** Le fournisseur déploie une nouvelle version du modèle. Les résumés
 sont maintenant en anglais une fois sur cinq. Personne n'a rien déployé, et ni
@@ -513,9 +513,9 @@ utilisateurs cliquent ?
 
 > **Réponse :** avec dix clics, la page d'accueil reste servie, car il reste
 > des processus libres. Avec vingt clics, les seize processus sont occupés et
-> le site est de nouveau bloqué. Avec plus de processus, le blocage arrive plus
-> tard, mais il arrive : tant que l'appel est synchrone, un fournisseur lent
-> peut saturer le site.
+> le site est de nouveau bloqué. Ajouter des processus ne fait que repousser le
+> blocage : tant que l'appel est synchrone, un fournisseur lent peut saturer le
+> site.
 
 ### 2.2 Les cinq caractéristiques d'un agent IA
 
@@ -543,14 +543,14 @@ trop. Une boucle d'agent mal bornée, une politique de réessai naïve ou un
 utilisateur malveillant peuvent faire exploser la facture sans qu'aucune erreur
 ne se produise : on budgète et on mesure (S2.2 et S3.3).
 
-**Dépendance à un fournisseur externe.** Mardi, personne n'a rien déployé, et
-pourtant le comportement a changé. Le modèle, sa disponibilité, ses tarifs, ses
-conditions d'utilisation et ses mises à jour échappent à votre équipe : si le
-fournisseur tombe en panne, votre fonctionnalité tombe aussi, et s'il met à
-jour son modèle, vos réponses peuvent changer sans que vous ayez rien fait. Il
-impose aussi des limites de débit, en requêtes et en tokens par minute :
-au-delà, il refuse les appels (erreur 429), même quand tout va bien chez lui.
-D'où le plan de repli, dans S3.2.
+**Dépendance à un fournisseur externe.** Mardi, le comportement a changé alors
+que l'équipe n'avait rien mis en ligne. Le modèle, sa disponibilité, ses
+tarifs, ses conditions d'utilisation et ses mises à jour échappent à votre
+équipe : si le fournisseur tombe en panne, votre fonctionnalité tombe aussi, et
+s'il met à jour son modèle, vos réponses peuvent changer sans que vous ayez
+rien fait. Il impose aussi des limites de débit, en requêtes et en tokens par
+minute : au-delà, il refuse les appels (erreur 429), même quand tout va bien
+chez lui. D'où le plan de repli, dans S3.2.
 
 **Non-déterminisme.** Vous écrivez un test : « le résumé de cette note doit
 être exactement ceci ». Il passe à midi et échoue l'après-midi, sans aucune
@@ -597,8 +597,7 @@ est en ligne. (b) Votre test d'égalité sur un résumé échoue une fois sur di
 
 ### 2.3 Les points de rupture à repérer
 
-Dans l'étude de cas, cherchez les endroits où le code prend une décision
-implicite qu'il ne devrait pas prendre :
+Dans l'étude de cas, cherchez les endroits où un choix s'est fait par défaut, sans que l'équipe y ait réfléchi :
 
 - **L'appel est synchrone (lundi, 9 h).** Le contrôleur attend la réponse.
 - **Aucune limite de temps n'est choisie pour l'appel lui-même (9 h 01).** Le
@@ -613,8 +612,7 @@ implicite qu'il ne devrait pas prendre :
   utiliser l'identifiant d'un instantané précis, en sachant que cela ne suffit
   pas : le modèle sera retiré un jour, et le service autour de lui peut
   changer.
-- **Rien n'est mesuré.** Ni durée, ni coût, ni taux d'échec. On découvre les
-  problèmes par les plaintes.
+- **Rien n'est mesuré.** On ne connaît ni la durée ni le coût des appels, et on ne sait pas combien échouent. L'équipe découvre les problèmes quand un utilisateur se plaint.
 
 Vous allez maintenant proposer des parades dans la fiche de réponse de
 l'[exercice 1](exercices.md). Ne cherchez pas la solution parfaite : au chapitre 3, vous construirez ces parades une par une. L'objectif ici est de

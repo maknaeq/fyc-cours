@@ -87,8 +87,7 @@ Le faux modèle répond « Pendant 90 jours. » sans aucun `[note:ID]`. Le code 
 refuser cette réponse et renvoyer « Je ne sais pas ». Le test est exact et ne
 dépend d'aucun modèle.
 
-On voit souvent ce test écrit contre un vrai modèle, relancé jusqu'à ce qu'il
-passe. C'est une règle du code : elle se teste avec la doublure.
+N'écrivez pas ce test contre un vrai modèle en le relançant jusqu'à ce qu'il passe : la règle est dans le code, la doublure suffit.
 
 ## Exercice 2 : Classer des défenses
 
@@ -151,4 +150,4 @@ s'arrête avant l'outil.
 Deux erreurs à éviter. Classer la confirmation parmi les défenses qui réduisent
 la probabilité : l'injection a déjà réussi à proposer l'action, et la
 confirmation empêche son exécution. S'arrêter à la consigne du prompt (2), qui
-ne borne rien.
+ne protège plus une fois l'injection réussie.

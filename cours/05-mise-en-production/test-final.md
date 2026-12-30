@@ -54,7 +54,7 @@ Un test compare la réponse d'un vrai modèle à une phrase attendue, avec `asse
 - A : On vérifie ce qui doit rester vrai, quel que soit le texte.
 - B : La température 0 ne garantit pas la reproductibilité sur une API.
 - C : Le test passerait presque toujours et ne dirait plus rien.
-- D : Ce test vérifierait la doublure, plus le modèle.
+- D : Ce test vérifierait seulement la doublure.
 
 ## Question 4
 
@@ -89,7 +89,7 @@ Votre fournisseur annonce le retrait du modèle que vous avez épinglé, dans tr
 
 - A : L'épinglage évite les changements surprises, pas le retrait.
 - B : La doublure ne mesure pas le comportement du nouveau modèle.
-- C : La migration est un changement de comportement qui se mesure avant d'être servi.
+- C : Le nouveau modèle peut répondre autrement : on le mesure avant de le mettre en service.
 - D : Le comportement changerait alors sans votre décision.
 
 ## Question 6
@@ -161,7 +161,7 @@ Votre recherche plein texte construit sa requête avec `plainto_tsquery` sur la 
 
 - A : L'index accélère la recherche, il ne change pas les résultats.
 - B : Sans la langue, les racines ne correspondent plus à celles de la colonne indexée.
-- C : `plainto_tsquery` exige toutes les racines dans la même note. Le OU élargit, le classement trie.
+- C : `plainto_tsquery` exige toutes les racines dans la même note. Avec le OU, une seule racine en commun suffit, puis le classement trie les notes trouvées.
 - D : La mesure serait faussée et le problème reviendrait à la question suivante.
 
 ## Question 10
@@ -198,7 +198,7 @@ Un agent de support reste bien sous son plafond de 8 étapes, mais certaines que
 - A : Le plafond compte les tours, pas leur taille. L'historique grossit et chaque appel coûte plus.
 - B : Plus de tours veut dire un historique encore plus long, donc un coût plus élevé.
 - C : La température agit sur la variabilité, pas sur la taille de l'historique.
-- D : La réponse courte ne réduit pas les documents renvoyés à l'entrée, et une consigne ne borne rien.
+- D : Une réponse courte ne réduit pas la taille des documents envoyés au modèle, et il peut ne pas suivre la consigne.
 
 ## Question 12
 
@@ -268,7 +268,7 @@ Une collègue propose ce port : `complete(array $payload): array`, où `$payload
 **Explications :**
 
 - A : Un port par fonction obligerait à le modifier à chaque nouveau cas d'usage.
-- B : C'est permis. Le défaut est dans la conception, pas dans le langage.
+- B : C'est permis en PHP. Le problème vient du format choisi pour le port.
 - C : Le port doit recevoir des types de l'application et renvoyer du texte. La traduction en JSON reste dans l'adaptateur.
 - D : Elle le peut, mais elle devrait imiter le format du fournisseur.
 
@@ -396,7 +396,7 @@ Après la recherche vectorielle, le code PHP retire des cinq résultats les note
 - A : Avec un index approximatif, un filtre peut même renvoyer moins de lignes.
 - B : La requête classe alors parmi les notes lisibles, et les autres ne sont pas lues.
 - C : Cela masque le symptôme : rien ne garantit cinq notes lisibles, et les interdites sont toujours chargées.
-- D : Une consigne ne bloque rien, et le filtre ne doit pas dépendre du modèle.
+- D : Le modèle peut ne pas suivre cette consigne, et les notes interdites seraient quand même chargées.
 
 ## Question 23
 
@@ -466,7 +466,7 @@ Pour déboguer, un collègue veut enregistrer dans les journaux le prompt comple
 **Explications :**
 
 - A : Le même serveur ne veut pas dire les mêmes droits d'accès.
-- B : Le contenu des notes se retrouverait dans un lieu aux droits d'accès différents.
+- B : On garde de quoi expliquer un problème, sans copier le texte des notes dans des journaux que d'autres personnes peuvent lire.
 - C : Une note courte peut contenir des données personnelles.
 - D : Sans trace, on ne peut plus expliquer le coût, la durée ni les pannes.
 
@@ -520,7 +520,7 @@ Un cabinet veut résumer des comptes-rendus qui ne doivent pas quitter ses serve
 **Explications :**
 
 - A : La doublure renvoie une réponse fixe : elle sert aux tests, pas à résumer.
-- B : Les données sortent quand même : une consigne ne change pas leur trajet.
+- B : Avec ou sans consigne, les données partent quand même chez le fournisseur.
 - C : Le port évite justement cela : seul le branchement change.
 - D : La contrainte sur les données impose le local. Qualité et vitesse dépendent du matériel, donc se mesurent.
 
@@ -591,7 +591,7 @@ Vous ajoutez un préfixe aux textes avant de calculer les embeddings. Le recall@
 
 **Explications :**
 
-- A : Une même moyenne peut cacher des questions gagnées et perdues. Cinq questions classent mal.
+- A : Une même moyenne peut cacher des questions gagnées et perdues. Cinq questions ne suffisent pas pour départager deux versions.
 - B : Cinq questions sur un corpus ne permettent pas cette généralisation.
 - C : Notes et questions doivent être préparées de façon cohérente, sinon la comparaison n'a plus de sens.
 - D : On jugerait les résultats pour les confirmer : les notes pertinentes se choisissent avant.
@@ -699,7 +699,7 @@ Votre fournisseur en ligne est en panne et le serveur local ne répond pas. Quel
 
 **Explications :**
 
-- A : Le mode sans IA rend encore un service, et annonce la dégradation.
+- A : L'utilisateur peut encore chercher dans ses notes, et il sait que l'IA est indisponible.
 - B : Une réponse inventée en production trompe l'utilisateur.
 - C : L'utilisateur attend sans fin et les appels s'accumulent.
 - D : Une réponse à une autre question est fausse, et l'utilisateur ne le sait pas.

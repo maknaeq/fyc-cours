@@ -119,11 +119,11 @@ plus probablement en cause ?
 
 - A : une latence plus élevée ralentirait les réponses, elle ne changerait pas
   leur contenu.
-- B : juste. Un alias désigne le modèle que le fournisseur décide, et une mise à
-  jour chez lui est un déploiement que vous n'avez pas fait. Les parades :
-  appeler un identifiant de modèle figé plutôt qu'un alias, mesurer la qualité
-  des réponses dans le temps et préparer la migration, car un modèle figé est
-  retiré un jour (séance 5).
+- B : juste. Un alias désigne le modèle que le fournisseur décide, et quand il
+  le met à jour, vos réponses changent sans déploiement de votre part. Les
+  parades : appeler un identifiant de modèle figé plutôt qu'un alias, mesurer
+  la qualité des réponses dans le temps et préparer la migration, car un modèle
+  figé est retiré un jour (séance 5).
 - C : le plus tentant, car le non-déterminisme aussi fait varier les réponses.
   Mais il fait varier deux appels identiques, au hasard. Ici le niveau
   d'erreur change d'un coup et reste à son nouveau niveau : c'est un
@@ -171,8 +171,7 @@ valeur retenez-vous, et pourquoi ?
 - A : juste. Un identifiant daté désigne un modèle précis, ce qui rend les
   régressions attribuables et les tests plus stables. Cela ne suffit pas : le
   modèle sera retiré un jour, il faudra migrer (séance 5).
-- B : « la dernière version » n'est pas « la meilleure pour votre usage », et le
-  changement arrive sans test ni validation de votre côté.
+- B : la dernière version peut être moins bonne pour votre usage, et elle arrive sans que vous l'ayez testée.
 - C : faux. Chaque modèle a une date de retrait, après laquelle les requêtes
   échouent.
 - D : la version change le style, la qualité et parfois le format des réponses.

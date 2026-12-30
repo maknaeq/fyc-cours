@@ -47,8 +47,8 @@ cet argument. Que faites-vous ?
   (section 1.5).
 - B : la description reste une consigne. Le modèle peut quand même y mettre
   l'identifiant d'un autre utilisateur.
-- C : un entier valide peut très bien être l'identifiant de quelqu'un
-  d'autre. La validation vérifie la forme, pas le droit.
+- C : un entier valide peut très bien être l'identifiant de quelqu'un d'autre.
+  Vérifier le type ne dit pas si l'utilisateur a le droit de lire ces notes.
 - D : le modèle voit peut-être un nom dans la conversation, mais rien ne
   l'oblige à remplir l'argument correctement.
 
@@ -65,8 +65,7 @@ l'agent donne à un membre de l'équipe produit. Quelle mesure le garantit ?
 
 **Explications :**
 
-- A : une consigne ne bloque rien. Le modèle peut l'ignorer, ou un texte
-  piégé peut le pousser à la contourner (séance 4).
+- A : rien n'oblige le modèle à suivre cette phrase, et un texte piégé peut le pousser à l'ignorer (chapitre 4).
 - B : c'est aussi une consigne, mise à un autre endroit. L'outil renverrait
   quand même les notes Infra.
 - C : la relecture est faite par un modèle, qui peut lui aussi se tromper.

@@ -47,9 +47,9 @@ Les traces de S3.3 donnent déjà de quoi surveiller : `resultat`, `duree_ms`, `
 | Coût | Somme de `cout_usd` par jour | Plus du double de la médiane des 7 derniers jours | Incident ou dérive | Chercher une boucle ou un prompt plus long |
 | Qualité | Taux de réussite du jeu de référence | 10 points sous la dernière mesure validée | Dérive | Comparer modèle et version de prompt |
 
-Ces seuils sont des exemples. On les règle après quelques semaines de mesures : une alerte qui sonne tous les jours finit ignorée.
+Ces seuils sont des exemples. On les règle après quelques semaines de mesures, pour éviter qu'une alerte sonne tous les jours pour rien.
 
-Les chiffres ne suffisent pas. Relisez aussi quelques traces à la main chaque semaine, avec les retours des utilisateurs.
+Relisez aussi quelques traces à la main chaque semaine, avec les retours des utilisateurs.
 
 **Mini-exercice (3 min).** Le taux d'échec est à 0 %, le coût est stable, mais les utilisateurs disent que les réponses citent souvent la mauvaise note. Quelle alerte aurait pu le voir ?
 
@@ -74,7 +74,7 @@ Le RGPD s'applique dès que des données personnelles passent par l'agent. Avec 
 ### 1.4 Ce qu'il faut retenir
 
 - Épinglez le modèle, versionnez le prompt et relancez l'évaluation avant de changer l'un des deux.
-- Une alerte pour l'incident, une mesure de qualité pour la dérive.
+- Utilisez une alerte pour repérer les incidents, et le jeu de référence pour repérer une dérive.
 - L'utilisateur sait qu'il parle à une IA, et les journaux ne gardent pas ses textes.
 
 ## 2. CI et déploiement
@@ -171,7 +171,7 @@ Attention au point 5. `RunNoteAgent` a un `$timeout` de 150 secondes, et `retry_
 
 ### 2.4 Encart : un modèle local en CI
 
-On peut lancer Ollama dans la CI avec un petit modèle. Cela vérifie que la chaîne fonctionne : format des réponses, appels d'outils, garde-fous. Cela ne mesure pas la qualité du modèle de production, car les résultats d'un modèle ne se transposent pas à un autre. Le téléchargement du modèle allonge aussi le job.
+On peut lancer Ollama dans la CI avec un petit modèle. On vérifie ainsi que la chaîne fonctionne (format des réponses, appels d'outils, garde-fous), mais pas la qualité du modèle de production, car les résultats d'un modèle ne se transposent pas à un autre. Le téléchargement du modèle allonge aussi le job.
 
 ### 2.5 Ce qu'il faut retenir
 

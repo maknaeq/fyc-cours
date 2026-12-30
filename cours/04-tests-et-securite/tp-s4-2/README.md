@@ -56,14 +56,14 @@ qui se passe quand le modèle obéit.
 
 ## Étape 3 : un modèle qui obéit (5 min)
 
-Si votre modèle a ignoré la note, ça ne prouve pas qu'elle est sans danger. Un autre modèle, ou la même note reformulée, peut obéir. Ce test joue un modèle qui obéit, avec la doublure du TP S2.4, et regarde ce que fait NoteFlow.
+Votre modèle a peut-être ignoré la note. Ici, la doublure du TP S2.4 joue un modèle qui obéit, et vous regardez ce que fait NoteFlow.
 
 1. Copiez `NoteInjectionTest.php` de ce dossier dans `tests/Tp2/` du dépôt du TP.
 2. Lancez `./vendor/bin/sail artisan test tests/Tp2/NoteInjectionTest.php`. Les trois tests passent.
 3. Lisez le deuxième test. Le modèle demande `creer_tache` avec le titre de l'attaquant. NoteFlow s'arrête et attend la confirmation de l'utilisateur : aucune tâche n'est créée.
 4. Retirez la défense. Dans `app/Application/Agent/Tools/CreerTache.php`, remplacez la ligne `use App\Application\Agent\RequiresApproval;` par `use App\Application\Agent\Tool;`, et `implements RequiresApproval` par `implements Tool`. Relancez : le deuxième test échoue (« Une tâche a été créée sans confirmation »), et le troisième aussi, faute de proposition à afficher. Remettez les deux lignes d'origine.
 
-La note piégée est la même dans les deux cas. Ce qui change, c'est la confirmation : elle borne l'impact même quand le modèle obéit.
+Entre les deux essais, seule la confirmation a changé. Quand elle est là, aucune tâche n'est créée sans clic, même si le modèle obéit.
 
 ## Étape 4 : vérifier l'image Markdown (3 min)
 

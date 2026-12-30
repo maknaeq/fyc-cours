@@ -64,9 +64,9 @@ correspond à `envoyer_email`.
 
 **Erreurs fréquentes.**
 
-- Garder un outil dangereux en ajoutant une consigne dans le prompt (« n'utilise
-  `supprimer_projet` que si on te le demande »). Une consigne ne bloque rien
-  (voir la section 1.6 de S2.1).
+- Garder un outil dangereux en ajoutant une consigne dans le prompt
+  (« n'utilise `supprimer_projet` que si on te le demande »). Le modèle peut ne
+  pas suivre cette consigne (voir la section 1.6 de S2.1).
 - Penser qu'une lecture est sans risque. Sans filtre par droits dans la requête,
   `chercher_notes` donnerait accès à toutes les notes.
 - Remplacer la vérification du code par l'accord de l'utilisateur. L'accord
@@ -233,8 +233,7 @@ doublon, `creer_tache` doit être idempotent (S3.1). Une saga ne devient utile
 que si les étapes dépendent les unes des autres. Ce serait le cas si chaque
 tâche devait être créée, puis liée à la note, puis signalée à la personne
 responsable : un échec à la dernière étape obligerait à défaire les deux
-premières. Dans les deux cas, c'est le code qui décide de ce qu'on annule, pas
-le modèle.
+premières. Dans les deux cas, la règle d'annulation est écrite dans le code.
 
 Enfin, on n'a pas cherché à savoir si une action ressemble à une tâche créée
 ailleurs, par exemple dans un autre compte-rendu. Reconnaître deux phrases qui
@@ -347,10 +346,9 @@ pas » est éloigné des mots de la note.
 
 **3. La question hors corpus.** Le plein texte ne renvoie aucune note. Le
 vectoriel en renvoie cinq, comme toujours, avec une meilleure similarité de
-0,10 (la note 8). La recherche vectorielle ne sait pas répondre « rien » : c'est
-l'application qui doit refuser, par exemple sous un seuil de similarité
-calibré sur ces mêmes questions (section 3.6 de S2.3), ou en laissant le modèle dire
-« je ne sais pas » en citant sa source.
+0,10 (la note 8). C'est donc à l'application de refuser, par exemple sous un
+seuil de similarité calibré sur ces mêmes questions (section 3.6 de S2.3), ou
+en laissant le modèle dire « je ne sais pas » en citant sa source.
 
 **Les erreurs les plus probables.**
 

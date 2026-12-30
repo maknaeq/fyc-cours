@@ -45,13 +45,13 @@ vu dans S3.2.
 
 **Limite de temps côté application.** On choisit un délai maximal sur l'appel
 HTTP vers le fournisseur, par exemple quinze secondes, plus court que celui du
-serveur web et du proxy, au lieu d'hériter des trente secondes du framework,
-et on gère l'échec proprement. Le délai de PHP ne joue pas ce rôle : il ne
-compte pas le temps passé à attendre le réseau. Incident visé : les requêtes
-de 9 h 01 qui occupent un processus trente secondes ou plus pour rien. Ce
-qu'il ne résout pas : l'appel interrompu est peut-être quand même facturé côté
-fournisseur, et réessayer immédiatement coûte deux fois. La politique de
-réessai est un sujet en soi.
+serveur web et du proxy, au lieu d'hériter des trente secondes du framework, et
+on gère l'échec proprement. Le délai de PHP ne joue pas ce rôle : il ne compte
+pas le temps passé à attendre le réseau. Incident visé : les requêtes de 9 h 01
+qui occupent un processus trente secondes ou plus pour rien. Ce qu'il ne résout
+pas : l'appel interrompu est peut-être quand même facturé côté fournisseur, et
+réessayer immédiatement coûte deux fois. On revient sur la politique de réessai
+dans S3.2.
 
 **Cache et limites d'entrée.** Deux mesures simples. Le cache : si la note
 n'a pas changé, on renvoie le résumé déjà calculé au lieu de rappeler l'IA. La
@@ -61,11 +61,11 @@ de 9 h 05, et plus largement la facture. Ce qu'il ne résout pas : la qualité
 du résumé d'un texte tronqué, et le cas du texte qui change à chaque fois.
 
 **Ce qu'aucune de ces parades ne résout.** L'incident de mardi. Les résumés en
-anglais viennent d'un changement de modèle chez le fournisseur. Aucune file
-d'attente, aucun délai, aucun cache ne le détecte. Il faut utiliser un
-identifiant de modèle figé (pas un alias), mesurer la qualité des réponses
-dans le temps, et prévoir la migration : un modèle figé finit toujours par
-être retiré. C'est le sujet de S5.1.
+anglais viennent d'un changement de modèle chez le fournisseur. Les parades
+ci-dessus ne permettent pas de s'en rendre compte. Il faut utiliser un
+identifiant de modèle figé (pas un alias), mesurer la qualité des réponses dans
+le temps, et prévoir la migration : un modèle figé finit toujours par être
+retiré. C'est le sujet de S5.1.
 
 **Question bonus.** La limite de temps et le cache se mettent en place dans
 l'adaptateur `HttpLlmAdapter` ou dans sa configuration, sans que
@@ -73,12 +73,13 @@ l'adaptateur `HttpLlmAdapter` ou dans sa configuration, sans que
 du cas d'usage : il ne renvoie plus un résumé mais un accusé de réception. On
 ne peut donc pas le faire seulement dans l'adaptateur.
 
-**Erreurs fréquentes.** Proposer « un réessai automatique » contre le blocage de
-9 h : il relance un appel lent et payant, il aggrave la charge au lieu de la
-réduire. Proposer « plus de processus PHP-FPM » : cela repousse le seuil (mini-exercice
-de la section 2.1 de S1.2), le problème revient avec plus de clics. Laisser vide la
-colonne « ce qu'elle ne résout pas » : une parade sans limite connue est le
-signe que l'incident visé n'est pas clair.
+**Erreurs fréquentes.** Proposer « un réessai automatique » contre le blocage
+de 9 h : il relance un appel lent et payant, il aggrave la charge au lieu de la
+réduire. Proposer « plus de processus PHP-FPM » : cela repousse le seuil
+(mini-exercice de la section 2.1 de S1.2), le problème revient avec plus de
+clics. Laisser vide la colonne « ce qu'elle ne résout pas » : si vous ne
+trouvez aucune limite à votre parade, l'incident visé est sans doute mal
+défini.
 
 **Comment vérifier votre fiche.** Pour chaque ligne, l'incident cité (9 h,
 9 h 01, 9 h 05 ou mardi) doit se retrouver dans la section 2.1 de S1.2, la parade doit
