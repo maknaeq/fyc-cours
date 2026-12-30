@@ -1,6 +1,6 @@
 # Chapitre 03 : Rendre son appli fiable et surveillable
 
-> Durée estimée : _X min_ · Objectifs : _..._
+> Durée estimée : 3 h (dont 80 min de TP) · Objectifs : rendre résilient l'appel à l'IA (délais enchaînés, idempotence, retry borné, coupe-circuit, repli à trois niveaux), puis instrumenter l'agent avec une trace par requête, qui donne le coût, le modèle et la version de prompt.
 
 ## 1. Délais, files et idempotence
 
@@ -70,7 +70,7 @@ Avant de passer à la suite :
 - vérifiez l'ordre des trois délais à chaque changement de l'un d'eux ;
 - donnez une clé à toute demande qui écrit.
 
-Le [TP S3.1](tp-s3-1/README.md) met l'agent dans un job et fait constater l'absence de doublon. S3.2 ajoute le retry sur l'appel au modèle, à l'intérieur de ce job.
+Le TP de cette étape, [`tp-s3-1/`](tp-s3-1/README.md), met l'agent dans un job et fait constater l'absence de doublon. S3.2 ajoute le retry sur l'appel au modèle, à l'intérieur de ce job.
 
 ## 2. Retry, coupe-circuit et repli
 
@@ -208,13 +208,13 @@ Le prix est celui de Mistral Small 4, lu sur la [page du modèle](https://docs.m
 
 Laravel AI SDK, Spring AI et Resilience4j fournissent une partie de ces mécanismes. Le tableau de ce qu'ils font et de ce qui reste à écrire est dans `s3-2/extraits-sdk-resilience.md`. Les SDK des fournisseurs réessaient déjà : un retry de plus par-dessus multiplie les essais (2.2).
 
-### 2.7 Ce qu'il faut retenir de S3.2
+### 2.7 Ce qu'il faut retenir
 
 - Réessayez seulement les erreurs temporaires (réseau, 429 avec `Retry-After`, 503), avec un délai aléatoire croissant et plafonné, un nombre d'essais borné et un seul niveau de retry.
 - Gardez l'état du coupe-circuit dans un cache partagé : tous les processus arrêtent alors d'appeler un fournisseur en panne.
 - Prévoyez trois niveaux de repli, dont un mode sans IA qui rend un vrai service, et vérifiez-les avec une panne simulée.
 
-Vous écrivez ces trois décorateurs contre une doublure qui renvoie 429 et 503 ([TP S3.2](tp-s3-2/README.md)). S3.3 ajoute le journal qui montre combien de requêtes passent par le repli, et le TP S3.4 les branche sur l'agent.
+Vous écrivez ces trois décorateurs contre une doublure qui renvoie 429 et 503 : c'est le TP de cette étape, [`tp-s3-2/`](tp-s3-2/README.md). S3.3 ajoute le journal qui montre combien de requêtes passent par le repli, et le TP S3.4 les branche sur l'agent.
 
 <!-- S3.3 : Observer l'agent (section 3, FYC-109). À écrire. -->
 
@@ -285,5 +285,4 @@ L'[exercice 3](exercices.md) vous fait expliquer un coût à partir de traces, e
 
 ## 4. TP : instrumenter et couper le réseau
 
-La [fiche du TP S3.4](tp-s3-4/README.md) reprend le job de S3.1
-([TP S3.1](tp-s3-1/README.md)) et les décorateurs de S3.2 sur votre agent.
+La [fiche du TP](tp-s3-4/README.md) reprend le job de S3.1 et les décorateurs de S3.2 sur votre agent.

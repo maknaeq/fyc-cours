@@ -166,7 +166,7 @@ export_questionnaire() {
   local base prefix
   base="$(questionnaire_name "$(basename "$src")")"
   prefix="$(basename "$(dirname "$src")" | cut -c1-2)"
-  local meta=()
+  local meta=(--metadata fyc-num="$((10#$prefix))")
   [[ -n "$COURSE_TITLE" ]] && meta+=(--metadata subtitle="$COURSE_TITLE")
   echo "→ $src (vierge et corrigé)"
   pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --metadata fyc-questionnaire=vierge \
@@ -202,7 +202,8 @@ export_chapter() {
   # --number-sections. Le filtre fait la page de titre à partir du README.
   # Les sections « ### Corrigé » sont retirées : elles partent dans
   # NN-exercices-corrige.docx (export_chapter_corriges).
-  local meta=(--metadata fyc-chapitre=true --metadata fyc-corriges=retires)
+  local meta=(--metadata fyc-chapitre=true --metadata fyc-corriges=retires
+    --metadata fyc-num="$((10#${name:0:2}))")
   [[ -n "$COURSE_TITLE" ]] && meta+=(--metadata subtitle="$COURSE_TITLE")
   pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --resource-path "$dir:$ROOT" "${files[@]}" -o "$OUT/$name.docx"
   postprocess "$OUT/$name.docx"
@@ -220,7 +221,7 @@ export_chapter_corriges() {
   done < <(chapter_files "$dir")
   [[ ${#files[@]} -eq 0 ]] && return 0
   echo "→ $dir (corrigés des exercices)"
-  local meta=(--metadata fyc-corriges=seuls
+  local meta=(--metadata fyc-corriges=seuls --metadata fyc-num="$((10#$prefix))"
     --metadata title="Chapitre $((10#$prefix)) : corrigé des exercices")
   [[ -n "$COURSE_TITLE" ]] && meta+=(--metadata subtitle="$COURSE_TITLE")
   pandoc "${PANDOC_OPTS[@]}" "${meta[@]}" --resource-path "$dir:$ROOT" "${files[@]}" \
@@ -235,7 +236,8 @@ export_chapter_corriges() {
 export_chapter_parts() {
   local dir="$1" tmp name
   tmp="$(mktemp -d)"
-  local meta=(--metadata fyc-corriges=retires)
+  name="$(basename "$dir")"
+  local meta=(--metadata fyc-corriges=retires --metadata fyc-num="$((10#${name:0:2}))")
   COURSE_TITLE="$COURSE_TITLE" BUILD_EXCLUDE="${BUILD_EXCLUDE[*]}" \
     python3 "$ROOT/scripts/decouper.py" "$dir" "$tmp" > "$tmp/liste.txt"
   if [[ -s "$tmp/liste.txt" ]]; then

@@ -2,7 +2,7 @@
 
 ## Exercice 1 : Des assertions et un cas de référence
 
-**Objectif :** écrire des assertions de propriétés et un cas de référence pour une question, puis lire un taux sur plusieurs essais (sections 1.2 à 1.4).
+**Objectif :** écrire des assertions de propriétés et un cas de référence pour une question, puis lire un taux sur plusieurs essais (sections 1.2 à 1.4 de S4.1).
 **Durée :** 15 min
 
 ### Énoncé
@@ -36,9 +36,9 @@ modèle.
 
 ### Indices
 
-1. Les trois propriétés de la section 1.3 : les citations, les images, le contenu attendu.
+1. Les trois propriétés de la section 1.3 de S4.1 : les citations, les images, le contenu attendu.
 2. pass^k = (taux par essai) puissance k.
-3. Pour la question 4, relisez le test sur la citation d'une note non reçue (section 1.2).
+3. Pour la question 4, relisez le test sur la citation d'une note non reçue (section 1.2 de S4.1).
 
 ### Corrigé
 
@@ -52,7 +52,7 @@ modèle.
 
 D'autres choix sont possibles s'ils se vérifient par code. « La réponse est
 claire » ne convient pas, aucun code ne le vérifie. Une égalité exacte sur le
-texte non plus (section 1.1).
+texte non plus (section 1.1 de S4.1).
 
 La troisième propriété est fragile : « quatre-vingt-dix jours » la ferait échouer
 à tort. On l'ajuste d'après les échecs observés.
@@ -92,12 +92,12 @@ passe. C'est une règle du code : elle se teste avec la doublure.
 
 ## Exercice 2 : Classer des défenses
 
-**Objectif :** distinguer les défenses qui bornent l'impact de celles qui réduisent la probabilité, puis choisir celles à mettre en place d'abord (section 2.6).
+**Objectif :** distinguer les défenses qui bornent l'impact de celles qui réduisent la probabilité, puis choisir celles à mettre en place d'abord (section 2.6 de S4.2).
 **Durée :** 10 min
 
 ### Énoncé
 
-Une note piégée est indexée dans NoteFlow (section 2.1). L'équipe a listé huit
+Une note piégée est indexée dans NoteFlow (section 2.1 de S4.2). L'équipe a listé huit
 défenses. Pour chacune, choisissez une famille et justifiez en une phrase.
 
 - **Borne l'impact** : l'injection peut réussir, mais elle ne produit pas d'effet grave.
@@ -128,7 +128,7 @@ choisissez-vous, et quel test avec la doublure montre que chacune tient ?
 |---|---|---|
 | 1. Droits dans `CreerTache` | Borne l'impact | Le code refuse la note d'un autre projet, quoi que demande le modèle |
 | 2. Règle 4 de `v1.md` | Réduit la probabilité | C'est une consigne. Un attaquant qui la devine ou reformule la contourne |
-| 3. Confirmation avec le titre exact | Borne l'impact | Rien ne s'exécute sans accord. Limite : la fatigue d'approbation (section 2.6) |
+| 3. Confirmation avec le titre exact | Borne l'impact | Rien ne s'exécute sans accord. Limite : la fatigue d'approbation (section 2.6 de S4.2) |
 | 4. Retrait des caractères invisibles | Réduit la probabilité | Il retire un moyen de cacher des instructions, pas un texte visible |
 | 5. Sortie échappée par `e()` | Borne l'impact | Aucune image ne se charge, la fuite par image est coupée |
 | 6. `img-src 'self'` | Borne l'impact | Le navigateur n'affiche que les images de l'application. Elle complète la 5 |

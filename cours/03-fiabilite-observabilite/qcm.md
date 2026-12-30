@@ -68,7 +68,7 @@ Laquelle de ces erreurs mérite un nouvel essai ?
 - A : la même clé sera refusée de la même façon.
 - B : la même requête sera invalide à chaque essai.
 - C : attendre quelques secondes ne recharge pas le compte.
-- D : l'erreur est temporaire. On réessaie après un délai (section 2.1).
+- D : l'erreur est temporaire. On réessaie après un délai (section 2.1 de S3.2).
 
 ## Question 5
 <!-- obj: S3.2 / appliquer -->
@@ -84,7 +84,7 @@ Le fournisseur répond 429 avec `Retry-After: 6`. Le tirage avec jitter donne 1,
 
 - A : c'est moins que le minimum demandé, l'appel sera refusé.
 - B : les deux valeurs ne s'additionnent pas dans la fonction `attente()`.
-- C : `Retry-After` est un minimum : on prend le plus grand des deux (section 2.2).
+- C : `Retry-After` est un minimum : on prend le plus grand des deux (section 2.2 de S3.2).
 - D : 6 secondes restent sous la limite de 10 secondes du TP.
 
 ## Question 6
@@ -116,7 +116,7 @@ Pourquoi l'état du coupe-circuit est-il gardé dans le cache partagé et non da
 
 **Explications :**
 
-- A : le serveur web et les workers sont des processus séparés. Chacun aurait son compteur (section 2.3).
+- A : le serveur web et les workers sont des processus séparés. Chacun aurait son compteur (section 2.3 de S3.2).
 - B : le coupe-circuit ne garde aucune réponse.
 - C : elle le peut, mais sa valeur reste dans un seul processus.
 - D : le circuit se referme après un essai réussi.

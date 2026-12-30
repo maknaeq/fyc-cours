@@ -3,7 +3,7 @@
 Ce cours vous apprend à intégrer un agent IA dans une application web Laravel
 sans la rendre impossible à maintenir, à tester, à sécuriser et à exploiter.
 Vous faites évoluer un même projet, NoteFlow, une application de notes avec un
-agent, de la deuxième séance jusqu'à sa mise en ligne.
+agent, du chapitre 2 jusqu'à sa mise en ligne.
 
 Un choix structure les TP : vous n'utilisez pas de SDK d'IA. Vous écrivez
 chaque brique vous-même, puis vous la comparez à ce que font le Laravel AI SDK
@@ -30,15 +30,15 @@ et Spring AI.
 
 ## Le plan
 
-Quinze heures au total réparties en plusieurs séances.
+Quinze heures au total réparties en six chapitres.
 
-- **Chapitre 00 (45 min)** : présentation, test de positionnement, installation.
-- **Séance 1 (2 h 15)** : les bases de l'architecture web, et pourquoi l'IA les
+- **Chapitre 0 (45 min)** : présentation, test de positionnement, installation.
+- **Chapitre 1 (2 h 15)** : les bases de l'architecture web, et pourquoi l'IA les
   bouscule.
-- **Séance 2 (3 h)** : un agent IA, ça se construit comme un composant.
-- **Séance 3 (3 h)** : rendre son appli fiable et surveillable.
-- **Séance 4 (3 h)** : bien tester, et se méfier des attaques.
-- **Séance 5 (3 h)** : mettre en prod et conclure, avec le cas pratique et le
+- **Chapitre 2 (3 h)** : un agent IA, ça se construit comme un composant.
+- **Chapitre 3 (3 h)** : rendre son appli fiable et surveillable.
+- **Chapitre 4 (3 h)** : bien tester, et se méfier des attaques.
+- **Chapitre 5 (3 h)** : mettre en prod et conclure, avec le cas pratique et le
   test final.
 
 ## Avant de commencer
@@ -56,11 +56,11 @@ Pour les TP, un modèle d'IA gratuit qui tourne sur votre machine suffit :
 Llama, Qwen ou tout autre modèle que votre ordinateur peut faire tourner, lancé
 avec Ollama. Vous pouvez aussi brancher une IA en ligne, comme Mistral, pour
 comparer, mais ce n'est pas obligatoire. Un script vérifie que tout fonctionne :
-c'est la condition d'entrée en séance 1.
+c'est la condition d'entrée du chapitre 1.
 
 ## Comment suivre le cours
 
-Chaque séance suit le même rythme : un support écrit et quelques vidéos courtes
+Chaque chapitre suit le même rythme : un support écrit et quelques vidéos courtes
 (8 minutes au plus), un TP, puis des questions et un exercice.
 
 - **Les mini-exercices.** Chaque section du support se termine par un
@@ -69,11 +69,13 @@ Chaque séance suit le même rythme : un support écrit et quelques vidéos cour
 - **Les TP.** Chaque TP a un énoncé, un dépôt de départ et un corrigé. Essayez
   avant d'ouvrir le corrigé. Les dépôts sont cités dans la fiche de chaque
   chapitre.
-- **Le fil rouge.** NoteFlow apparaît en séance 2 et sert de base aux TP des
-  séances suivantes. La fiche du fil rouge, au chapitre 02, présente le cas.
+- **Le fil rouge.** NoteFlow apparaît au chapitre 2 et sert de base aux
+  TP des chapitres suivants. La [fiche du fil rouge](../02-construire-un-agent/fil-rouge.md)
+  présente le cas.
 - **Les ressources.** Chaque fiche de chapitre a une rubrique « Ressources » :
   elle renvoie vers la documentation officielle des notions qu'on manipule sans
   les enseigner.
-- **L'évaluation.** Des questions et au moins un exercice par séance, un cas
-  pratique et un test final d'environ 40 questions en séance 5, avec les
-  corrigés.
+- **L'évaluation.** Des questions et au moins un exercice par chapitre, un
+  [cas pratique](../05-mise-en-production/cas-pratique.md) et un
+  [test final](../05-mise-en-production/test-final.md) d'environ 40 questions, avec
+  les corrigés.

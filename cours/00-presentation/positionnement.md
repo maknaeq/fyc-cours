@@ -108,7 +108,7 @@ s'est-il passé ?
 **Explication :** 504 signifie *Gateway Timeout*. Le serveur qui vous répond
 attendait lui-même une réponse d'un autre serveur, et a renoncé. C'est le
 symptôme typique d'un appel trop long vers un fournisseur externe, sujet
-central de la première séance.
+central du chapitre 1.
 
 ## Question 7 : HTTP et API REST
 
@@ -192,7 +192,8 @@ température réglée à zéro. Que pouvez-vous attendre ?
 - B : trop fort dans l'autre sens. La plupart des réponses sont identiques, mais
   pas toutes, et on ne peut pas prévoir lesquelles.
 - C : juste. Conséquence pour vos tests : une assertion d'égalité sur le texte
-  généré est fragile. On y revient au chapitre 01 (section 2.2) et en séance 4.
+  généré est fragile. On y revient dans S1.2 (section 2.2)
+  et dans S4.1.
 
 ## Question 12 : Contenu du cours, délais d'un appel
 
@@ -212,7 +213,7 @@ interrompt l'appel ?
   le temps passé à attendre le réseau (documentation PHP, `set_time_limit`).
 - B : juste. Sans consigne, le client HTTP de Laravel abandonne au bout de trente
   secondes et lève une exception, donc une erreur 500. Personne n'a choisi ce
-  délai : il vient du framework. On le voit en vrai au chapitre 01 (section 2.1).
+  délai : il vient du framework. On le voit en vrai dans S1.2 (section 2.1).
 - C : le serveur web attendrait 60 secondes, mais le client HTTP a coupé avant,
   à 30.
 
@@ -233,8 +234,8 @@ Dans une architecture hexagonale, que désigne le mot « adaptateur » ?
 - B : ce rôle est celui d'une migration, sans rapport avec l'architecture
   hexagonale.
 - C : juste. Le port est une interface écrite par le métier, l'adaptateur
-  l'implémente avec une technologie. Le chapitre 01 (sections 1.3 et 1.4) en
-  fait l'objet du TP S1.3.
+  l'implémente avec une technologie. S1.1 (sections 1.3 et 1.4)
+  l'explique, et le TP S1.3 le met en pratique.
 
 ## Question 14 : Contenu du cours, texte piégé
 
@@ -255,22 +256,21 @@ résumer. Quelle affirmation est la plus exacte ?
   suffisante. Le modèle reçoit tout en texte, par le même canal.
 - C : juste. L'OWASP (LLM01:2026) place l'injection de prompt en tête des
   risques et note qu'il n'existe pas d'équivalent des requêtes paramétrées du
-  SQL. On s'en protège en bornant l'impact (droits, outils, données). C'est la
-  séance 4.
+  SQL. On s'en protège en bornant l'impact (droits, outils, données). C'est le sujet de S4.2.
 
 ## Votre résultat
 
 Le résultat porte sur les questions 1 à 10. « Je ne sais pas » compte comme une
 réponse non acquise.
 
-- **9 ou 10 bonnes réponses :** vous avez les pré-requis. Commencez la séance
-  1 après avoir suivi le guide d'installation.
+- **9 ou 10 bonnes réponses :** vous avez les pré-requis. Commencez le
+  chapitre 1 après avoir suivi le [guide d'installation](installation.md).
 - **6 à 8 :** vous pouvez suivre le cours. Relisez les explications des
   questions ratées et gardez sous la main la documentation de Laravel pour
   les points concernés, en particulier le conteneur de services (question 5),
-  qui revient à chaque séance.
+  qui revient à chaque chapitre.
 - **5 ou moins :** le cours risque d'être difficile à suivre. Avant de
   commencer, prenez le temps de revoir les bases de PHP objet et de Laravel
   (routes, contrôleurs, Eloquent, conteneur), et de refaire un premier
   projet simple avec Git. Une ressource par question est indiquée
-  dans la rubrique « Ressources », en fin du chapitre 0.
+  dans la [rubrique « Ressources »](README.md).

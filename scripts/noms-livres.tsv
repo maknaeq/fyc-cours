@@ -1,0 +1,44 @@
+# Noms des documents déposés dans le Drive (dossiers « Chapitre N »), lus par scripts/docx.lua.
+# Colonnes, séparées par une tabulation : chapitre, fichier du dépôt (#corrige pour un corrigé),
+# séquence, nom livré. Renommer un document dans le Drive : changer son nom ici.
+0	accueil.md		ETAPE 1 - Accueil et présentation.docx
+0	positionnement.md		ETAPE 2 - Test de positionnement.docx
+0	positionnement.md#corrige		ETAPE 2 - Test de positionnement (corrigé).docx
+0	installation.md		ETAPE 3 - Installation.docx
+0	README.md		RESSOURCES - Chapitre 0.docx
+1		S1.1	ETAPE 1 - Architectures web, les bases.docx
+1		S1.2	ETAPE 2 - Pourquoi l'IA complique les architectures.docx
+1		S1.3	fyc-tp.zip / TP-S1-enonce.md
+1	exercices.md		ETAPE 4 - Exercices.docx
+1	exercices.md#corrige		ETAPE 4 - Exercices (corrigé).docx
+1	README.md		RESSOURCES - Chapitre 1.docx
+2		S2.1	ETAPE 1 - Le contrat d'outil.docx
+2		S2.2	ETAPE 2 - Workflow ou agent.docx
+2		S2.3	ETAPE 3 - Récupérer l'information.docx
+2		S2.4	fyc-tp.zip / TP-S2-enonce.md
+2	fil-rouge.md		ETAPE 4 - Fil rouge NoteFlow.docx
+2	exercices.md		ETAPE 5 - Exercices.docx
+2	exercices.md#corrige		ETAPE 5 - Exercices (corrigé).docx
+3		S3.1	ETAPE 1 - Délais, files et idempotence.docx
+3		S3.2	ETAPE 2 - Retry, coupe-circuit et repli.docx
+3		S3.3	ETAPE 3 - Observer l'agent.docx
+3		S3.4	ETAPE 4 - TP instrumenter et couper le réseau.docx
+3	exercices.md		ETAPE 5 - Exercices.docx
+3	exercices.md#corrige		ETAPE 5 - Exercices (corrigé).docx
+3	qcm.md		ETAPE 6 - QCM.docx
+4		S4.1	ETAPE 1 - Tester un système non déterministe.docx
+4		S4.2	ETAPE 2 - Risques et sécurité d'un agent.docx
+4		S4.3	ETAPE 3 - TP la suite de tests de l'agent.docx
+4	exercices.md		ETAPE 4 - Exercices.docx
+4	exercices.md#corrige		ETAPE 4 - Exercices (corrigé).docx
+4	qcm.md		ETAPE 5 - QCM.docx
+5		S5.1	ETAPE 1 - Exploiter une IA en production.docx
+5		S5.2	ETAPE 2 - CI et déploiement.docx
+5	exercices.md		ETAPE 3 - Exercices.docx
+5	exercices.md#corrige		ETAPE 3 - Exercices (corrigé).docx
+5	cas-pratique.md	S5.3	ETAPE 4 - Cas pratique.docx
+5	cas-pratique.md#corrige		ETAPE 4 - Cas pratique (corrigé).docx
+5	qcm.md		ETAPE 5 - QCM.docx
+5	test-final.md		ETAPE 6 - Test final.docx
+5	test-final.md#corrige		ETAPE 6 - Test final (corrigé).docx
+5	README.md		RESSOURCES - Chapitre 5.docx

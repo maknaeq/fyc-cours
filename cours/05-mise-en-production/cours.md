@@ -22,7 +22,7 @@ Deux réglages changent le comportement de l'agent sans toucher au PHP : le mod�
 Pour changer de prompt ou de modèle :
 
 1. Créer `v2.md`, sans modifier `v1.md`.
-2. Rejouer le jeu de référence (chapitre 04) avec l'ancienne puis la nouvelle version.
+2. Rejouer le jeu de référence (S4.1) avec l'ancienne puis la nouvelle version.
 3. Comparer les taux de réussite, le coût et la durée.
 4. Passer la configuration à `v2`. Pour revenir en arrière, on remet `v1`.
 
@@ -33,13 +33,13 @@ resources/prompts/
     └── v2.md   # candidat, évalué avant de servir
 ```
 
-Après un changement de configuration en production, il faut relancer `php artisan optimize` puis recharger les workers (section 2.3).
+Après un changement de configuration en production, il faut relancer `php artisan optimize` puis recharger les workers (section 2.3 de S5.2).
 
 ### 1.2 Détecter un incident et une dérive
 
 Un **incident** est brutal : le fournisseur répond 503, tout le monde le voit. Une **dérive** est lente : les réponses se dégradent un peu chaque semaine, sans aucune erreur HTTP.
 
-Les traces du chapitre 03 donnent déjà de quoi surveiller : `resultat`, `duree_ms`, `cout_usd`, `modele_servi` et `prompt`.
+Les traces de S3.3 donnent déjà de quoi surveiller : `resultat`, `duree_ms`, `cout_usd`, `modele_servi` et `prompt`.
 
 | Alerte | Ce qu'on mesure | Seuil de départ | Type | Première action |
 |---|---|---|---|---|
@@ -67,11 +67,11 @@ Pour NoteFlow, un bandeau dans la page de l'agent suffit à rendre l'information
 
 Le RGPD s'applique dès que des données personnelles passent par l'agent. Avec un fournisseur en ligne, la question, le prompt et les extraits de notes placés dans le contexte sortent de votre infrastructure.
 
-- Envoyer seulement les extraits utiles, et seulement ceux que l'utilisateur a le droit de lire (séquence 2.3 du chapitre 02).
+- Envoyer seulement les extraits utiles, et seulement ceux que l'utilisateur a le droit de lire (section 3.4 de S2.3).
 - Ne pas journaliser les prompts ni les réponses complètes. Les traces gardent des mesures.
 - Si les données ne doivent pas sortir, utiliser un modèle local.
 
-### 1.4 Ce qu'il faut retenir de S5.1
+### 1.4 Ce qu'il faut retenir
 
 - Modèle épinglé et prompt versionné, évalués avant de changer.
 - Une alerte pour l'incident, une mesure de qualité pour la dérive.
@@ -154,7 +154,7 @@ Les fichiers complets, avec le `docker compose` de déploiement, sont dans
 
 ### 2.3 Déployer le worker de file
 
-L'agent peut tourner dans un job (`RunNoteAgent`, chapitre 03). Un worker est un processus qui reste en mémoire : après un déploiement, il exécute encore l'ancien code tant qu'on ne l'a pas redémarré ([Laravel, Queues](https://laravel.com/docs/13.x/queues)).
+L'agent peut tourner dans un job (`RunNoteAgent`, S3.1). Un worker est un processus qui reste en mémoire : après un déploiement, il exécute encore l'ancien code tant qu'on ne l'a pas redémarré ([Laravel, Queues](https://laravel.com/docs/13.x/queues)).
 
 Check-list de déploiement :
 
@@ -167,13 +167,13 @@ Check-list de déploiement :
 
 Le point 5 compte. `RunNoteAgent` a un `$timeout` de 150 secondes, et `retry_after` vaut 90 secondes par défaut. Il faut l'augmenter, par exemple avec `DB_QUEUE_RETRY_AFTER=180`. Sinon la file peut redonner à un worker un job encore en cours.
 
-`/up` ne dit rien du fournisseur de modèle. Ce sont les alertes de la section 1.2 qui le surveillent.
+`/up` ne dit rien du fournisseur de modèle. Ce sont les alertes de la section 1.2 de S5.1 qui le surveillent.
 
 ### 2.4 Encart : un modèle local en CI
 
 On peut lancer Ollama dans la CI avec un petit modèle. Cela vérifie que la chaîne fonctionne : format des réponses, appels d'outils, garde-fous. Cela ne mesure pas la qualité du modèle de production, car les résultats d'un modèle ne se transposent pas à un autre. Le téléchargement du modèle allonge aussi le job.
 
-### 2.5 Ce qu'il faut retenir de S5.2
+### 2.5 Ce qu'il faut retenir
 
 - L'étage 1 bloque, sans secret. L'étage 2 tourne à côté, avec le vrai modèle.
 - Après un déploiement, on recharge les workers.

@@ -2,7 +2,7 @@
 
 Au premier TP, un appel au modèle échoue. Est-ce votre code, ou votre machine ?
 Impossible de le savoir si l'environnement n'a jamais été vérifié. Ce guide vous
-fait installer quatre choses, puis les contrôle une par une, avant la séance 1.
+fait installer quatre choses, puis les contrôle une par une, avant le chapitre 1.
 Comptez 30 minutes, plus le temps de téléchargement du modèle.
 
 - **Docker Desktop** : fait tourner les TP et la base de données dans des
@@ -12,7 +12,7 @@ Comptez 30 minutes, plus le temps de téléchargement du modèle.
   sans compte, et c'est le choix conseillé pour tous les TP.
 - **PostgreSQL avec pgvector** : la base qui stockera les _embeddings_ (des
   textes transformés en listes de nombres, pour chercher par ressemblance),
-  utilisée dès la séance 2.
+  utilisée dès le chapitre 2.
 - **Une clé d'accès à une IA en ligne** : facultative, pour comparer avec un
   fournisseur en ligne.
 
@@ -52,15 +52,14 @@ BIOS (voir la page Docker Desktop ci-dessus).
    `http://localhost:11434` ([Ollama sur Windows](https://docs.ollama.com/windows)).
    Si vous avez une carte NVIDIA, Ollama demande un pilote en version 551.61 ou
    plus récente.
-2. Téléchargez le modèle des TP (2,0 Go, il gère les appels d'outils dont
-   la séance 2 a besoin) :
+2. Téléchargez le modèle des TP (2,0 Go, il gère les appels d'outils dont le chapitre 2 a besoin) :
 
    ```powershell
    ollama pull llama3.2:3b
    ```
 
    ([llama3.2, Ollama](https://ollama.com/library/llama3.2))
-3. Téléchargez aussi le modèle d'_embeddings_, que la séance 2 utilise pour
+3. Téléchargez aussi le modèle d'_embeddings_, que le chapitre 2 utilise pour
    chercher dans les notes (0,6 Go, Ollama 0.11.10 ou plus récent) :
 
    ```powershell
@@ -144,8 +143,7 @@ l'IA en ligne (étape 4), sans Ollama.
 ## 3. PostgreSQL avec pgvector
 
 L'extension **pgvector** ajoute à PostgreSQL un type de colonne pour les
-vecteurs et la recherche par ressemblance. On l'utilise à partir de la
-séance 2, mais on la vérifie maintenant.
+vecteurs et la recherche par ressemblance. On l'utilise à partir du chapitre 2, mais on la vérifie maintenant.
 
 Créez un dossier `fyc-env` et enregistrez-y le fichier `docker-compose.yml`
 fourni avec ce guide :
@@ -222,7 +220,7 @@ notes de test. Sans clé, tous les TP restent faisables avec Ollama.
 
 ## 5. Vérifier que tout est en place
 
-Quatre contrôles, un par brique. Chacun doit réussir avant la séance 1.
+Quatre contrôles, un par brique. Chacun doit réussir avant le chapitre 1.
 
 1. **Docker** : `docker run --rm hello-world` affiche le message de bienvenue.
 2. **Ollama** : `curl.exe http://localhost:11434/api/tags` liste vos deux modèles.
@@ -251,7 +249,7 @@ Le script ne modifie rien sur votre machine. Il affiche une ligne par point :
 
 - `[OK]` : le point est bon ;
 - `[AVERT]` : à regarder, sans bloquer (par exemple moins de 16 Go de mémoire) ;
-- `[ECHEC]` : à corriger avant la séance 1. La ligne dessous donne la commande
+- `[ECHEC]` : à corriger avant le chapitre 1. La ligne dessous donne la commande
   qui corrige.
 
 En plus des quatre contrôles, il fait un vrai appel au modèle et note le temps

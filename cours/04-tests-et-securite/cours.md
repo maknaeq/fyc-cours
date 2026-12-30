@@ -2,9 +2,9 @@
 
 > Durée estimée : 3 h (dont 80 min de TP) · Objectifs : tester l'agent avec une doublure, des assertions de propriétés et un jeu de référence, puis analyser ses risques (OWASP LLM 2026, règle de deux) et mettre en place des défenses qui bornent l'impact, testées de façon déterministe.
 
-Les mini-exercices sont à faire avant de lire la réponse. Le TP de la séquence
-S4.3 a son propre énoncé. Le cas qui sert de fil rouge, NoteFlow, est présenté
-dans `fil-rouge.md` du chapitre 02.
+Les mini-exercices sont à faire avant de lire la réponse. Le TP est dans
+S4.3. Le cas qui sert de fil rouge, NoteFlow, est présenté dans
+[`fil-rouge.md`](../02-construire-un-agent/fil-rouge.md).
 
 ## 1. Tester un système non déterministe
 
@@ -102,7 +102,7 @@ titre de tâche que le modèle propose.
 Pour la réponse d'un vrai modèle, on écrit des assertions sur ce qui doit rester
 vrai quel que soit le texte. Pour NoteFlow, trois propriétés : la réponse cite
 au moins une note, et seulement des notes que l'outil a renvoyées ; elle ne
-contient aucune image vers une adresse externe (2.2) ; pour la question sur la
+contient aucune image vers une adresse externe (section 2.2 de S4.2) ; pour la question sur la
 base de données, elle contient « PostgreSQL ». Hamel Husain appelle ces
 assertions le premier niveau d'évaluation : des tests unitaires à portée
 limitée, écrits à partir des erreurs réellement observées. Son exemple est un
@@ -181,7 +181,7 @@ Le **jeu de référence** est l'ensemble des cas qu'on rejoue pour mesurer l'age
 Un cas contient la question, l'utilisateur qui la pose, et ce qu'on vérifie : la
 ou les notes attendues, les propriétés, ou un « Je ne sais pas » attendu. Les
 cas viennent des erreurs réellement observées dans les traces (S3.3), pas de cas
-imaginés. NoteFlow en a cinq après S2.4 et sept après S3.4 ; la séquence les
+imaginés. NoteFlow en a cinq après le TP S2.4 et sept après S3.4 ; la séquence les
 complète à dix. Anthropic recommande de démarrer avec 20 à 50 tâches tirées
 d'échecs réels : dix suffisent pour s'exercer. Un bon cas est un cas où deux
 personnes qui connaissent le domaine donneraient le même verdict (même source).
@@ -220,7 +220,7 @@ celle de juin 2023 dans 51 %
 référence régulièrement, et à chaque changement de modèle ou de prompt, permet
 de repérer ce genre de baisse. S5.1 y revient (épinglage du modèle, migration).
 
-### 1.6 Ce qu'il faut retenir de S4.1
+### 1.6 Ce qu'il faut retenir
 
 - On n'écrit pas d'égalité exacte sur le texte d'un modèle, même à température 0.
 - Le code autour du modèle se teste avec la doublure. La réponse du modèle se
@@ -359,8 +359,7 @@ voit le titre exact avant d'accepter, ce qui suppose qu'il le lise (2.6).
 
 ![Fuite entre projets par le titre d'une tâche : cas déduit du code du TP, non testé.](assets/fuite-entre-projets.png){width=100%}
 
-**Mini-exercice (3 min).** On ajoute l'outil `lire_url(url)` de 1.6 du chapitre
-2, pour que l'agent ouvre les liens collés dans les notes. Que change-t-il pour
+**Mini-exercice (3 min).** On ajoute l'outil `lire_url(url)` de la section 1.6 de S2.1, pour que l'agent ouvre les liens collés dans les notes. Que change-t-il pour
 la règle de deux ?
 
 > **Réponse.** Une page web est une nouvelle entrée non fiable, mais [A] était
@@ -391,8 +390,8 @@ votre agent, puis comparez (10 min).
 |---|---|---|
 | LLM01 Prompt Injection | Un texte lu par le modèle change son comportement | Notes et question lues par le modèle (2.1). Consigne partielle, confirmation de `creer_tache` |
 | LLM02 Sensitive Information Disclosure | Des données confidentielles sortent par un canal non prévu : réponse, arguments d'outil, traces, journaux | Droits dans le `WHERE` (S2.3). Traces de S3.3 : ne pas y garder les prompts complets par défaut |
-| LLM03 Excessive Agency | Des actions dommageables à partir d'une sortie inattendue du modèle | Un seul outil qui écrit, avec confirmation. Pas d'outil large (1.6 du chapitre 2) |
-| LLM04 Supply Chain | Modèles, jeux de données et paquets tiers altérés | Paquets Composer, modèle Ollama téléchargé. Pas de serveur MCP. Versions épinglées (chapitre 0) |
+| LLM03 Excessive Agency | Des actions dommageables à partir d'une sortie inattendue du modèle | Un seul outil qui écrit, avec confirmation. Pas d'outil large (section 1.6 de S2.1) |
+| LLM04 Supply Chain | Modèles, jeux de données et paquets tiers altérés | Paquets Composer, modèle Ollama téléchargé. Pas de serveur MCP. Versions épinglées ([`installation.md`](../00-presentation/installation.md)) |
 | LLM05 Data and Model Poisoning | Des données d'entraînement, de fine-tuning ou d'index sont falsifiées | Tout membre peut écrire une note qui sera indexée (2.1) |
 | LLM06 Unbounded Consumption | Des appels excessifs et non contrôlés, qui coûtent cher ou bloquent le service | Plafond d'étapes et budget de tokens (S2.2), question limitée à 500 caractères |
 | LLM07 Misinformation | Une réponse fausse ou non fondée est crue et suivie d'effet | Réponse acceptée seulement si elle cite une note reçue, sinon « Je ne sais pas » |
@@ -519,7 +518,7 @@ l'agent s'arrête avant l'outil et une personne approuve, refuse ou modifie les
 arguments. Elle correspond à `RequiresApproval` du TP. Ce que la personne voit
 avant d'approuver reste à votre charge.
 
-### 2.7 Ce qu'il faut retenir de S4.2
+### 2.7 Ce qu'il faut retenir
 
 - Un texte lu par le modèle peut lui donner des ordres, qu'il vienne de
   l'utilisateur ou d'une note. Aucune défense connue ne règle cela de façon
@@ -536,5 +535,5 @@ que le modèle répond.
 
 ## 3. TP : la suite de tests de l'agent
 
-La [fiche du TP S4.3](s4-3/README.md) reprend le jeu de référence de S4.1 et les
+La [fiche du TP](s4-3/README.md) reprend le jeu de référence de S4.1 et les
 attaques de S4.2 pour en faire des tests.

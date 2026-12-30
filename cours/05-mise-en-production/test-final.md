@@ -1,6 +1,6 @@
 # Test final
 
-Quarante questions, 40 minutes. Elles couvrent les huit objectifs du cours, mélangés d'une séance à l'autre. Chaque question part d'une situation et n'a qu'une bonne réponse. Répondez à tout avant d'ouvrir le corrigé, puis lisez l'explication de chaque erreur.
+Quarante questions, 40 minutes. Elles couvrent les huit objectifs du cours, mélangés d'un chapitre à l'autre. Chaque question part d'une situation et n'a qu'une bonne réponse. Répondez à tout avant d'ouvrir le corrigé, puis lisez l'explication de chaque erreur.
 
 ## Question 1
 

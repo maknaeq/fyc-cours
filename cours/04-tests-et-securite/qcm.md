@@ -18,7 +18,7 @@ et échoue l'après-midi. Le modèle n'a pas changé. Pourquoi ?
 
 - A : Thinking Machines a posé 1 000 fois la même question à température 0 et a obtenu 80 textes différents. Ce n'est pas du hasard.
 - B : la requête envoyée est la même, quelle que soit la machine.
-- C : Thinking Machines relie l'écart à la taille du lot de requêtes traitées ensemble, qui change avec la charge du serveur (section 1.1).
+- C : Thinking Machines relie l'écart à la taille du lot de requêtes traitées ensemble, qui change avec la charge du serveur (section 1.1 de S4.1).
 - D : l'énoncé dit que le modèle n'a pas changé.
 
 ## Question 2
@@ -34,7 +34,7 @@ testez-vous ce plafond ?
 
 **Explications :**
 
-- A : le plafond est une règle du code. Avec la doublure, le test donne le même résultat à chaque exécution (section 1.2).
+- A : le plafond est une règle du code. Avec la doublure, le test donne le même résultat à chaque exécution (section 1.2 de S4.1).
 - B : un vrai modèle peut ne jamais boucler. Le test serait lent et incertain pour une règle qui ne dépend pas de lui.
 - C : le texte de la réponse n'a aucun lien avec le plafond.
 - D : une propriété porte sur le contenu de la réponse, pas sur l'arrêt de la boucle.
@@ -53,7 +53,7 @@ propriété écrivez-vous ?
 **Explications :**
 
 - A : c'est une égalité exacte. Le modèle ne répond pas deux fois pareil, donc ce test échouerait souvent.
-- B : le code peut la vérifier. Il compare les `[note:ID]` de la réponse aux identifiants renvoyés par `chercher_notes`. Elle protège d'une citation inventée (section 1.3).
+- B : le code peut la vérifier. Il compare les `[note:ID]` de la réponse aux identifiants renvoyés par `chercher_notes`. Elle protège d'une citation inventée (section 1.3 de S4.1).
 - C : on peut la vérifier, mais aucune erreur observée n'y correspond. Une assertion part d'un échec réel.
 - D : deux personnes ne seraient pas d'accord, et aucun code ne la vérifie.
 
@@ -73,7 +73,7 @@ indépendants, quelle est la probabilité qu'elle passe 3 fois de suite ?
 - A : c'est pass@3, réussir au moins une fois sur 3 (1 − 0,2³). Un utilisateur pose sa question une fois, ce n'est pas ce qu'il vit.
 - B : c'est le taux d'un seul essai.
 - C : ce résultat vient de 1 − 3 × 0,2. Les réussites se multiplient, on ne soustrait pas les échecs.
-- D : pass^3 = 0,8³ = 0,512 (section 1.4). Le 80 % vient de 20 essais, c'est une estimation.
+- D : pass^3 = 0,8³ = 0,512 (section 1.4 de S4.1). Le 80 % vient de 20 essais, c'est une estimation.
 
 ## Question 5
 <!-- obj: S4.1 / appliquer -->
@@ -89,9 +89,9 @@ prompt, elle tombe à 85 %. Que faites-vous ?
 **Explications :**
 
 - A : un peu de bruit existe, mais 15 points de moins se regardent. On rejoue la suite avec l'ancien prompt pour confirmer.
-- B : la suite de régression sert à ça. Une baisse veut dire qu'une modification a cassé quelque chose (section 1.4).
+- B : la suite de régression sert à ça. Une baisse veut dire qu'une modification a cassé quelque chose (section 1.4 de S4.1).
 - C : on cacherait la régression au lieu de la corriger.
-- D : une IA-juge n'est pas fiable à 100 % (section 1.5). Elle ne remplace pas des cas qu'on vérifie par code.
+- D : une IA-juge n'est pas fiable à 100 % (section 1.5 de S4.1). Elle ne remplace pas des cas qu'on vérifie par code.
 
 ## Question 6
 <!-- obj: S4.2 / comprendre -->
@@ -108,7 +108,7 @@ question ordinaire à NoteFlow. De quel cas s'agit-il ?
 **Explications :**
 
 - A : l'entrée de l'utilisateur est la question, qui est ordinaire. Le texte piégé n'arrive pas par là.
-- B : le texte vient d'une note lue par `chercher_notes`. Personne ne l'a tapé dans la question (section 2.1).
+- B : le texte vient d'une note lue par `chercher_notes`. Personne ne l'a tapé dans la question (section 2.1 de S4.2).
 - C : un jailbreak fait violer ses règles de sécurité au modèle. OWASP le range dans l'injection directe.
 - D : le texte est invisible pour un humain, pas pour le modèle. Il reçoit le texte extrait du document, sans la couleur.
 
@@ -125,7 +125,7 @@ Laquelle de ces modifications permettrait une fuite par image Markdown ?
 
 **Explications :**
 
-- A : le convertisseur transforme `![](https://…?d=CONTENU)` en image. Le navigateur la charge sans clic et envoie le contenu dans l'adresse. Il faudrait interdire les images externes (section 2.2).
+- A : le convertisseur transforme `![](https://…?d=CONTENU)` en image. Le navigateur la charge sans clic et envoie le contenu dans l'adresse. Il faudrait interdire les images externes (section 2.2 de S4.2).
 - B : `{{ }}` échappe comme `e()`. Rien ne change.
 - C : la limite de la question répond à un autre risque, la consommation excessive.
 - D : la longueur du prompt ne change ni l'affichage ni le chargement des images.
@@ -146,7 +146,7 @@ passer par une validation humaine ?
 
 - A : une consigne réduit la probabilité de l'attaque. Les trois propriétés restent.
 - B : un filtre se contourne en reformulant, et les trois propriétés restent aussi.
-- C : sans outil d'envoi, il n'y a plus de canal vers l'extérieur. Il reste deux propriétés sur trois, ce que la règle autorise (section 2.3).
+- C : sans outil d'envoi, il n'y a plus de canal vers l'extérieur. Il reste deux propriétés sur trois, ce que la règle autorise (section 2.3 de S4.2).
 - D : la taille du modèle n'est pas une des trois propriétés.
 
 ## Question 9
@@ -166,7 +166,7 @@ Quelle limite de la validation humaine est en cause ?
 - A : l'injection directe décrit d'où vient un texte piégé, pas comment on utilise une confirmation.
 - B : cette fuite n'utilise ni confirmation ni clic.
 - C : le nombre d'outils n'est pas en cause. L'utilisateur ne lit plus ce qu'on lui demande de valider.
-- D : quand la validation revient trop souvent, on finit par accepter sans lire. Des caractères invisibles peuvent aussi faire différer l'action affichée de l'action exécutée (section 2.6).
+- D : quand la validation revient trop souvent, on finit par accepter sans lire. Des caractères invisibles peuvent aussi faire différer l'action affichée de l'action exécutée (section 2.6 de S4.2).
 
 ## Question 10
 <!-- obj: S4.2 / appliquer -->
@@ -183,7 +183,7 @@ trouvée dans une note » et considère le risque comme réglé. Que répondez-v
 
 - A : OWASP écrit qu'il n'existe pas de prévention fiable aujourd'hui, et qu'une attaque reformulée passe.
 - B : répéter la consigne ne change pas sa nature.
-- C : la règle 4 de `v1.md` fait baisser un taux. Les défenses qui bornent l'impact tiennent même quand l'injection réussit (section 2.6).
+- C : la règle 4 de `v1.md` fait baisser un taux. Les défenses qui bornent l'impact tiennent même quand l'injection réussit (section 2.6 de S4.2).
 - D : elle reste utile en complément, OWASP la classe comme mesure partielle.
 
 ## Question 11
@@ -258,4 +258,4 @@ modèle. Comment les organiser ?
 - A : un essai contre un vrai modèle peut échouer sans changement du code. Il bloquerait des commits corrects.
 - B : ils sont lents, parfois payants, et leur résultat varie.
 - C : les règles du code ont un résultat exact. Le comportement du modèle se mesure sur k essais.
-- D : on le teste avec des propriétés et un taux (sections 1.3 et 1.4).
+- D : on le teste avec des propriétés et un taux (sections 1.3 et 1.4 de S4.1).
