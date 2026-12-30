@@ -120,10 +120,10 @@ Une API REST expose `GET /notes/42/summary`. Que fait cette requête ?
 - [ ] Elle remplace la note 42 par son résumé
 - [ ] Je ne sais pas
 
-**Explication :** en REST, `GET` lit une ressource et ne doit avoir aucun
-effet de bord. La création passerait par `POST`, la suppression par
-`DELETE`. Cette distinction compte quand une action déclenche un appel à une
-IA : lent et coûteux, il ne doit jamais se cacher derrière un `GET`.
+**Explication :** en REST, `GET` lit une ressource et ne doit avoir aucun effet
+de bord. La création passerait par `POST`, la suppression par `DELETE`. Cette
+distinction compte quand une action déclenche un appel à une IA : comme il est
+lent et coûteux, on ne le déclenche pas avec un `GET`.
 
 ## Question 8 : HTTP
 
@@ -251,7 +251,7 @@ résumer. Quelle affirmation est la plus exacte ?
 **Explications :**
 
 - A : un filtre de mots-clés se contourne par reformulation, traduction ou
-  encodage. Il peut aider, il ne règle rien seul.
+  encodage. Il peut aider, mais il ne suffit pas.
 - B : séparer les messages est nécessaire, mais n'est pas une défense
   suffisante. Le modèle reçoit tout en texte, par le même canal.
 - C : juste. L'OWASP (LLM01:2026) place l'injection de prompt en tête des

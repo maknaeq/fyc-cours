@@ -155,7 +155,7 @@ Spring AI nomme le fournisseur `gen_ai.system` et sa métrique de tokens `gen_ai
 ## À retenir
 
 - Un SDK fournit la durée, les tokens, le modèle servi et les outils. Le coût, la version du prompt et l'identifiant de requête restent à écrire.
-- Événements et observations peuvent contenir le texte des prompts et des outils. Les journaliser est une décision.
+- Événements et observations peuvent contenir le texte des prompts et des outils. Ne les écrivez dans le journal que si vous en avez vraiment besoin.
 - Gardez les mêmes noms de champs dans les trois cas, pour que vos requêtes de diagnostic survivent à un changement d'outil.
 
 ## Sources

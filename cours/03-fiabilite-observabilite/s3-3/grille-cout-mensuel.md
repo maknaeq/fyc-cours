@@ -27,7 +27,7 @@ Le coût d'un appel se calcule par catégorie de tokens, pas sur le total. Le La
 | Seuil d'alerte (80 % du budget) | 8 $ | |
 | Requêtes par mois au-delà desquelles le budget est dépassé (cas moyen) | environ 2 600 | |
 
-Le prix est celui de Mistral Small 4, lu sur la [page du modèle](https://docs.mistral.ai/models/mistral-small-4-0-26-03) le 22 décembre 2026. Un chiffre d'éditeur est un ordre de grandeur : relisez la page avant de vous en servir.
+Le prix est celui de Mistral Small 4, lu sur la [page du modèle](https://docs.mistral.ai/models/mistral-small-4-0-26-03) le 22 décembre 2026. Les prix changent : relisez la page avant de vous en servir.
 
 ## Le contexte grossit à chaque appel
 
@@ -44,7 +44,7 @@ Quand une requête coûte plus que prévu, regardez dans cet ordre : le nombre d
 
 **Mini-exercice (5 min).** L'équipe passe de 10 à 25 personnes, avec les mêmes usages et le budget de 10 $. Le budget est-il tenu ? À partir de combien de personnes l'alerte à 80 % se déclenche-t-elle ?
 
-> **Réponse.** Avec 25 personnes : 25 × 5 × 20 = 2 500 requêtes par mois. Coût moyen : 2 500 × 0,0038364 = 9,59 $. Le budget est tenu en moyenne, mais l'alerte à 8 $ est dépassée : elle se déclenche à environ 2 085 requêtes par mois, soit environ 21 personnes. Dans le pire cas (e = 3), 2 500 requêtes coûtent 20,70 $ : le budget est dépassé. Seules les traces de S3.3 disent dans quel cas on est.
+> **Réponse.** Avec 25 personnes : 25 × 5 × 20 = 2 500 requêtes par mois. Coût moyen : 2 500 × 0,0038364 = 9,59 $. Le budget est tenu en moyenne, mais l'alerte à 8 $ est dépassée : elle se déclenche à environ 2 085 requêtes par mois, soit environ 21 personnes. Dans le pire cas (e = 3), 2 500 requêtes coûtent 20,70 $ : le budget est dépassé. Pour savoir dans quel cas vous êtes, regardez vos traces (S3.3).
 
 ## Sources
 

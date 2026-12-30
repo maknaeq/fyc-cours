@@ -168,6 +168,6 @@ Que doit contenir par défaut la ligne de journal d'un outil ?
 **Explications :**
 
 - A : assez pour voir ce qui a été appelé et ce qui est lent, sans copier les données.
-- B : ils peuvent contenir le texte des notes. Les journaliser est une décision.
+- B : ils peuvent contenir le texte des notes. Ne les écrivez dans le journal que si vous en avez vraiment besoin.
 - C : même risque, avec plus de volume.
 - D : un secret n'a jamais sa place dans un journal.

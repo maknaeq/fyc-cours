@@ -133,6 +133,6 @@ citation. Chaque cas de référence a ses propres propriétés (exercice 1 de
 
 ## Limites
 
-Une question, un petit modèle, une machine, 20 essais : cette mesure ne dit rien
-de la qualité du modèle. `prompt.md` est une copie du prompt du TP S2.4, elle ne
-suit pas si ce prompt change.
+On a posé une seule question, 20 fois, à un petit modèle, sur une machine : on
+ne peut rien en conclure sur la qualité du modèle. `prompt.md` est une copie du
+prompt du TP S2.4, elle ne suit pas si ce prompt change.

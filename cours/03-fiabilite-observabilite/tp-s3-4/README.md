@@ -4,9 +4,7 @@ Durée : 45 min de construction et 15 min d'analyse, puis la correction. Point
 de départ : l'état fin S2 (branche `fyc-tp-s2-correction` du dépôt `fyc-tp`)
 avec les TP [S3.1](../tp-s3-1/README.md) et [S3.2](../tp-s3-2/README.md).
 
-Votre agent sait réessayer, couper et se replier, mais rien ne dit ce qu'il a
-fait. Vous ajoutez le journal, vous coupez le fournisseur en ligne, puis vous
-lisez ce qui s'est passé.
+Votre agent gère les pannes, mais on ne voit pas ce qu'il a fait. Vous ajoutez donc un journal, que vous relirez après avoir coupé le fournisseur en ligne.
 
 ## Préparation (5 min)
 

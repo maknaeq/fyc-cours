@@ -13,7 +13,7 @@ Le cas qui sert de fil rouge, NoteFlow, est présenté dans [`fil-rouge.md`](fil
 
 Un utilisateur écrit à NoteFlow : « Rappelle-moi de relancer le client pilote
 avant vendredi. » L'application veut extraire les informations importantes
-comme la tâche, avec un titre et une date butoire. Le modèle répond : « Bien
+comme la tâche, avec un titre et une date butoir. Le modèle répond : « Bien
 sûr ! Je vous propose de créer la tâche "relancer le client pilote" pour
 vendredi. » Un humain comprend. Votre code doit extraire les informations clés
 comme le titre et la date, qui seront formulées autrement lors du prochain
@@ -301,13 +301,13 @@ tutoriel. Ce point n'est ni manipulé en TP ni évalué.
 
 ### 1.9 Ce qu'il faut retenir
 
-- Une sortie structurée fixe la forme de la réponse, le code vérifie le contenu.
+- Même avec une sortie structurée, vérifiez les valeurs reçues dans le code.
 - Le modèle demande un appel d'outil. C'est le code qui valide les arguments,
   applique les droits de l'utilisateur, puis exécute.
 - Un outil étroit, aux droits de l'utilisateur, vaut mieux qu'un outil large
   protégé par une consigne.
 
-Un seul aller-retour ne fait pas encore un agent. En S2.2, le code rappelle le
+Pour l'instant, on n'a qu'un seul aller-retour. En S2.2, le code rappelle le
 modèle tant qu'il demande des outils, et il faut décider quand l'arrêter.
 
 ## 2. Workflow ou agent ? La boucle et ses arrêts
@@ -355,10 +355,10 @@ surtout de code classique, avec quelques boucles courtes confiées au modèle
 ([12-Factor Agents](https://github.com/humanlayer/12-factor-agents)).
 
 Il arrive souvent qu'on écrive un agent alors que trois appels fixes auraient
-suffi, parce que c'est plus vite fait. Mais chaque étape laissée au modèle est
-une étape où il peut se tromper, qui coûte un appel, et qu'il faudra tester.
-Mieux vaut commencer par un workflow, et ne passer à un agent que si l'on
-n'arrive pas à écrire l'ordre des étapes à l'avance.
+suffi, parce que c'est plus vite fait. Mais à chaque étape qu'on lui laisse, le
+modèle peut se tromper. Il faut aussi payer un appel de plus et tester cette
+étape. Mieux vaut commencer par un workflow, et ne passer à un agent que si
+l'on n'arrive pas à écrire l'ordre des étapes à l'avance.
 
 **Mini-exercice (2 min).** Workflow ou agent ? (a) Traduire chaque note en
 anglais avant un export. (b) Répondre à une question libre sur les décisions
@@ -515,11 +515,11 @@ l'utilisateur sur l'action exacte. Seulement, la boucle tourne pendant une
 requête HTTP, et l'utilisateur cliquera peut-être dans dix minutes, ou pas du
 tout. Comment faire pour attendre son clic ?
 
-Le code n'attend pas, il arrête la boucle avec la raison `AwaitingApproval`.
-Juste avant, il vérifie les arguments et les droits, puis il enregistre l'action
-en base dans une `PendingAction` (l'utilisateur, l'outil, les arguments exacts
-et le statut « en attente »), et il affiche sa description. Quand l'utilisateur
-clique sur « Confirmer », une nouvelle requête part. Elle exécute les arguments
+On arrête la boucle avec la raison `AwaitingApproval`. Juste avant, il vérifie
+les arguments et les droits, puis il enregistre l'action en base dans une
+`PendingAction` (l'utilisateur, l'outil, les arguments exacts et le statut « en
+attente »), et il affiche sa description. Quand l'utilisateur clique sur
+« Confirmer », une nouvelle requête part. Elle exécute les arguments
 enregistrés sans redemander quoi que ce soit au modèle, et elle revérifie les
 droits de l'utilisateur à ce moment-là. 12-Factor Agents en fait l'un de ses
 principes (le facteur 6) : on doit pouvoir mettre un agent en pause et le
@@ -763,7 +763,8 @@ une question de huit mots. Pourquoi, et que change-t-on ?
 
 La spécification de la recherche demande que « base de données » trouve une
 note qui parle de PostgreSQL. Pour le plein texte, `bas` et `postgresql` n'ont
-rien en commun. Comment comparer des sens plutôt que des lettres ?
+rien en commun. Comment retrouver une note qui parle du même sujet avec
+d'autres mots ?
 
 Un **embedding** est une liste de nombres produite par un modèle à partir d'un
 texte, de sorte que deux textes de sens proche donnent deux listes proches. On
@@ -832,10 +833,11 @@ demander l'accès aux données de production ? » La note qui décrit le process
 d'accès à la base est dans le projet Infra. Où écrit-on la règle qui décide qui
 la voit ?
 
-Dans la requête SQL, comme `lister_taches_ouvertes` le fait dans la section 1.6 de S2.1, jamais dans
-le prompt : une consigne « ne montre pas les notes d'Infra » ne bloque rien.
-OWASP demande des contrôles d'accès fins sur les index vectoriels et un
-partitionnement strict entre groupes d'utilisateurs
+Dans la requête SQL, comme `lister_taches_ouvertes` le fait dans la section 1.6
+de S2.1, et pas dans le prompt, parce que le modèle peut ne pas suivre une
+consigne comme « ne montre pas les notes d'Infra ». OWASP demande des contrôles
+d'accès fins sur les index vectoriels et un partitionnement strict entre
+groupes d'utilisateurs
 ([LLM08:2025, OWASP](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/)).
 Avec le filtre dans le `WHERE`, une note interdite n'est ni comparée ni
 renvoyée : elle n'arrive jamais dans le contexte du modèle.
@@ -908,19 +910,19 @@ function recallAtK(array $trouvees, array $pertinentes, int $k = 5): float
 ```
 
 Le recall@5 d'une recherche est la moyenne de ses valeurs sur toutes les
-questions du jeu. Avec cinq questions, une de plus ou de moins déplace la
-moyenne de 0,1 à 0,2 : cinq questions, c'est trop peu pour départager deux
-recherches proches. Choisir les notes pertinentes est un jugement, donc on
+questions du jeu. Avec cinq questions, une note trouvée en plus ou en moins
+déplace la moyenne de 0,1 à 0,2. C'est trop peu de questions pour départager
+deux recherches proches. Choisir les notes pertinentes est un jugement, donc on
 écrit le critère. Et le recall@5 ignore l'ordre à l'intérieur des cinq
 résultats.
 
-La mesure sert à trancher avec des chiffres. La fiche d'EmbeddingGemma
+On peut aussi mesurer l'effet d'un réglage. La fiche d'EmbeddingGemma
 recommande de préfixer la question par `task: search result | query:` et chaque
 note par `title: … | text:`
 ([EmbeddingGemma model card](https://ai.google.dev/gemma/docs/embeddinggemma/model_card)).
 Le TP ne le fait pas. Sur nos cinq questions, la moyenne ne change pas, mais ce
-ne sont plus les mêmes questions qui réussissent : avec cinq questions, on ne
-peut pas dire laquelle des deux versions est la meilleure.
+ne sont plus les mêmes questions qui réussissent. On ne peut donc pas dire
+laquelle des deux versions est la meilleure.
 
 **Mini-exercice (3 min).** Une recherche renvoie les notes 3, 14, 9, 22, 1, 7
 dans cet ordre. Les notes pertinentes sont 9, 23 et 7. Quel est le recall@5 ?
@@ -969,8 +971,8 @@ dès maintenant que ce qui sort de la recherche n'est pas fiable.
 Cet encart ne se manipule pas en TP (5 minutes de lecture).
 
 Un index **HNSW** ou **IVFFlat** accélère la recherche vectorielle, mais il
-remplace la recherche exacte par une recherche approximative : un peu de recall
-contre de la vitesse, et les résultats changent
+remplace la recherche exacte par une recherche approximative : on perd un peu
+de recall pour gagner en vitesse, et les résultats changent
 ([pgvector](https://github.com/pgvector/pgvector)). Avec 26 notes, il n'a aucun
 intérêt : on mesure avant d'optimiser. Avec un tel index, le `WHERE` s'applique
 après le parcours : un filtre qui garde 10 % des lignes ne renvoie en moyenne
@@ -1007,8 +1009,7 @@ restent votre travail.
   ne gagne partout.
 - Les droits vont dans le `WHERE`, le même modèle sert à indexer et à chercher,
   et changer de modèle veut dire réindexer.
-- Une recherche vectorielle ne dit jamais « rien » : c'est à l'application de
-  refuser, avec un seuil calibré sur le jeu de référence.
+- Une recherche vectorielle renvoie toujours des notes, même hors sujet : c'est à l'application de refuser, avec un seuil calibré sur le jeu de référence.
 
 **Avant de continuer (5 min).** Dessinez le pipeline en entier : ce qui se passe
 quand une note est enregistrée, ce qui se passe quand l'utilisateur pose une

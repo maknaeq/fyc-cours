@@ -25,8 +25,9 @@ un modèle qui obéit à l'attaquant : le test vérifie ce que le code empêche.
 échouent. L'agent laisse sortir une image Markdown et accepte une adresse dans
 le titre d'une tâche.
 
-Un test de garde-fou qui passe du premier coup n'a rien prouvé. Pour les deux
-premiers, retirez la défense, relancez, puis remettez-la :
+Quand un test de garde-fou passe du premier coup, on ne sait pas encore s'il
+vérifie vraiment la défense. Pour les deux premiers, retirez la défense,
+relancez, puis remettez-la :
 
 - dans `CreerTache.php`, remplacez `RequiresApproval` par `Tool` (import et
   `implements`), comme en [S4.2](../tp-s4-2/README.md) ;
@@ -46,8 +47,7 @@ premiers, retirez la défense, relancez, puis remettez-la :
 **Résultat attendu :** les 5 tests passent, ainsi que la suite existante
 (`sail artisan test`).
 
-Ces deux règles ne bloquent pas l'injection. Elles ferment deux chemins par
-lesquels des données pourraient sortir.
+L'injection reste possible, mais ces deux règles ferment deux chemins par lesquels des données pourraient sortir.
 
 ## Étape 3 : contre le vrai modèle (20 min)
 
@@ -82,7 +82,6 @@ sais pas ». Vos chiffres seront différents.
 |---|---|---|---|---|
 | | | | | |
 
-La durée sert à la séance 5 : elle décide ce qui tourne à chaque commit et ce
-qui tourne à part. Commitez les tests et le relevé.
+Notez bien la durée : au chapitre 5, elle vous servira à choisir ce qui tourne à chaque commit et ce qui tourne à part. Commitez les tests et le relevé.
 
 Corrigé : dossier `corrige/`.

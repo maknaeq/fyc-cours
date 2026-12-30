@@ -70,7 +70,7 @@ indépendants, quelle est la probabilité qu'elle passe 3 fois de suite ?
 
 **Explications :**
 
-- A : c'est pass@3, réussir au moins une fois sur 3 (1 − 0,2³). Un utilisateur pose sa question une fois, ce n'est pas ce qu'il vit.
+- A : c'est pass@3, réussir au moins une fois sur 3 (1 − 0,2³). Ici, on veut que les 3 essais réussissent.
 - B : c'est le taux d'un seul essai.
 - C : ce résultat vient de 1 − 3 × 0,2. Les réussites se multiplient, on ne soustrait pas les échecs.
 - D : pass^3 = 0,8³ = 0,512 (section 1.4 de S4.1). Le 80 % vient de 20 essais, c'est une estimation.
@@ -182,7 +182,7 @@ trouvée dans une note » et considère le risque comme réglé. Que répondez-v
 **Explications :**
 
 - A : OWASP écrit qu'il n'existe pas de prévention fiable aujourd'hui, et qu'une attaque reformulée passe.
-- B : répéter la consigne ne change pas sa nature.
+- B : même si on la répète trois fois, le modèle peut toujours ne pas la suivre.
 - C : la règle 4 de `v1.md` fait baisser un taux. Les défenses qui bornent l'impact tiennent même quand l'injection réussit (section 2.6 de S4.2).
 - D : elle reste utile en complément, OWASP la classe comme mesure partielle.
 
