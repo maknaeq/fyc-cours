@@ -90,7 +90,7 @@ support du 50 % s'ajoute à cette table avec son relecteur.
 
 **Script vidéo**
 
-- [ ] La voix tient dans la durée à 140 mots par minute.
+- [ ] La durée estimée vient de `scripts/duree_video.py` et ne dépasse pas 8 min.
 - [ ] La ligne « Place dans le parcours » est exacte.
 - [ ] Le ton est celui d'une personne qui parle à une autre : lu à voix haute, on
       ne bute sur aucune phrase.

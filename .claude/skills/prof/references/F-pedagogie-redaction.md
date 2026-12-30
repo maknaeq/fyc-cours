@@ -323,12 +323,12 @@ une action, lecture chronométrée). Ce qui suit la complète sur cinq points :
 le débit, la durée et le découpage, la structure selon le format, le live
 coding, et le lien avec l'écrit et les sous-titres.
 
-### 3.1 Débit : garder 140 mots/min pour budgéter, ne pas ralentir à l'oral
+### 3.1 Débit : estimer avec les vidéos du groupe, ne pas ralentir à l'oral
 
-La skill fixe 140 mots par minute pour calculer la longueur d'un script. On
-garde ce chiffre comme **budget** : il laisse de la marge pour les silences,
-les démonstrations et les incrustations. Mais il ne faut pas en faire une
-consigne de diction. Dans l'étude edX, le débit allait de 48 à 254 mots/min
+La durée d'un script s'estime avec `scripts/duree_video.py`, calé sur les vidéos
+déjà montées du groupe. L'ancien repère de 140 mots par minute donnait des
+durées trop longues de 60 % en moyenne. Le débit mesuré n'est pas une consigne
+de diction. Dans l'étude edX, le débit allait de 48 à 254 mots/min
 (moyenne 156) et, à durée égale, l'engagement augmentait avec le débit ; les
 auteurs conseillent de rassurer les enseignants : inutile de ralentir
 volontairement [Guo14].
@@ -346,10 +346,10 @@ la durée, transcriptions automatiques, donc ordre de grandeur seulement) :
 | Fireship, Laravel in 100 Seconds | en | 471 | 2:21 | ~200 mots/min |
 | Karpathy, Intro to LLMs | en | 12 151 | 59:48 | ~205 mots/min |
 
-Conséquence pratique : un script de 6 minutes à 140 mots/min (840 mots) dit
-naturellement durera plutôt 4 min 30 à 5 min. Tant mieux : la marge sert aux
-démonstrations. En screencast, on compte uniquement le texte parlé et on
-ajoute le temps de frappe et d'exécution, estimé en répétant la démo.
+Les vidéos montées du groupe sont dans le même ordre de grandeur : 229 mots/min
+en moyenne sur 19 vidéos (relevé du 30/12/2026). Un script de 840 mots dure donc
+un peu moins de 4 minutes, pas 6. En screencast, on compte uniquement le texte
+parlé ; les attentes sont coupées ou accélérées au montage.
 
 ### 3.2 Durée et découpage
 
