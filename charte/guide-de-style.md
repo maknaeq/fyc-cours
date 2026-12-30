@@ -227,7 +227,7 @@ Un fichier par vidéo dans `cours/NN-slug/videos/` :
 ```markdown
 # Vidéo : Titre
 
-- Durée cible : X min (max 8)
+- Durée estimée : environ X:XX (`scripts/duree_video.py`, max 8 min)
 - Intervenant : ...
 - Format : face caméra / screencast / live-coding
 

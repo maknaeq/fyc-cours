@@ -54,6 +54,7 @@ Détail dans `README.md` et `ressources/presentation-projet-fyc-26-27.pdf`.
 scripts/build.sh                 # export docx de tout
 scripts/build.sh cours/01-xxx    # export d'un chapitre
 scripts/stats.sh                 # signes, pages équivalentes, durées par chapitre
+scripts/duree_video.py x.md      # durée d'une vidéo d'après son script et les vidéos déjà montées
 ```
 
 ## Skills projet
