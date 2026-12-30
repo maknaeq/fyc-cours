@@ -9,7 +9,7 @@
 
 Vous avez construit NoteFlow du chapitre 2 au chapitre 4 : un agent qui retrouve des notes, en étoffe, et propose des tâches, derrière un port, avec une recherche sur pgvector, des traces, des tests et une chaîne de déploiement. Une équipe produit de 5 à 10 personnes veut le mettre en service. Son responsable technique vous demande une **fiche d'architecture de deux pages** pour décider s'il valide votre approche.
 
-Il ne veut pas lire ce que fait votre code. Il veut savoir pourquoi il est fait comme ça, et ce qui l'a fait changer d'avis en route. Pour chaque rubrique, la fiche donne donc trois choses, dans cet ordre : le **choix** retenu, l'**alternative écartée**, et la **raison**, appuyée sur un fait que vous avez vu (une mesure, une trace, un test, un coût).
+Il ne lira pas votre code. Il veut comprendre vos choix, et savoir à quels moments vous avez changé d'avis. Pour chaque rubrique, la fiche donne donc trois choses, dans cet ordre : le **choix** retenu, l'**alternative écartée**, et la **raison**, appuyée sur un fait que vous avez vu (une mesure, une trace, un test, un coût).
 
 **Les six rubriques**
 
@@ -82,20 +82,20 @@ Cette fiche est une réponse possible, pas la seule. Elle s'appuie sur ce que le
 *Choix :* un agent borné pour l'assistant, où l'utilisateur pose une question libre et où l'enchaînement des outils (chercher des notes, lister les tâches ouvertes, proposer une tâche) n'est pas connu d'avance. Un workflow pour le traitement du soir des comptes-rendus : trouver les actions (modèle), vérifier, proposer (code). L'agent a un plafond d'étapes, un budget de tokens, et ne crée aucune tâche sans une confirmation qui montre l'action exacte.
 *Alternative écartée :* un agent partout, y compris pour les comptes-rendus du soir.
 *Raison :* pour les comptes-rendus, deux des trois étapes sont des règles fixes que le code applique mieux que le modèle (doublon, membre du projet, date valide). Laisser le modèle les enchaîner ajoute des appels, du coût et une chance de se tromper, pour rien. L'agent se justifie là où la question détermine les outils.
-*Commentaire : la fiche ne défend pas l'agent par principe. Elle le limite à ce qui le demande, et nomme ce qui le borne.*
+*Commentaire : la fiche garde l'agent pour les questions libres, et dit ce qui le limite.*
 
 **Rubrique 3. Récupération.**
 *Choix :* garder les deux recherches. Le plein texte (PostgreSQL) est le repli de S3.2. La recherche vectorielle (pgvector, `embeddinggemma`, un vecteur par note, puisque les notes sont courtes) couvre les questions éloignées des mots de la note. Le filtre des droits est dans la requête SQL.
 *Alternative écartée :* ne garder que la recherche vectorielle, parce qu'elle a le meilleur recall.
 *Raison :* sur nos cinq questions de référence, le recall@5 vaut 0,70 en plein texte et 0,80 en vectoriel. L'écart est d'une demi-note sur une question, ce qui ne prouve pas qu'une recherche soit meilleure. En revanche les deux ne se trompent pas aux mêmes endroits : sur la question 5, le plein texte trouve la note 6 et le vectoriel obtient 0. Et sur une question hors corpus, le vectoriel renvoie quand même cinq notes (meilleure similarité 0,10) : un seuil autour de 0,2, calibré sur ces mêmes questions, est nécessaire.
-*Commentaire : la fiche cite ses chiffres et leur limite (cinq questions). Elle ne conclut pas plus que la mesure ne permet.*
+*Commentaire : la fiche cite ses chiffres et leur limite (cinq questions). Elle reste prudente dans sa conclusion.*
 
 **Rubrique 4. Résilience, observabilité et coût.**
 *Choix :* trois niveaux de repli. L'IA en ligne, puis l'IA locale, puis un mode sans IA qui retrouve des notes par le plein texte. `creer_tache` porte une clé d'idempotence, pour qu'un nouvel essai ne crée pas de doublon. Chaque requête produit une trace (un span par appel au modèle, par outil et par recherche) avec ses tokens et son coût.
 *Alternative écartée :* un simple nouvel essai automatique sur toute erreur.
 *Raison :* un nouvel essai sans limite aggrave une panne du fournisseur et, sans clé d'idempotence, crée une tâche en double. La trace permet de répondre, après coup, à « pourquoi cette requête a-t-elle coûté cela ».
 *Coût mensuel estimé.* Hypothèses : 8 personnes, 10 requêtes par jour et par personne, 21 jours par mois, soit 1 680 requêtes. Trois appels au modèle par requête, avec 3 000 tokens en entrée et 300 en sortie à chaque appel. Prix du modèle en ligne `mistral-small-2603`, relevés sur la documentation de Mistral le 20/12/2026 : 0,15 $ par million de tokens en entrée, 0,60 $ en sortie. Une requête coûte 9 000 x 0,15 / 1 000 000 + 900 x 0,60 / 1 000 000 = 0,00189 $. Le mois : 1 680 x 0,00189 = **environ 3,20 $**. Avec cinq appels par requête au lieu de trois, environ 5,30 $. Ce chiffre est un ordre de grandeur, très sensible au nombre d'appels et à la taille du contexte : c'est la trace qui dira le vrai chiffre. Les embeddings tournent en local, sans coût d'API.
-*Commentaire : la fiche donne ses hypothèses, date son prix et dit ce qui ferait varier le résultat. Un coût sans hypothèses ne se discute pas.*
+*Commentaire : la fiche donne ses hypothèses, date son prix et dit ce qui ferait varier le résultat. Sans ces hypothèses, on ne pourrait pas vérifier le calcul.*
 
 **Rubrique 5. Tests et sécurité.**
 *Choix :* des tests déterministes avec la doublure, qui vérifient le cas normal et les garde-fous. Quatre cas : une injection directe (dans la question), une injection indirecte (texte piégé dans une note indexée), aucune image externe dans la sortie, et la recherche qui ne renvoie pas les notes d'un autre projet. Contre un vrai modèle, les mêmes cas sont rejoués plusieurs fois et donnent un taux, pas une preuve.
@@ -106,13 +106,13 @@ Cette fiche est une réponse possible, pas la seule. Elle s'appuie sur ce que le
 **Rubrique 6. Mise en production.**
 *Choix :* une chaîne en deux étages. À chaque commit, les tests déterministes avec la doublure, sans clé ni réseau, qui bloquent. À côté, planifiée, la suite contre un vrai modèle, qui ne bloque pas mais alerte. L'agent tourne dans un worker, déployé avec son application. Des alertes surveillent le taux de repli, le coût par requête et le taux de réussite du jeu de référence, pour voir une dérive lente. Les utilisateurs savent qu'ils parlent à un assistant IA (article 50 de l'AI Act).
 *Alternative écartée :* lancer tous les tests, vrai modèle compris, à chaque commit.
-*Raison :* un vrai modèle donne un résultat qui varie d'un essai à l'autre et coûte à chaque exécution : un test qui échoue au hasard apprend à ignorer la chaîne. La mise à jour d'un modèle par son fournisseur est une modification de l'application que nous ne contrôlons pas : seule la suite planifiée la voit.
+*Raison :* un vrai modèle donne un résultat qui varie d'un essai à l'autre et coûte à chaque exécution : si un test échoue au hasard, l'équipe finit par ne plus regarder la CI. La mise à jour d'un modèle par son fournisseur est une modification de l'application que nous ne contrôlons pas : seule la suite planifiée la voit.
 *Commentaire : la raison relie la chaîne à une propriété de l'agent (le non-déterminisme), pas à une habitude d'équipe.*
 
 #### Les erreurs fréquentes
 
 - **Décrire au lieu de justifier.** « Nous avons utilisé pgvector avec embeddinggemma » est une description. Il manque l'alternative et la raison.
-- **Une alternative de façade.** « Nous avons écarté une solution sans IA » : personne n'y pensait. Écrivez celle que votre voisin aurait choisie.
+- **Proposer une alternative que personne n'aurait choisie**, comme « une solution sans IA ». Prenez plutôt celle qu'un autre groupe aurait pu retenir.
 - **Un chiffre sans sa limite.** Un recall de 0,80 sur cinq questions ne classe pas deux méthodes. Dites-le.
 - **Un coût sans hypothèses.** Le nombre d'appels par requête change le résultat de 60 % ici (3 appels, puis 5).
 - **Un argument d'autorité.** « C'est la bonne pratique » ne répond pas à « pourquoi ici ».

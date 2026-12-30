@@ -503,7 +503,7 @@ Votre assistant documentaire reçoit une question sans rapport avec le corpus. L
 
 - A : La recherche classe toujours du plus proche au plus lointain : c'est à l'application de refuser.
 - B : L'index est à jour : le problème est que la question n'a pas de réponse dans le corpus.
-- C : Dix passages hors sujet restent hors sujet, et coûtent plus de tokens.
+- C : On ajouterait seulement cinq passages hors sujet, avec plus de tokens à payer.
 - D : Un seuil dépend du modèle et du corpus. Sur les notes du cours, 0,7 écartait les bonnes réponses.
 
 ## Question 29

@@ -5,9 +5,8 @@ sans la rendre impossible à maintenir, à tester, à sécuriser et à exploiter
 Vous faites évoluer un même projet, NoteFlow, une application de notes avec un
 agent, du chapitre 2 jusqu'à sa mise en ligne.
 
-Un choix structure les TP : vous n'utilisez pas de SDK d'IA. Vous écrivez
-chaque brique vous-même, puis vous la comparez à ce que font le Laravel AI SDK
-et Spring AI.
+Dans les TP, vous n'utilisez pas de SDK d'IA. Vous écrivez chaque brique
+vous-même, puis vous la comparez à ce que font le Laravel AI SDK et Spring AI.
 
 ## Ce que vous saurez faire
 

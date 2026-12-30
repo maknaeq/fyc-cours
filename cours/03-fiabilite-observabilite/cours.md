@@ -14,7 +14,7 @@ Un utilisateur pose une question à l'agent. La boucle fait deux ou trois appels
 | **File d'attente** | Un accusé de réception, puis le résultat quand il est prêt | Plusieurs appels, des outils, une durée variable | Un worker à faire tourner, et un moyen de rendre le résultat |
 | **Streaming** | Le texte s'affiche au fur et à mesure | Une réponse longue lue par une personne | La requête reste ouverte. Laravel a des [réponses en flux](https://laravel.com/docs/13.x/responses#streamed-responses). |
 
-Le streaming raccourcit l'attente ressentie, pas la durée du traitement. Pour l'agent de NoteFlow, qui enchaîne des appels et des outils, on choisit la file : la requête HTTP ne fait qu'envoyer un **job**, qu'un autre processus, le **worker**, exécute.
+Avec le streaming, l'attente paraît plus courte, mais le traitement dure aussi longtemps. Pour l'agent de NoteFlow, qui enchaîne des appels et des outils, on choisit la file : la requête HTTP ne fait qu'envoyer un **job**, qu'un autre processus, le **worker**, exécute.
 
 ### 1.2 Des délais qui s'emboîtent
 
@@ -28,7 +28,7 @@ Dans le TP, on règle 60 s pour l'appel à Ollama, 150 s pour le job et 180 s po
 
 ### 1.3 Une clé d'idempotence
 
-Même avec de bons délais, un job peut être joué deux fois : un worker s'arrête en cours de route, ou la demande est envoyée deux fois. Une opération est **idempotente** quand la répéter donne le même état qu'une seule exécution. Lire une note l'est. Proposer une tâche ne l'est pas.
+Même avec de bons délais, un job peut être joué deux fois : un worker s'arrête en cours de route, ou la demande est envoyée deux fois. Une opération est **idempotente** quand la répéter donne le même état qu'une seule exécution. C'est le cas quand on lit une note, mais pas quand on propose une tâche.
 
 On crée une **clé d'idempotence** au moment de la demande, une seule fois, et elle voyage avec le job :
 
@@ -58,7 +58,7 @@ En base, une colonne unique `pending_actions.idempotency_key` refuse la seconde 
 
 La confirmation de la tâche est protégée de son côté : `ConfirmPendingAction` n'exécute qu'une action encore en attente. Un double clic sur « Confirmer » ne crée pas deux tâches.
 
-On voit souvent une clé calculée à partir des arguments de l'outil, par exemple une empreinte du titre. Le problème, c'est qu'au rejeu le modèle peut écrire un autre titre pour la même tâche : la clé change et le doublon passe. À la place, identifiez la demande.
+Ne calculez pas la clé à partir des arguments de l'outil, par exemple avec une empreinte du titre. Quand le job est rejoué, le modèle peut formuler le titre autrement : la clé change et le doublon passe.
 
 **Mini-exercice (3 min).** Un job a un `$timeout` de 120 s et la file un `retry_after` de 90 s. Un appel dure 100 s. Que se passe-t-il ?
 
@@ -110,7 +110,7 @@ function attente(int $essai, ?int $retryAfter = null): int
 
 Avec 500 ms de base et 8 s de plafond, l'attente est tirée entre 0 et 1 s après le premier échec, 0 et 2 s après le deuxième, 0 et 4 s après le troisième, 0 et 8 s ensuite. `attente(1, 3)` renvoie 3 000 ms : le `Retry-After` l'emporte.
 
-Le backoff aide contre un pic court. Contre une surcharge longue, il repousse le travail sans le réduire ([Brooker, 2022](https://brooker.co.za/blog/2022/08/11/backoff.html)). Trois limites s'ajoutent :
+Le backoff aide quand le pic est court. Si la surcharge dure, les requêtes arrivent plus tard, mais il y en a toujours autant ([Brooker, 2022](https://brooker.co.za/blog/2022/08/11/backoff.html)). Trois limites s'ajoutent :
 
 - 3 essais au plus, comme dans le TP. Google limite aussi chaque requête à 3 tentatives ([SRE book, chapitre 21](https://sre.google/sre-book/handling-overload/)).
 - Une durée totale acceptable pour l'utilisateur : timeout de chaque appel × nombre d'essais, plus les attentes.
@@ -202,7 +202,7 @@ Le prix est celui de Mistral Small 4, lu sur la [page du modèle](https://docs.m
 
 **Mini-exercice (5 min).** Le job a `tries` à 3 au-dessus d'un décorateur à 3 essais, donc e = 9. Avec les valeurs de l'exemple, calculez le coût moyen et le pire cas par requête.
 
-> **Réponse.** Coût moyen : 4 × 0,00069 × (1 + 0,3 + … + 0,3^8^) = 0,0039 $, presque le même qu'avec e = 3. Pire cas : 4 × 9 × 0,00069 = 0,0248 $, trois fois celui de 0,0083 $. L'empilement change peu le coût moyen. Il triple le pire cas et le nombre d'appels envoyés au fournisseur.
+> **Réponse.** Coût moyen : 4 × 0,00069 × (1 + 0,3 + … + 0,3^8^) = 0,0039 $, presque le même qu'avec e = 3. Pire cas : 4 × 9 × 0,00069 = 0,0248 $, trois fois celui de 0,0083 $. Empiler les retries change donc peu le coût moyen, mais le pire cas et le nombre d'appels sont multipliés par trois.
 
 ### 2.6 Ce que les SDK font déjà
 
@@ -254,7 +254,7 @@ La recherche prend 3 ms. Presque toute la minute est dans le second appel, celui
 
 Les tokens se comptent par catégorie, car elles n'ont pas le même prix : l'entrée, la sortie, et pour les fournisseurs qui les facturent, la lecture et l'écriture de cache.
 
-On voit souvent des journaux qui enregistrent les prompts et les réponses en entier, « pour déboguer ». Le problème, c'est qu'ils recopient le contenu des notes, donc des données personnelles ou confidentielles, dans un endroit avec d'autres droits d'accès. À la place, n'enregistrez le contenu que sur activation explicite, et masqué. Par défaut : des noms, des nombres et des identifiants.
+Pour déboguer, il est tentant d'enregistrer les prompts et les réponses en entier. Mais ils contiennent le texte des notes, donc parfois des données personnelles, et les journaux n'ont pas les mêmes droits d'accès que la base. Par défaut, n'y mettez que des noms, des nombres et des identifiants. Si vous avez besoin du contenu, activez-le explicitement et masquez-le.
 
 Dans le code, l'identifiant vient du [contexte Laravel](https://laravel.com/docs/13.x/context), et les lignes d'appel d'un décorateur `TracedLlm`, placé entre `RetryLlm` et l'adaptateur. Il voit donc chaque essai. L'[encart des SDK](s3-3/extraits-sdk-observabilite.md) donne le code et compare avec le Laravel AI SDK et Spring AI. Les conventions [OpenTelemetry pour l'IA générative](https://opentelemetry.io/docs/specs/semconv/gen-ai/) nomment les mêmes champs, mais elles sont encore au statut « Development ».
 
