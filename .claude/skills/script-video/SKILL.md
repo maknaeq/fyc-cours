@@ -18,9 +18,8 @@ autre. Il ne se lit pas. Tout ce qui suit découle de ça.
 3. Ne pas écrire pour tenir une durée. Couper une explication ou un lien entre
    deux idées pour gagner du temps donne un mauvais script. Seules limites : 8 min
    par vidéo, 3 min pour la présentation du cours (FYC). La durée s'estime
-   après coup : un intervenant en démonstration
-   dit 110 à 140 mots par minute, navigation comprise. Ce n'est pas un quota de
-   mots à remplir. La durée réelle se relève sur la vidéo montée.
+   après coup avec `scripts/duree_video.py` (voir « Estimer la durée »),
+   jamais de tête. Ce n'est pas un quota de mots à remplir.
 4. Une idée par vidéo. Une correction ou une démo qui dépasse 8 min se découpe
    en 2 ou 3 vidéos, chacune avec son titre.
 
@@ -222,15 +221,36 @@ Relire le script à voix haute, en entier, en chronométrant. Toute phrase où
 l'on bute est réécrite. Si la vidéo dépasse la limite FYC, la découper ou
 retirer une idée entière, sans toucher aux explications de celles qui restent.
 
+## Estimer la durée
+
+Une fois le texte écrit, lancer :
+
+```bash
+scripts/duree_video.py cours/NN-slug/videos/fichier.md
+```
+
+- Reporter le résultat et sa fourchette dans l'en-tête du script. Le calcul part
+  des vidéos déjà montées de l'intervenant (`--debits` affiche les débits). Ne
+  pas utiliser 110, 125 ou 140 mots par minute : ces valeurs donnaient des durées
+  trop longues de 60 à 100 %.
+- Les pauses s'écrivent en chiffres entre crochets, `[Pause de 6 secondes]`,
+  pour être comptées.
+- Un dessin fait en direct ou une démonstration avec des silences dure plus
+  longtemps que l'estimation : le dire dans l'en-tête.
+- Si l'estimation est loin de la durée prévue au budget, le signaler dans la PR.
+  Ne pas rallonger le texte pour l'atteindre.
+- Après le montage, ajouter la durée réelle dans `scripts/durees-videos.csv` et
+  dans `livrables/budget-video.md`. L'estimation suivante en tient compte.
+
 ## Format du fichier
 
 ```markdown
 # Vidéo : Titre
 
-- Durée estimée : X min (limite FYC : ...)
+- Durée estimée : environ X:XX, de X:XX à X:XX (`scripts/duree_video.py`, limite FYC : 8 min)
 - Intervenant : ...
 - Format : écran réel, ou facecam et animations
-- Mots : N (140 mots par minute)
+- Mots : N
 
 ## Script
 

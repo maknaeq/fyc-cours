@@ -95,7 +95,7 @@ d'écrire ou de relire :
 
 Suis la skill `script-video`, qui couvre aussi le screencast et le live coding. En résumé : 4 à 6 min visées, jamais plus
 de 8 ; une vidéo de correction trop longue se découpe en 2 ou 3 avec des
-chapitres ; 140 mots/min est un budget de longueur, pas un débit ; les
+chapitres ; la durée s'estime avec `scripts/duree_video.py`, pas à 140 mots/min ; les
 corrections commencent par « si vous n'avez pas encore essayé, mettez en
 pause » ; une erreur en direct se garde si on explique sa cause.
 

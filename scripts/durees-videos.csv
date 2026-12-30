@@ -1,0 +1,17 @@
+script,intervenant,duree,source
+cours/00-presentation/videos/resume-chapitre-00.md,Quentin,3:19,fichier monté
+cours/01-architecture-et-ia/videos/s1-1-intro-ou-placer-lappel-ia.md,Quentin,2:08,fichier monté
+cours/01-architecture-et-ia/videos/s1-1-lecture-guidee-laravel-spring.md,Quentin,2:22,fichier monté
+cours/01-architecture-et-ia/videos/s1-2-timeout-reel.md,Quentin,3:05,fichier monté
+cours/05-mise-en-production/videos/s5-3-correction-cas-pratique-partie-1.md,Quentin,3:32,fichier monté
+cours/05-mise-en-production/videos/s5-3-correction-cas-pratique-partie-2.md,Quentin,3:15,fichier monté
+cours/05-mise-en-production/videos/s5-3-conclusion-pour-aller-plus-loin.md,Quentin,3:19,fichier monté
+cours/01-architecture-et-ia/videos/s1-3-un-port-deux-fournisseurs.md,Kaan,2:58,donnée par Kaan (PR 120)
+cours/03-fiabilite-observabilite/videos/s3-4-correction-partie-1.md,Kaan,1:52,donnée par Kaan (PR 120)
+cours/03-fiabilite-observabilite/videos/s3-4-correction-partie-2.md,Kaan,1:46,donnée par Kaan (PR 120)
+cours/03-fiabilite-observabilite/videos/s3-4-correction-partie-3.md,Kaan,1:39,donnée par Kaan (PR 120)
+cours/04-tests-et-securite/videos/s4-3-tests-garde-fous.md,Kaan,1:47,donnée par Kaan (PR 120)
+cours/02-construire-un-agent/videos/s2-2-boucle-agent-pas-a-pas.md,Timothé,3:16,budget vidéo
+cours/04-tests-et-securite/videos/s4-2-injection-indirecte-en-direct.md,Timothé,2:27,budget vidéo
+cours/02-construire-un-agent/videos/s2-2-workflow-ou-agent.md,Timothé,1:29,voix seule (en-tête du script)
+cours/02-construire-un-agent/videos/s2-3-pgvector-mesure-recall.md,Erwin,3:20,budget vidéo
