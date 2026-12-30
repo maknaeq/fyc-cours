@@ -70,7 +70,7 @@ indépendants, quelle est la probabilité qu'elle passe 3 fois de suite ?
 
 **Explications :**
 
-- A : c'est pass@3, réussir au moins une fois sur 3 (1 − 0,2³). Un utilisateur pose sa question une fois, ce n'est pas ce qu'il vit.
+- A : c'est pass@3, réussir au moins une fois sur 3 (1 − 0,2³). Ici, on veut que les 3 essais réussissent.
 - B : c'est le taux d'un seul essai.
 - C : ce résultat vient de 1 − 3 × 0,2. Les réussites se multiplient, on ne soustrait pas les échecs.
 - D : pass^3 = 0,8³ = 0,512 (section 1.4 de S4.1). Le 80 % vient de 20 essais, c'est une estimation.

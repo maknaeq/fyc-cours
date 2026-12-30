@@ -114,6 +114,6 @@ Cette fiche est une réponse possible, pas la seule. Elle s'appuie sur ce que le
 - **Décrire au lieu de justifier.** « Nous avons utilisé pgvector avec embeddinggemma » est une description. Il manque l'alternative et la raison.
 - **Proposer une alternative que personne n'aurait choisie**, comme « une solution sans IA ». Prenez plutôt celle qu'un autre groupe aurait pu retenir.
 - **Un chiffre sans sa limite.** Un recall de 0,80 sur cinq questions ne classe pas deux méthodes. Dites-le.
-- **Un coût sans hypothèses.** Le nombre d'appels par requête change le résultat de 60 % ici (3 appels, puis 5).
+- **Un coût sans hypothèses.** Le nombre d'appels par requête change beaucoup le résultat : environ 67 % de plus ici, en passant de 3 à 5 appels.
 - **Un argument d'autorité.** « C'est la bonne pratique » ne répond pas à « pourquoi ici ».
 - **Oublier ce que le choix coûte.** Écrire l'adaptateur à la main demande plus de code, et la fiche doit le dire.

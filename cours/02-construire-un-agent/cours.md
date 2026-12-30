@@ -13,7 +13,7 @@ Le cas qui sert de fil rouge, NoteFlow, est présenté dans [`fil-rouge.md`](fil
 
 Un utilisateur écrit à NoteFlow : « Rappelle-moi de relancer le client pilote
 avant vendredi. » L'application veut extraire les informations importantes
-comme la tâche, avec un titre et une date butoire. Le modèle répond : « Bien
+comme la tâche, avec un titre et une date butoir. Le modèle répond : « Bien
 sûr ! Je vous propose de créer la tâche "relancer le client pilote" pour
 vendredi. » Un humain comprend. Votre code doit extraire les informations clés
 comme le titre et la date, qui seront formulées autrement lors du prochain

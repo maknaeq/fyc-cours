@@ -86,7 +86,7 @@ BIOS (voir la page Docker Desktop ci-dessus).
 la toute première fois, comptez jusqu'à une minute, même avec une carte
 graphique, ce qui peut dépasser le délai d'attente d'une application. Après
 5 minutes sans requête, il le décharge ([FAQ Ollama](https://docs.ollama.com/faq)).
-Avant chaque TP, refaites un appel de test, comme au point 4 ci-dessus.
+Avant chaque TP, refaites un appel de test, comme au point 5 ci-dessus.
 
 ### 2.1 Régler la fenêtre de contexte
 
