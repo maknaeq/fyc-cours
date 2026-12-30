@@ -2,7 +2,7 @@
 
 ## Exercice 1 : Préparer la mise en production de NoteFlow
 
-**Objectif :** appliquer les sections 1.1, 1.2, 2.1 et 2.3 à une demande de changement réelle.
+**Objectif :** appliquer les sections 1.1 et 1.2 de S5.1, puis 2.1 et 2.3 de S5.2, à une demande de changement réelle.
 **Durée :** 10 min
 
 ### Énoncé

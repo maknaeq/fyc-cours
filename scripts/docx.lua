@@ -9,6 +9,11 @@
 --     sur sa propre page, puis le contenu sur une nouvelle page ;
 --   - les puces « - (a) … » deviennent une seule liste (a), (b), (c).
 --
+-- Documents d'un chapitre (métadonnée fyc-num, numéro du chapitre) :
+--   - une séquence citée par son code (« S1.1 ») ou un lien vers un fichier du
+--     cours affiche le nom du document livré, lu dans scripts/noms-livres.tsv,
+--     précédé de son dossier s'il est dans un autre chapitre.
+--
 -- Questionnaire à part (métadonnée fyc-questionnaire, test de positionnement) :
 --   - « vierge » sans réponses ni explications, « corrige » avec la bonne
 --     réponse en gras et les explications ; pas de sommaire.
@@ -118,6 +123,57 @@ local function questionnaire(blocks, mode)
   return out
 end
 
+-- Noms des documents livrés (scripts/noms-livres.tsv).
+local chapitre_courant
+local noms_par_code, noms_par_fichier = {}, {}
+
+local function lire_noms()
+  local dossier = pandoc.path.directory(PANDOC_SCRIPT_FILE)
+  for ligne in io.lines(pandoc.path.join({ dossier, 'noms-livres.tsv' })) do
+    local chap, fichier, code, nom = ligne:match('^(%d+)\t([^\t]*)\t([^\t]*)\t([^\r]+)')
+    if chap then
+      local n = { chapitre = tonumber(chap), nom = nom:gsub("'", '’') }
+      if fichier ~= '' then noms_par_fichier[tonumber(chap) .. '/' .. fichier] = n end
+      if code ~= '' then noms_par_code[code] = n end
+    end
+  end
+end
+
+local function afficher(n)
+  if not n then return nil end
+  local dossier = ''
+  if n.chapitre ~= chapitre_courant and not n.nom:match('%.zip') then
+    dossier = 'Chapitre ' .. n.chapitre .. ' / '
+  end
+  return '«\u{a0}' .. dossier .. n.nom .. '\u{a0}»'
+end
+
+local function nom_livre(chapitre, fichier)
+  return chapitre and afficher(noms_par_fichier[chapitre .. '/' .. fichier])
+end
+
+-- « S1.1 » dans un texte : le nom du document. Un code sans nom est une erreur.
+local function nommer_codes(texte)
+  return (texte:gsub('%f[%w]S%d%.%d%f[%D]', function(code)
+    return afficher(noms_par_code[code]) or error('noms-livres.tsv : ' .. code .. ' manque')
+  end))
+end
+
+-- « en S2.2 » devient « dans « ETAPE 2 … » ».
+local function renvois_codes(inlines)
+  for i, el in ipairs(inlines) do
+    if el.t == 'Str' and el.text:match('S%d%.%d') then
+      local avant = inlines[i - 2]
+      if avant and avant.t == 'Str' and el.text:match('^S%d') then
+        if avant.text == 'en' then avant.text = 'dans' end
+        if avant.text == 'En' then avant.text = 'Dans' end
+      end
+      el.text = nommer_codes(el.text)
+    end
+  end
+  return inlines
+end
+
 -- Corrigés des exercices : une section commence au titre de niveau 3
 -- « Corrigé » et va jusqu'au titre suivant de niveau 3 ou moins.
 local function is_corrige(b)
@@ -128,14 +184,19 @@ end
 local function corriges(blocks, mode)
   local out = pandoc.Blocks({})
   local skipping = false
+  local source = 'exercices.md'
   for _, b in ipairs(blocks) do
     if skipping and b.t == 'Header' and b.level <= 3 then
       skipping = false
     end
+    if b.t == 'Header' and b.level <= 2 then
+      source = pandoc.utils.stringify(b.content):match('^Cas pratique') and 'cas-pratique.md' or 'exercices.md'
+    end
     if mode == 'retires' and is_corrige(b) then
       skipping = true
+      local nom = nom_livre(chapitre_courant, source .. '#corrige')
       out:insert(pandoc.Para({ pandoc.Emph(pandoc.Inlines(
-        'Le corrigé de cet exercice est dans un document à part.')) }))
+        'Le corrigé de cet exercice est dans ' .. (nom or 'un document à part') .. '.')) }))
     elseif mode == 'seuls' and b.t == 'Header' and b.level == 1 then
       -- Le titre du document vient de build.sh.
     elseif not skipping then
@@ -151,6 +212,21 @@ local function renvoi(link)
   local cible = link.target
   if cible:match('^%a[%w+.-]*:') or cible:match('^#') then return nil end
   local chemin = cible:gsub('#.*$', '')
+  if chapitre_courant then
+    local chap = chemin:match('^%.%./0(%d)%-') or chapitre_courant
+    local ancre = cible:match('#corrige$') or ''
+    local nom = nom_livre(tonumber(chap), pandoc.path.filename(chemin) .. ancre)
+    if nom and (chemin:match('^%.%./0%d%-[^/]+/[^/]+$') or not chemin:match('/')) then
+      -- Le lien ne dit que le nom du fichier : on le remplace par le nom livré.
+      if pandoc.utils.stringify(link.content) == pandoc.path.filename(chemin) then
+        return pandoc.Str(nom)
+      end
+      local out = pandoc.List(link.content)
+      out:insert(pandoc.Space())
+      out:insert(pandoc.Str('(' .. nom .. ')'))
+      return out
+    end
+  end
   if chemin:match('exercices%.md$') then return link.content end
   local ou
   if chemin:match('00%-presentation/') then
@@ -190,6 +266,10 @@ local function lettered_list(list)
 end
 
 function Pandoc(doc)
+  if doc.meta['fyc-num'] then
+    chapitre_courant = tonumber(pandoc.utils.stringify(doc.meta['fyc-num']))
+    lire_noms()
+  end
   doc = doc:walk({ Link = renvoi, BulletList = lettered_list })
   local meta, blocks = doc.meta, doc.blocks
   if meta['fyc-questionnaire'] then
@@ -275,9 +355,22 @@ function Pandoc(doc)
     if toc then
       out:insert(1, toc)
       out:insert(2, PAGE_BREAK)
+    elseif chapitre_courant then
+      -- Document court, sans sous-titre : la page de titre reste seule.
+      out:insert(1, PAGE_BREAK)
     end
   end
   doc.blocks = out
   doc.meta = meta
+  -- En dernier : la fiche de suivi du README, déjà retirée, cite d'anciens codes.
+  if chapitre_courant then
+    doc = doc:walk({
+      Inlines = renvois_codes,
+      CodeBlock = function(c)
+        c.text = nommer_codes(c.text)
+        return c
+      end,
+    })
+  end
   return doc
 end

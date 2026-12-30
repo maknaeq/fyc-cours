@@ -119,6 +119,21 @@ Règles :
 - Une notion enseignée dans le chapitre n'a pas de ligne : elle est
   définie dans le texte.
 
+## Renvois entre documents du cours
+
+L'apprenant ouvre des fichiers, pas des séquences. Dans le Markdown, on écrit
+le code de la séquence (« vu en S3.1 », « section 1.6 de S2.1 ») ou un lien vers
+le fichier (`[exercice 1](exercices.md)`). L'export le remplace par le nom du
+document livré : « ETAPE 1 - Le contrat d'outil.docx », avec son dossier
+(« Chapitre 2 / … ») quand il est dans un autre chapitre.
+
+- Les noms livrés sont dans `scripts/noms-livres.tsv`. On ne les écrit jamais à
+  la main dans un support.
+- Une section d'un autre document se cite avec sa séquence. « Section 1.6 » seul
+  désigne une section du document ouvert.
+- Un chapitre entier se cite « chapitre 3 », jamais « séance 3 » ni
+  « chapitre 03 ».
+
 ## Exercices et QCM
 
 Format d'un exercice (`exercices.md`) :

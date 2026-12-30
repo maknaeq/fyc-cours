@@ -2,7 +2,7 @@
 
 ## Exercice 1 : Quels outils exposer à l'agent ?
 
-**Objectif :** appliquer les règles de la section 1.6 (outils étroits, droits de l'utilisateur, accord avant d'écrire) à une liste d'outils candidats.
+**Objectif :** appliquer les règles de la section 1.6 de S2.1 (outils étroits, droits de l'utilisateur, accord avant d'écrire) à une liste d'outils candidats.
 **Durée :** 10 min
 
 ### Énoncé
@@ -10,7 +10,7 @@
 Un collègue propose huit outils pour l'agent de NoteFlow. Le besoin de l'agent
 est le suivant : retrouver des notes, éviter les doublons et proposer de créer
 des tâches à partir d'une note. Il n'enregistre aucune modification sans la
-validation de l'utilisateur (voir `fil-rouge.md`).
+validation de l'utilisateur (voir [`fil-rouge.md`](fil-rouge.md)).
 
 Pour chaque outil, choisissez un statut et justifiez-le en une phrase :
 
@@ -44,7 +44,7 @@ Pour chaque outil, choisissez un statut et justifiez-le en une phrase :
 | `chercher_notes` | Exposé | Lecture seule, et nécessaire au besoin. La requête filtre par les droits de l'utilisateur courant. |
 | `lister_taches_ouvertes` | Exposé | Lecture seule, nécessaire pour éviter les doublons. Même filtre par droits, et un nombre de résultats limité. |
 | `creer_tache` | Exposé avec accord | Elle écrit en base. L'utilisateur confirme l'action exacte (titre, note source, échéance) avant l'exécution. |
-| `modifier_note` | Non exposé | Le fil rouge interdit à l'agent de modifier une note. Le besoin est couvert par `etoffer_note`, qui propose un texte sans l'enregistrer. |
+| `modifier_note` | Non exposé | Le [fil rouge](fil-rouge.md) interdit à l'agent de modifier une note. Le besoin est couvert par `etoffer_note`, qui propose un texte sans l'enregistrer. |
 | `executer_sql` | Non exposé | Outil ouvert : l'agent pourrait lire ou modifier n'importe quelle table, sans filtre par droits. |
 | `lire_notes_utilisateur` | Non exposé | L'identité est un argument rempli par le modèle, donc il pourrait demander les notes d'un autre utilisateur. |
 | `envoyer_email` | Non exposé | Aucun besoin dans le cas métier. Un texte piégé lu par l'agent pourrait lui faire envoyer des données à l'extérieur. |
@@ -65,23 +65,23 @@ correspond à `envoyer_email`.
 
 - Garder un outil dangereux en ajoutant une consigne dans le prompt (« n'utilise
   `supprimer_projet` que si on te le demande »). Une consigne ne bloque rien
-  (voir 1.6).
+  (voir la section 1.6 de S2.1).
 - Penser qu'une lecture est sans risque. Sans filtre par droits dans la requête,
   `chercher_notes` donnerait accès à toutes les notes.
 - Remplacer la vérification du code par l'accord de l'utilisateur. L'accord
   s'ajoute à la validation des arguments et aux droits, il ne les remplace pas.
 
 **Pour vérifier.** Pour chaque outil que vous avez gardé, vous devez pouvoir
-citer la règle de la section 1.6 qui s'applique. Si ce n'est pas le cas, vous
+citer la règle de la section 1.6 de S2.1 qui s'applique. Si ce n'est pas le cas, vous
 avez probablement trop exposé.
 
-**Et ensuite.** Au TP de la séquence S2.4, vous écrivez `chercher_notes` et
+**Et ensuite.** Au TP S2.4, vous écrivez `chercher_notes` et
 `creer_tache` avec ces règles. La confirmation de l'action revient en S2.2, et
-le cas d'un texte piégé dans une note en séance 4.
+le cas d'un texte piégé dans une note dans S4.2.
 
 ## Exercice 2 : Workflow ou agent ? Les comptes-rendus de réunion
 
-**Objectif :** repérer, dans une tâche en trois étapes, celle qui a vraiment besoin de l'IA, et justifier le choix entre un workflow et un agent (sections 2.1 à 2.4).
+**Objectif :** repérer, dans une tâche en trois étapes, celle qui a vraiment besoin de l'IA, et justifier le choix entre un workflow et un agent (sections 2.1 à 2.4 de S2.2).
 **Durée :** 12 min
 
 ### Énoncé
@@ -108,7 +108,7 @@ Pour chaque compte-rendu reçu, NoteFlow doit faire trois choses :
 
 Un collègue propose d'écrire un agent plutôt que de coder ces étapes. Il lui
 donnerait les outils `lister_membres`, `lister_taches_ouvertes` et
-`proposer_tache` (qui demande une confirmation, comme en 2.4), avec la consigne
+`proposer_tache` (qui demande une confirmation, comme à la section 2.4 de S2.2), avec la consigne
 « Trouve les actions de ce compte-rendu, vérifie que les personnes font partie
 du projet, et propose les tâches ».
 
@@ -119,7 +119,7 @@ Répondez aux trois questions suivantes :
    transformer « d'ici vendredi » en date, le modèle ou le code ? Les deux
    choix se défendent : donnez le vôtre et sa limite.
 2. Faut-il suivre la proposition du collègue ? Si vous choisissez un
-   workflow, lequel des cinq patterns du tableau de la section 2.1 ?
+   workflow, lequel des cinq patterns du tableau de la section 2.1 de S2.2 ?
 3. Le traitement peut s'arrêter à plusieurs endroits. Un compte-rendu passe
    par les états `reçu`, `extraction`, `vérification`, `en attente de
    confirmation`, `terminé` et `échoué`. Pour chaque arrêt possible, dites
@@ -142,9 +142,9 @@ Répondez aux trois questions suivantes :
 
 | Étape | Modèle ou code | Pourquoi |
 |---|---|---|
-| 1. Trouver les actions | Modèle | Le texte est libre. « Bruno chiffre le travail d'ici vendredi » est une action, « On reparlera du mode hors ligne en janvier » n'en est pas une, et aucune règle écrite à l'avance ne fait bien la différence. On demande une sortie structurée (section 1.1), avec pour chaque action un `titre`, un `responsable` et une `echeance`. |
+| 1. Trouver les actions | Modèle | Le texte est libre. « Bruno chiffre le travail d'ici vendredi » est une action, « On reparlera du mode hors ligne en janvier » n'en est pas une, et aucune règle écrite à l'avance ne fait bien la différence. On demande une sortie structurée (section 1.1 de S2.1), avec pour chaque action un `titre`, un `responsable` et une `echeance`. |
 | 2. Vérifier | Code | Chaque vérification est une règle fixe (voir la liste ci-dessous). Le modèle pourrait se tromper sur chacune d'elles, alors qu'une requête ou une règle de validation ne se trompe pas. |
-| 3. Proposer et créer | Code | On enregistre une action en attente par tâche, comme la `PendingAction` de la section 2.4, et on crée les tâches après la confirmation. Il n'y a rien à décider pour le modèle. |
+| 3. Proposer et créer | Code | On enregistre une action en attente par tâche, comme la `PendingAction` de la section 2.4 de S2.2, et on crée les tâches après la confirmation. Il n'y a rien à décider pour le modèle. |
 
 Pour l'étape 2, on peut vérifier :
 
@@ -210,7 +210,7 @@ son compte-rendu au lieu d'attendre sans nouvelles.
   laisser de trace, le compte-rendu est perdu sans que personne ne s'en rende
   compte.
 
-**Pour aller plus loin.** Deux prolongements, liés à l'encart 2.6, qui ne sont
+**Pour aller plus loin.** Deux prolongements, liés à l'encart 2.6 de S2.2, qui ne sont
 pas évalués.
 
 Avec les arrêts de la question 3, vous pouvez dessiner la machine à états
@@ -240,14 +240,14 @@ ailleurs, par exemple dans un autre compte-rendu. Reconnaître deux phrases qui
 disent la même chose avec des mots différents n'est plus une règle fixe. Il
 faudrait un modèle, ou la recherche par similarité de S2.3.
 
-**Et ensuite.** Au TP de la séquence S2.4, vous écrivez un vrai agent, pour des
+**Et ensuite.** Au TP S2.4, vous écrivez un vrai agent, pour des
 questions libres dont on ne connaît pas l'ordre des étapes. Le traitement des
 comptes-rendus en arrière-plan revient en S3.1, avec les files d'attente et
 l'idempotence.
 
 ## Exercice 3 : Quelle recherche choisir pour NoteFlow ?
 
-**Objectif :** comparer la recherche plein texte et la recherche vectorielle avec le recall@5, et décider avec des chiffres (sections 3.2 à 3.5).
+**Objectif :** comparer la recherche plein texte et la recherche vectorielle avec le recall@5, et décider avec des chiffres (sections 3.2 à 3.5 de S2.3).
 **Durée :** 20 min
 
 ### Énoncé
@@ -325,8 +325,7 @@ moyenne. Cinq questions montrent qu'il y a un problème, pas qu'une recherche es
 meilleure. On remarque surtout que les deux ne se trompent pas aux mêmes
 endroits : sur la question 5, le plein texte trouve la note 6 en deuxième place
 et le vectoriel obtient 0. Une décision défendable : garder les deux, le plein
-texte étant de toute façon le repli de la séance 3, et mesurer leur fusion
-(encart 3.7) avant de trancher.
+texte étant de toute façon le repli de S3.2, et mesurer leur fusion (encart 3.7 de S2.3) avant de trancher.
 
 **2. Les rangs.** Les notes manquées, avec leur rang dans la recherche
 complète (les 26 notes classées) :
@@ -348,13 +347,13 @@ pas » est éloigné des mots de la note.
 vectoriel en renvoie cinq, comme toujours, avec une meilleure similarité de
 0,10 (la note 8). La recherche vectorielle ne sait pas répondre « rien » : c'est
 l'application qui doit refuser, par exemple sous un seuil de similarité
-calibré sur ces mêmes questions (section 3.6), ou en laissant le modèle dire
+calibré sur ces mêmes questions (section 3.6 de S2.3), ou en laissant le modèle dire
 « je ne sais pas » en citant sa source.
 
 **Les erreurs les plus probables.**
 
 - Passer la question à `plainto_tsquery` ou `websearch_to_tsquery` : zéro note,
-  recall de 0 pour toutes les questions (section 3.2).
+  recall de 0 pour toutes les questions (section 3.2 de S2.3).
 - Trier le vectoriel par `score DESC` avec la distance au lieu de la
   similarité : on obtient les notes les plus éloignées.
 - Inclure la question 6 dans la moyenne : elle n'a pas de notes pertinentes, le

@@ -1,7 +1,7 @@
 # Fil rouge : NoteFlow, une app de notes avec agent
 
-> Projet que l'apprenant fait évoluer de S2.4 à S5.3. Le contenu complet des
-> 26 notes est livré avec la séquence S2.3 et le dépôt de départ avec le TP
+> Projet que l'apprenant fait évoluer du TP S2.4 à S5.3. Le contenu complet des
+> 26 notes est livré avec S2.3 et le dépôt de départ avec le TP
 > S2.4 : cette page présente le cas au mentor.
 
 ## 1. Cas métier
@@ -37,10 +37,10 @@ faire sortir de données (pas d'image externe dans le rendu Markdown). Enfin,
 `creer_tache` écrit en base : il est idempotent (clé d'idempotence, S3.1),
 pour qu'un nouvel essai (S3.2) ne crée pas de doublon.
 
-## 3. Jeu de notes à indexer (RAG, S2.3)
+## 3. Jeu de notes à indexer (RAG)
 
 26 notes réalistes, réparties par thème. Les titres ci-dessous servent de plan
-pour rédiger le contenu complet, livré avec la séquence S2.3 (le TP S2.4 les
+pour rédiger le contenu complet, livré avec S2.3 (le TP S2.4 les
 indexe).
 
 **Onboarding et équipe (4)**
@@ -81,13 +81,13 @@ indexe).
 - Glossaire : vocabulaire produit NoteFlow
 - Glossaire : niveaux de priorité des tâches
 
-## 4. Critères de réussite par séance
+## 4. Critères de réussite par étape
 
-| Séance | Critère de réussite |
+| Document | Critère de réussite |
 |---|---|
 | S2.3 (récupération) | Le recall@5 est calculé sur cinq questions de référence, en comparant la recherche plein texte et la recherche vectorielle. |
 | S2.4 (agent + recherche) | Pour une question test (« qu'a-t-on décidé pour la base de données ? »), `chercher_notes` retourne la note « Décision : choix de PostgreSQL plutôt que MongoDB » parmi les résultats, et seulement parmi les notes que l'utilisateur a le droit de lire. L'agent s'arrête à un plafond d'étapes. Il peut créer une tâche via `creer_tache` à partir d'une note contenant une action explicite, après une confirmation qui montre l'action exacte. Sa réponse cite la note source ou dit « je ne sais pas ». Cinq cas de référence sont écrits. L'agent remplit les mêmes critères avec l'IA en ligne et l'IA locale, sans changer le cœur métier : seuls l'adaptateur et sa configuration changent (par exemple la taille de contexte d'Ollama). |
-| S3.4 (suivi + plan de secours) | Chaque requête produit une trace avec un identifiant commun, un span par appel au modèle, par outil et par recherche, avec sa durée, ses tokens et son coût. En coupant l'accès à l'IA en ligne, l'agent bascule sur l'IA locale puis, si elle aussi est indisponible, sur un mode sans IA qui reste capable de retrouver des notes par recherche plein texte. Rejouer un même appel à `creer_tache` ne crée pas de doublon. Deux cas de référence tirés des traces s'ajoutent aux cinq de S2.4. |
+| S3.4 (suivi + plan de secours) | Chaque requête produit une trace avec un identifiant commun, un span par appel au modèle, par outil et par recherche, avec sa durée, ses tokens et son coût. En coupant l'accès à l'IA en ligne, l'agent bascule sur l'IA locale puis, si elle aussi est indisponible, sur un mode sans IA qui reste capable de retrouver des notes par recherche plein texte. Rejouer un même appel à `creer_tache` ne crée pas de doublon. Deux cas de référence tirés des traces s'ajoutent aux cinq du TP S2.4. |
 | S4.3 (tests + injections) | Les tests déterministes couvrent le cas normal avec une doublure de fournisseur. Un test d'injection directe (dans la question posée à l'agent) et un test d'injection indirecte (texte piégé caché dans une note indexée) vérifient que, lorsque la doublure simule une demande de `creer_tache` issue du texte piégé, le code de l'application refuse l'appel ou le soumet à la validation de l'utilisateur. Deux autres tests vérifient que la sortie ne contient pas d'image externe et que la recherche ne renvoie pas les notes d'un autre projet. Rejoués contre un vrai modèle sur plusieurs essais, les mêmes cas donnent un taux (pass^k), pas une preuve. |
 | S5.3 (cas pratique final) | La fiche d'architecture justifie, sur ce cas précis, les choix de découpage du pipeline RAG, la politique de résilience retenue, le coût mensuel estimé pour l'équipe de 5 à 10 personnes, le choix entre un SDK et du code maison, la raison d'avoir un agent plutôt qu'un workflow, et les mesures de sécurité effectivement en place face aux deux types d'injection testés en S4.3. |
 
@@ -97,8 +97,8 @@ Rappel : le cours n'utilise pas de SDK d'IA (Laravel AI SDK, Spring AI). Ils
 n'apparaissent qu'en comparaison, jamais dans le code de l'apprenant.
 
 **Fourni**
-- Le dépôt de départ Laravel réorganisé en S1.3 (architecture en ports et
-  adaptateurs, sans logique d'IA), étendu pour S2.4 sur la branche
+- Le dépôt de départ Laravel réorganisé au TP S1.3 (architecture en ports et
+  adaptateurs, sans logique d'IA), étendu pour le TP S2.4 sur la branche
   `fyc-tp-s2` du dépôt du TP (archive `fyc-tp.zip` du dossier du chapitre) :
   port de tool calling et adaptateurs normalisés, outil d'exemple
   `lister_taches_ouvertes`, confirmation des actions, tests du TP, modèle
@@ -107,7 +107,7 @@ n'apparaissent qu'en comparaison, jamais dans le code de l'apprenant.
   branche `fyc-tp-s2-correction` du même dépôt, avec l'agent complet, la recherche par similarité sur pgvector
   (`NOTEFLOW_SEARCH=vector`) et les cinq cas de référence remplis.
 - Le schéma de base de données des notes, étiquettes, projets et tâches.
-- Le jeu des 26 notes à indexer (contenu complet, livré avec la séquence S2.3).
+- Le jeu des 26 notes à indexer (contenu complet, livré avec S2.3).
 - Le script de panne simulée utilisé en S3.4.
 - Les squelettes de tests et les textes piégés utilisés en S4.3.
 

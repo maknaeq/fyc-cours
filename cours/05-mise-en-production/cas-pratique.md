@@ -7,7 +7,7 @@
 
 ### Énoncé
 
-Vous avez construit NoteFlow de la séance 2 à la séance 4 : un agent qui retrouve des notes, en étoffe, et propose des tâches, derrière un port, avec une recherche sur pgvector, des traces, des tests et une chaîne de déploiement. Une équipe produit de 5 à 10 personnes veut le mettre en service. Son responsable technique vous demande une **fiche d'architecture de deux pages** pour décider s'il valide votre approche.
+Vous avez construit NoteFlow du chapitre 2 au chapitre 4 : un agent qui retrouve des notes, en étoffe, et propose des tâches, derrière un port, avec une recherche sur pgvector, des traces, des tests et une chaîne de déploiement. Une équipe produit de 5 à 10 personnes veut le mettre en service. Son responsable technique vous demande une **fiche d'architecture de deux pages** pour décider s'il valide votre approche.
 
 Il ne veut pas lire ce que fait votre code. Il veut savoir pourquoi il est fait comme ça, et ce qui l'a fait changer d'avis en route. Pour chaque rubrique, la fiche donne donc trois choses, dans cet ordre : le **choix** retenu, l'**alternative écartée**, et la **raison**, appuyée sur un fait que vous avez vu (une mesure, une trace, un test, un coût).
 
@@ -61,7 +61,7 @@ Une fiche qui décrit sans justifier obtient très peu de points : sans alternat
 
 ### Indices
 
-1. Rubrique 3 : reprenez votre tableau de recall@5 de la séance 2. Une différence d'une demi-note sur une question n'est pas une preuve.
+1. Rubrique 3 : reprenez votre tableau de recall@5 de S2.3. Une différence d'une demi-note sur une question n'est pas une preuve.
 2. Rubrique 4 : le coût se calcule par catégorie de tokens (entrée, sortie), pas sur un total. Prenez le prix de la grille officielle du fournisseur, et écrivez la date où vous l'avez lu.
 3. Rubrique 5 : écrivez les trois propriétés de NoteFlow (données non fiables lues, données privées accessibles, action qui change un état) avant de citer la règle de deux.
 4. Partout : si vous ne pouvez pas finir « parce que… » avec un fait, c'est une description.
@@ -70,7 +70,7 @@ Une fiche qui décrit sans justifier obtient très peu de points : sans alternat
 
 #### Fiche de référence commentée
 
-Cette fiche est une réponse possible, pas la seule. Elle s'appuie sur ce que le cours mesure (tableaux de la séance 2) et sur les critères de réussite du fil rouge. Les commentaires, en italique, disent ce que la fiche fait bien.
+Cette fiche est une réponse possible, pas la seule. Elle s'appuie sur ce que le cours mesure (tableaux de S2.3) et sur les critères de réussite du [fil rouge](../02-construire-un-agent/fil-rouge.md). Les commentaires, en italique, disent ce que la fiche fait bien.
 
 **Rubrique 1. Architecture et fournisseur d'IA (SDK ou code maison).**
 *Choix :* le cœur métier ne connaît qu'un port, `LlmPort`. Trois adaptateurs l'implémentent : un fournisseur en ligne (Mistral), un modèle local (Ollama) et une doublure de test. Le fournisseur se change par la configuration (`LLM_PROVIDER`), sans toucher au cœur métier. L'adaptateur est écrit à la main.
@@ -85,7 +85,7 @@ Cette fiche est une réponse possible, pas la seule. Elle s'appuie sur ce que le
 *Commentaire : la fiche ne défend pas l'agent par principe. Elle le limite à ce qui le demande, et nomme ce qui le borne.*
 
 **Rubrique 3. Récupération.**
-*Choix :* garder les deux recherches. Le plein texte (PostgreSQL) est le repli de la séance 3. La recherche vectorielle (pgvector, `embeddinggemma`, un vecteur par note, puisque les notes sont courtes) couvre les questions éloignées des mots de la note. Le filtre des droits est dans la requête SQL.
+*Choix :* garder les deux recherches. Le plein texte (PostgreSQL) est le repli de S3.2. La recherche vectorielle (pgvector, `embeddinggemma`, un vecteur par note, puisque les notes sont courtes) couvre les questions éloignées des mots de la note. Le filtre des droits est dans la requête SQL.
 *Alternative écartée :* ne garder que la recherche vectorielle, parce qu'elle a le meilleur recall.
 *Raison :* sur nos cinq questions de référence, le recall@5 vaut 0,70 en plein texte et 0,80 en vectoriel. L'écart est d'une demi-note sur une question, ce qui ne prouve pas qu'une recherche soit meilleure. En revanche les deux ne se trompent pas aux mêmes endroits : sur la question 5, le plein texte trouve la note 6 et le vectoriel obtient 0. Et sur une question hors corpus, le vectoriel renvoie quand même cinq notes (meilleure similarité 0,10) : un seuil autour de 0,2, calibré sur ces mêmes questions, est nécessaire.
 *Commentaire : la fiche cite ses chiffres et leur limite (cinq questions). Elle ne conclut pas plus que la mesure ne permet.*

@@ -12,7 +12,7 @@ de lecture. Ne produit rien si le `cours.md` du chapitre a moins de deux
 sections numérotées de niveau 2 (chapitre 00, chapitres pas encore écrits).
 
 Règles :
-  - une section numérotée `## N. Titre` de `cours.md` devient la partie « S<chapitre>.<N> » ;
+  - une section numérotée `## N. Titre` de `cours.md` devient la partie « Chapitre <chapitre>, étape <N> » ;
     ce qui précède la première section (titre du chapitre, encadré de durée et
     d'objectifs) est placé en tête de la première partie ;
   - les titres de niveau 3 et plus remontent d'un niveau dans chaque partie ;
@@ -129,7 +129,7 @@ def main() -> int:
         if m:
             n_sec = int(m.group(1))
         contenu = ([*avant, ""] if k == 0 else []) + remonter(corps[1:])
-        titre = f"Chapitre {n_chap}, S{n_chap}.{n_sec} : {titre_section}"
+        titre = f"Chapitre {n_chap}, étape {n_sec} : {titre_section}"
         nom = f"{num}-s{n_chap}-{n_sec}-{slug(titre_section)}"
         (dest / f"{nom}.md").write_text(
             en_tete(titre, sous_titre) + "\n".join(contenu).strip("\n") + "\n",
