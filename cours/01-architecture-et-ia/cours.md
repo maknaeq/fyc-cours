@@ -42,8 +42,8 @@ l'appel à une IA.
 ![Les trois couches : les dépendances vont vers le domaine.](assets/couches.png){width=100%}
 
 La règle qui compte : **les dépendances vont vers l'intérieur**. Le contrôleur
-utilise le service, qui utilise le domaine. L'inverse est interdit : une classe
-du domaine n'appelle ni la base de données, ni un fournisseur d'IA.
+utilise le service, qui lui-même utilise le domaine. L'inverse est interdit :
+une classe du domaine n'appelle ni la base de données, ni un fournisseur d'IA.
 
 ```php
 // app/Http/Controllers/NoteController.php : couche présentation
@@ -371,7 +371,7 @@ reçu. Vous écrirez ces trois adaptateurs au TP S1.3, et la doublure servira
 dans tous les tests du cours.
 
 **Piège fréquent.** N'appelez pas `env('LLM_PROVIDER')` dans un contrôleur ou
-un adaptateur. En local ça marche, mais en production, une fois la
+un adaptateur. En local ça fonctionne, mais en production, une fois la
 configuration mise en cache (`php artisan config:cache`), `env()` ne lit plus
 le fichier `.env` (documentation Laravel). Gardez `env()` pour les fichiers de
 `config/` et lisez `config('llm.provider')` partout ailleurs.
@@ -546,11 +546,11 @@ ne se produise : on budgète et on mesure (S2.2 et S3.3).
 **Dépendance à un fournisseur externe.** Mardi, personne n'a rien déployé, et
 pourtant le comportement a changé. Le modèle, sa disponibilité, ses tarifs, ses
 conditions d'utilisation et ses mises à jour échappent à votre équipe : si le
-fournisseur tombe en panne, votre fonctionnalité aussi, et s'il met à jour son
-modèle, vos réponses peuvent changer sans que vous ayez rien fait. Il impose
-aussi des limites de débit, en requêtes et en tokens par minute : au-delà, il
-refuse les appels (erreur 429), même quand tout va bien chez lui. D'où le plan
-de repli, dans S3.2.
+fournisseur tombe en panne, votre fonctionnalité tombe aussi, et s'il met à
+jour son modèle, vos réponses peuvent changer sans que vous ayez rien fait. Il
+impose aussi des limites de débit, en requêtes et en tokens par minute :
+au-delà, il refuse les appels (erreur 429), même quand tout va bien chez lui.
+D'où le plan de repli, dans S3.2.
 
 **Non-déterminisme.** Vous écrivez un test : « le résumé de cette note doit
 être exactement ceci ». Il passe à midi et échoue l'après-midi, sans aucune

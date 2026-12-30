@@ -1,8 +1,8 @@
 # Installer et vérifier son environnement
 
 Au premier TP, un appel au modèle échoue. Si vous n'avez pas vérifié
-l'environnement avant, difficile de savoir si ça vient de votre code ou de
-votre machine. Ce guide vous fait installer quatre choses, puis les contrôle
+l'environnement avant, il est difficile de savoir si ça vient de votre code ou
+de votre machine. Ce guide vous fait installer quatre choses, puis les contrôle
 une par une, avant le chapitre 1. Comptez 30 minutes, plus le temps de
 téléchargement du modèle.
 
