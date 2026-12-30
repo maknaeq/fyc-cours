@@ -167,7 +167,7 @@ réussite par essai et 3 essais, la probabilité de réussir les trois fois est
 ([Anthropic, 2026](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)).
 Avec nos 80 % : pass^3 = 0,8³ ≈ 51 %, pass^5 = 0,8⁵ ≈ 33 %, et pass@3 =
 1 − 0,2³ ≈ 99 %. Un utilisateur qui pose sa question une seule fois a 80 % de
-chances d'avoir une bonne réponse. S'il se sert de l'agent tous les jours, il
+chances d'obtenir la citation. S'il se sert de l'agent tous les jours, il
 s'attend à ce que ça marche à chaque fois, et c'est pass^k qui le mesure. Le
 calcul suppose des essais indépendants et un taux de 80 % qui vient de 20 essais
 seulement : c'est une estimation.
