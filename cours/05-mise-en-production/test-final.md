@@ -134,7 +134,7 @@ Une requête a duré 70 s. Sa trace montre un premier appel au modèle de 5 s, u
 
 Une application de réservation appelle directement l'API d'un fournisseur dans son service `ProposerCreneau`. L'équipe veut tester ce service sans réseau. Que mettez-vous en place en premier ?
 
-- [ ] Une variable d'environnement qui désactive l'appel au fournisseur chaque fois que la suite de tests tourne
+- [ ] Une clé d'API réservée aux tests, pour que la suite appelle le fournisseur sans toucher à la production
 - [x] Une interface définie par le métier, que le service reçoit et qu'une doublure peut implémenter
 - [ ] Une variable d'environnement qui désactive l'appel pendant les tests
 - [ ] Une méthode privée du service qui regroupe tout l'appel HTTP au fournisseur
