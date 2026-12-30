@@ -183,8 +183,8 @@ Que se passe-t-il ?
 - C : juste. Aucune erreur n'apparaît, parce que les dimensions coïncident.
   Pour s'en protéger, on garde le nom du modèle avec chaque vecteur et on
   réindexe à chaque changement (section 3.3).
-- D : les vecteurs ont la même taille, donc la comparaison coûte autant. Le
-  problème n'est pas la vitesse, c'est que les résultats ne veulent plus rien
+- D : les vecteurs ont la même taille, donc la comparaison coûte autant. La
+  recherche va aussi vite qu'avant, mais ses résultats ne veulent plus rien
   dire.
 
 ## Question 9

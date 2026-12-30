@@ -7,11 +7,11 @@
 
 ### Énoncé
 
-Relisez l'étude de cas de la section 2.1 de S1.2 et la liste des points de rupture de
-la section 2.3. Remplissez la fiche ci-dessous. Pour chaque parade, une ou
-deux phrases suffisent. Il n'y a pas une seule bonne réponse : ce qui compte,
-c'est que chaque parade réponde à un incident précis et que vous sachiez dire
-ce qu'elle ne résout pas.
+Relisez l'étude de cas de la section 2.1 de S1.2 et la liste des points de
+rupture de la section 2.3. Remplissez la fiche ci-dessous. Pour chaque parade,
+une ou deux phrases suffisent. Plusieurs réponses sont possibles. Vérifiez
+seulement que chaque parade répond à un incident précis, et notez ce qu'elle
+laisse de côté.
 
 | | Incident visé | Parade proposée | Ce qu'elle ne résout pas |
 |---|---|---|---|
@@ -70,8 +70,8 @@ dans le temps, et prévoir la migration : un modèle figé finit toujours par
 **Question bonus.** La limite de temps et le cache se mettent en place dans
 l'adaptateur `HttpLlmAdapter` ou dans sa configuration, sans que
 `SummarizeNote` change. Le traitement en arrière-plan, lui, change le contrat
-du cas d'usage : il ne renvoie plus un résumé mais un accusé de réception.
-C'est une décision d'architecture, pas un réglage d'adaptateur.
+du cas d'usage : il ne renvoie plus un résumé mais un accusé de réception. On
+ne peut donc pas le faire seulement dans l'adaptateur.
 
 **Erreurs fréquentes.** Proposer « un réessai automatique » contre le blocage de
 9 h : il relance un appel lent et payant, il aggrave la charge au lieu de la

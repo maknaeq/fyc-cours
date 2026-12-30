@@ -6,7 +6,7 @@
 
 ### 1.1 Épingler le modèle et versionner le prompt
 
-NoteFlow répond correctement depuis des semaines. Puis le fournisseur retire le modèle utilisé, et chaque appel échoue. Personne n'a touché au code.
+Un jour, tous les appels de NoteFlow échouent alors que vous n'avez rien déployé : le fournisseur a retiré le modèle que vous utilisiez.
 
 Deux réglages changent le comportement de l'agent sans toucher au PHP : le modèle et le prompt. Les deux se gèrent comme du code.
 
@@ -37,7 +37,7 @@ Après un changement de configuration en production, il faut relancer `php artis
 
 ### 1.2 Détecter un incident et une dérive
 
-Un **incident** est brutal : le fournisseur répond 503, tout le monde le voit. Une **dérive** est lente : les réponses se dégradent un peu chaque semaine, sans aucune erreur HTTP.
+On parle d'**incident** quand quelque chose casse d'un coup, par exemple quand le fournisseur répond 503. Une **dérive** se remarque moins : les réponses se dégradent un peu chaque semaine, sans erreur HTTP.
 
 Les traces de S3.3 donnent déjà de quoi surveiller : `resultat`, `duree_ms`, `cout_usd`, `modele_servi` et `prompt`.
 
@@ -73,7 +73,7 @@ Le RGPD s'applique dès que des données personnelles passent par l'agent. Avec 
 
 ### 1.4 Ce qu'il faut retenir
 
-- Modèle épinglé et prompt versionné, évalués avant de changer.
+- Épinglez le modèle, versionnez le prompt et relancez l'évaluation avant de changer l'un des deux.
 - Une alerte pour l'incident, une mesure de qualité pour la dérive.
 - L'utilisateur sait qu'il parle à une IA, et les journaux ne gardent pas ses textes.
 
@@ -165,7 +165,7 @@ Check-list de déploiement :
 5. Vérifier les délais : délai HTTP, puis `$timeout` du job, puis `retry_after` de la file, du plus court au plus long.
 6. Appeler la route `/up` : elle répond 200 si l'application démarre.
 
-Le point 5 compte. `RunNoteAgent` a un `$timeout` de 150 secondes, et `retry_after` vaut 90 secondes par défaut. Il faut l'augmenter, par exemple avec `DB_QUEUE_RETRY_AFTER=180`. Sinon la file peut redonner à un worker un job encore en cours.
+Attention au point 5. `RunNoteAgent` a un `$timeout` de 150 secondes, et `retry_after` vaut 90 secondes par défaut. Il faut l'augmenter, par exemple avec `DB_QUEUE_RETRY_AFTER=180`. Sinon la file peut redonner à un worker un job encore en cours.
 
 `/up` ne dit rien du fournisseur de modèle. Ce sont les alertes de la section 1.2 de S5.1 qui le surveillent.
 
@@ -175,7 +175,7 @@ On peut lancer Ollama dans la CI avec un petit modèle. Cela vérifie que la cha
 
 ### 2.5 Ce qu'il faut retenir
 
-- L'étage 1 bloque, sans secret. L'étage 2 tourne à côté, avec le vrai modèle.
+- L'étage 1 tourne sans clé d'API et bloque la fusion. L'étage 2 utilise le vrai modèle et se lance à part.
 - Après un déploiement, on recharge les workers.
 - `retry_after` reste supérieur au délai du job.
 

@@ -37,6 +37,6 @@ Pour chaque changement :
 
 La démarche : pour chaque changement, on cherche ce qui modifie le comportement, puis comment on le verrait et comment on reviendrait en arrière.
 
-Aucun des quatre n'est détecté par l'étage 1 tel qu'il est écrit. Une CI verte dit que le code passe ses tests, pas que le déploiement est sûr. Les changements 1 et 2 demandent l'étage 2 avant la mise en production.
+Aucun des quatre n'est détecté par l'étage 1 tel qu'il est écrit. Une CI verte ne suffit donc pas pour déployer, car elle ne vérifie que le code. Les changements 1 et 2 demandent l'étage 2 avant la mise en production.
 
 Erreurs fréquentes : croire que la doublure teste le prompt, et oublier que le worker exécute encore l'ancien code après `git pull`.

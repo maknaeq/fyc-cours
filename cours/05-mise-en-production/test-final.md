@@ -134,7 +134,7 @@ Une requête a duré 70 s. Sa trace montre un premier appel au modèle de 5 s, u
 
 Une application de réservation appelle directement l'API d'un fournisseur dans son service `ProposerCreneau`. L'équipe veut tester ce service sans réseau. Que mettez-vous en place en premier ?
 
-- [ ] Une variable d'environnement qui désactive l'appel au fournisseur chaque fois que la suite de tests tourne
+- [ ] Une clé d'API réservée aux tests, pour que la suite appelle le fournisseur sans toucher à la production
 - [x] Une interface définie par le métier, que le service reçoit et qu'une doublure peut implémenter
 - [ ] Une variable d'environnement qui désactive l'appel pendant les tests
 - [ ] Une méthode privée du service qui regroupe tout l'appel HTTP au fournisseur
@@ -503,7 +503,7 @@ Votre assistant documentaire reçoit une question sans rapport avec le corpus. L
 
 - A : La recherche classe toujours du plus proche au plus lointain : c'est à l'application de refuser.
 - B : L'index est à jour : le problème est que la question n'a pas de réponse dans le corpus.
-- C : Dix passages hors sujet restent hors sujet, et coûtent plus de tokens.
+- C : On ajouterait seulement cinq passages hors sujet, avec plus de tokens à payer.
 - D : Un seuil dépend du modèle et du corpus. Sur les notes du cours, 0,7 écartait les bonnes réponses.
 
 ## Question 29

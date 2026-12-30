@@ -40,8 +40,8 @@ modèle répond alors dans cette forme, c'est une **sortie structurée**, prête
 La réponse devient `{"titre": "Relancer le client pilote", "echeance":
 "2026-12-04"}`, que le code décode champ par champ.
 
-Le schéma garantit la forme, pas le contenu. Certains fournisseurs imposent le
-schéma (OpenAI a un mode `strict`, voir
+Le schéma ne vérifie que la forme. Certains fournisseurs imposent le schéma
+(OpenAI a un mode `strict`, voir
 [Function calling](https://platform.openai.com/docs/guides/function-calling)),
 d'autres le traitent comme une consigne que le modèle suit en général. Dans les
 deux cas, `{"titre": "", "echeance": "2026-02-30"}` est conforme : le titre est
@@ -216,7 +216,8 @@ modèle. Faut-il y mettre l'utilisateur courant comme argument du contrat ?
 
 Un collègue propose d'ajouter l'outil `executer_sql(requete)` à l'agent de
 NoteFlow, « pour qu'il réponde à toutes les questions ». Un seul outil
-suffirait, sans limite à gérer. C'est pratique, mais c'est ce qu'il faut éviter.
+suffirait, sans limite à gérer. C'est rapide à écrire, mais on ne contrôle plus
+ce que l'agent peut lire ou modifier.
 
 Chaque outil donne au modèle un accès à votre code. Si le modèle produit un
 appel inattendu, parce qu'il se trompe ou parce qu'un texte qu'il a lu l'a
@@ -238,12 +239,12 @@ trop d'autonomie. On en tire quatre règles à appliquer dès le premier outil.
 - L'accord de l'utilisateur pour toute action qui écrit, sur l'action exacte et
   pas sur un résumé. C'est le rôle de `creer_tache` dans le TP (S2.2).
 
-On rencontre parfois la solution inverse : écrire dans le prompt « ne lis jamais
-les notes du projet Infra ». Une consigne ne bloque rien : le modèle peut
-l'ignorer ou être manipulé pour la contourner. Si ces notes ne doivent pas
+On rencontre parfois la solution inverse : écrire dans le prompt « ne lis
+jamais les notes du projet Infra ». Le modèle peut ne pas suivre cette phrase,
+ou un texte piégé peut le pousser à l'ignorer. Si ces notes ne doivent pas
 sortir, la requête ne doit pas les renvoyer.
 
-Cela ne règle pas tout. Aucune défense connue ne rend un modèle insensible à
+Même avec ces règles, on ne sait pas encore rendre un modèle insensible à
 l'injection de prompt : OWASP écrit qu'il n'existe pas de prévention fiable
 ([LLM01:2026](https://genai.owasp.org/llm2026/llm012026-prompt-injection/)). On
 limite donc ce qu'un modèle manipulé pourrait faire, et S4.2 y revient.
@@ -556,8 +557,8 @@ retiré du projet. Que doit faire la confirmation ?
 ### 2.5 Harness et ingénierie du contexte : ce que veulent dire ces mots
 
 Dans la documentation sur les agents, deux mots reviennent très souvent,
-*harness* et *context engineering*. Vous avez déjà fait les deux dans ce
-chapitre, sans les nommer.
+*harness* et *context engineering*. Vous avez déjà travaillé sur les deux dans
+ce chapitre.
 
 Le **harness** (« harnais » en français) désigne tout le code autour du modèle :
 la boucle, l'exécution des outils, le plafond, la vérification des citations et
@@ -742,11 +743,11 @@ La question reçoit le même traitement que les notes (racines, mots vides
 retirés) et la bonne note arrive en tête. Le score n'a pas d'échelle absolue :
 on ne compare que les résultats d'une même requête.
 
-On voit souvent la question passée telle quelle à `plainto_tsquery` ou
-`websearch_to_tsquery`. Le problème, c'est que la recherche ne renvoie plus rien
-dès qu'un mot manque. À la place, on lie les racines par un OU et on laisse le
-classement trier. Même ainsi, le plein texte cherche des mots, pas des sens :
-« décidé » donne `décid` et « décision » donne `décis`, deux racines
+Si vous passez la question telle quelle à `plainto_tsquery` ou
+`websearch_to_tsquery`, il suffit qu'un mot manque dans une note pour qu'elle
+disparaisse des résultats. C'est pour ça qu'on relie les racines par un OU,
+puis qu'on trie. Il reste une limite, car le plein texte ne compare que les
+mots : « décidé » donne `décid` et « décision » donne `décis`, deux racines
 différentes.
 
 **Mini-exercice (3 min).** Un collègue écrit
@@ -818,12 +819,11 @@ ne se comparent pas (la doc d'Ollama le rappelle). Et la colonne a la dimension
 du modèle : pgvector refuse un vecteur de mauvaise taille (`expected 768
 dimensions, not 3`).
 
-On voit souvent un second modèle branché plus tard « parce qu'il est
-meilleur », sans réindexer. Le problème, c'est que les vecteurs des notes et
-celui de la question ne viennent plus du même espace : si les dimensions
-coïncident, aucune erreur n'apparaît et la recherche renvoie des notes sans
-rapport. À la place, on garde le nom du modèle avec chaque vecteur (colonne
-`model`) et on réindexe tout à chaque changement.
+Si vous changez de modèle d'embeddings plus tard, réindexez toutes les notes.
+Sinon, les vecteurs des notes viennent de l'ancien modèle et celui de la
+question du nouveau. Quand les dimensions sont les mêmes, il n'y a aucune
+erreur et la recherche renvoie des notes sans rapport. La colonne `model` sert
+à repérer ce cas.
 
 ### 3.4 Les droits dans la requête
 
@@ -871,16 +871,15 @@ Alice ne voit aucune note d'Infra et reçoit tout de même cinq résultats, parc
 que la requête cherche parmi les notes qu'elle peut lire. Le même `WHERE` vaut
 pour la recherche plein texte.
 
-On voit souvent le filtre placé après la recherche : on garde les cinq premières
-notes, puis le code PHP retire celles que l'utilisateur ne peut pas lire. Le
-problème, c'est qu'Alice recevrait trois notes au lieu de cinq (1, 3, 10 au
-lieu de 1, 3, 10, 12, 14), et que les notes interdites ont quand même été lues
-par l'application. À la place, le filtre va dans la requête.
+On pourrait aussi chercher d'abord, puis retirer en PHP les notes interdites.
+Mais Alice ne recevrait que trois notes au lieu de cinq (1, 3 et 10), et
+l'application aurait quand même lu des notes auxquelles Alice n'a pas accès. On
+filtre donc dans la requête.
 
 ### 3.5 Mesurer : le recall@5
 
-On a deux recherches. Laquelle est la meilleure ? Essayer trois questions à
-l'œil donne une impression, pas une réponse.
+On a deux recherches. Laquelle est la meilleure ? Tester trois questions à la
+main ne suffit pas pour le savoir.
 
 ![Mesurer : on rejoue des questions dont on connaît les bonnes notes.](assets/rag-mesurer.png){width=100%}
 
@@ -910,17 +909,18 @@ function recallAtK(array $trouvees, array $pertinentes, int $k = 5): float
 
 Le recall@5 d'une recherche est la moyenne de ses valeurs sur toutes les
 questions du jeu. Avec cinq questions, une de plus ou de moins déplace la
-moyenne de 0,1 à 0,2 : la mesure détecte un problème, elle ne classe pas
-finement. Choisir les notes pertinentes est un jugement, donc on écrit le
-critère. Et le recall@5 ignore l'ordre à l'intérieur des cinq résultats.
+moyenne de 0,1 à 0,2 : cinq questions, c'est trop peu pour départager deux
+recherches proches. Choisir les notes pertinentes est un jugement, donc on
+écrit le critère. Et le recall@5 ignore l'ordre à l'intérieur des cinq
+résultats.
 
 La mesure sert à trancher avec des chiffres. La fiche d'EmbeddingGemma
 recommande de préfixer la question par `task: search result | query:` et chaque
 note par `title: … | text:`
 ([EmbeddingGemma model card](https://ai.google.dev/gemma/docs/embeddinggemma/model_card)).
 Le TP ne le fait pas. Sur nos cinq questions, la moyenne ne change pas, mais ce
-ne sont plus les mêmes questions qui réussissent : l'intuition ne dit pas
-laquelle des deux versions choisir, la mesure le fait voir.
+ne sont plus les mêmes questions qui réussissent : avec cinq questions, on ne
+peut pas dire laquelle des deux versions est la meilleure.
 
 **Mini-exercice (3 min).** Une recherche renvoie les notes 3, 14, 9, 22, 1, 7
 dans cet ordre. Les notes pertinentes sont 9, 23 et 7. Quel est le recall@5 ?
@@ -943,14 +943,15 @@ aucune note pour cette question. C'est donc à l'application de refuser, avec un
 seuil de similarité ou en laissant le modèle dire « je ne sais pas » en citant
 la note source, ce que vérifie le TP S2.4.
 
-Un seuil ne se copie pas d'un tutoriel. L'exemple de `SimilaritySearch` dans la
-documentation de Laravel utilise `minSimilarity: 0.7`
-([Laravel AI SDK](https://laravel.com/docs/13.x/ai-sdk)). Avec `embeddinggemma`
-sur nos notes, aucune similarité ne dépasse 0,66 sur les cinq questions du jeu :
-un seuil de 0,7 écarterait toutes les bonnes réponses. La question sur
-l'Australie plafonne à 0,10, donc un seuil autour de 0,2 la sépare ici. C'est une
-valeur de ce modèle et de ces notes, à recalibrer sur le jeu de référence à
-chaque changement. Et un score élevé ne garantit pas la bonne note.
+Ne reprenez pas tel quel un seuil trouvé dans un tutoriel. L'exemple de
+`SimilaritySearch` dans la documentation de Laravel utilise
+`minSimilarity: 0.7` ([Laravel AI SDK](https://laravel.com/docs/13.x/ai-sdk)).
+Avec `embeddinggemma` sur nos notes, aucune similarité ne dépasse 0,66 sur les
+cinq questions du jeu : un seuil de 0,7 écarterait toutes les bonnes réponses.
+La question sur l'Australie plafonne à 0,10, donc un seuil autour de 0,2 la
+sépare ici. C'est une valeur de ce modèle et de ces notes, à recalibrer sur le
+jeu de référence à chaque changement. Et un score élevé ne garantit pas la
+bonne note.
 
 Deux autres limites. Retrouver les bonnes notes n'empêche pas le modèle de se
 tromper : il peut ignorer le contexte ou mélanger des notes qui se contredisent,

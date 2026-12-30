@@ -89,8 +89,8 @@ constate-t-elle ?
 **Explications :**
 
 - A : l'erreur la plus courante. On raisonne par fonctionnalité (« cette page
-  n'utilise pas l'IA »), alors que la ressource partagée est le processus, pas
-  la fonctionnalité.
+  n'utilise pas l'IA »), alors que toutes les pages se partagent les mêmes
+  processus.
 - B : une limite du fournisseur toucherait les appels à l'IA, pas une page qui
   ne l'appelle jamais. Et un 429 revient vite : il ne bloquerait pas les
   processus.

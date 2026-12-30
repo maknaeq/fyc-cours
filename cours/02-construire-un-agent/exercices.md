@@ -50,14 +50,15 @@ Pour chaque outil, choisissez un statut et justifiez-le en une phrase :
 | `envoyer_email` | Non exposé | Aucun besoin dans le cas métier. Un texte piégé lu par l'agent pourrait lui faire envoyer des données à l'extérieur. |
 | `supprimer_projet` | Non exposé | Action irréversible, sans lien avec le besoin. |
 
-**La démarche.** Le critère de départ est le besoin, pas le danger : un outil
+**La démarche.** On commence par se demander si l'outil est utile : un outil
 qui ne sert à rien dans le cas métier n'est pas exposé, même s'il est pratique.
 Parmi les outils utiles, on regarde ensuite s'ils lisent ou s'ils écrivent. Une
 lecture est exposée avec les droits de l'utilisateur, une écriture demande son
 accord. Les trois racines d'*Excessive Agency* d'OWASP se retrouvent dans la
 liste : trop de fonctionnalités (`executer_sql`), trop de permissions
-(`lire_notes_utilisateur`), trop d'autonomie (`supprimer_projet`, `modifier_note`
-sans validation). Le scénario « assistant e-mail détourné » de la page
+(`lire_notes_utilisateur`), trop d'autonomie (`supprimer_projet`,
+`modifier_note` sans validation). Le scénario « assistant e-mail détourné » de
+la page
 [LLM03:2026](https://genai.owasp.org/llm2026/llm032026-excessive-agency/)
 correspond à `envoyer_email`.
 
@@ -321,11 +322,12 @@ différer, et les similarités varient au quatrième chiffre selon la machine.
 **1. Le choix.** Le vectoriel gagne sur la moyenne (0,80 contre 0,70), mais
 l'écart est d'une demi-note sur une seule question. Chaque question compte deux
 notes au plus : manquer une note coûte 0,5 sur la question et 0,1 sur la
-moyenne. Cinq questions montrent qu'il y a un problème, pas qu'une recherche est
-meilleure. On remarque surtout que les deux ne se trompent pas aux mêmes
-endroits : sur la question 5, le plein texte trouve la note 6 en deuxième place
-et le vectoriel obtient 0. Une décision défendable : garder les deux, le plein
-texte étant de toute façon le repli de S3.2, et mesurer leur fusion (encart 3.7 de S2.3) avant de trancher.
+moyenne. Avec cinq questions, on voit qu'il y a un problème, mais on ne peut
+pas dire quelle recherche est la meilleure. On remarque surtout que les deux ne
+se trompent pas aux mêmes endroits : sur la question 5, le plein texte trouve
+la note 6 en deuxième place et le vectoriel obtient 0. Une décision
+défendable : garder les deux, le plein texte étant de toute façon le repli de
+S3.2, et mesurer leur fusion (encart 3.7 de S2.3) avant de trancher.
 
 **2. Les rangs.** Les notes manquées, avec leur rang dans la recherche
 complète (les 26 notes classées) :

@@ -1,9 +1,10 @@
 # Installer et vérifier son environnement
 
-Au premier TP, un appel au modèle échoue. Est-ce votre code, ou votre machine ?
-Impossible de le savoir si l'environnement n'a jamais été vérifié. Ce guide vous
-fait installer quatre choses, puis les contrôle une par une, avant le chapitre 1.
-Comptez 30 minutes, plus le temps de téléchargement du modèle.
+Au premier TP, un appel au modèle échoue. Si vous n'avez pas vérifié
+l'environnement avant, il est difficile de savoir si ça vient de votre code ou
+de votre machine. Ce guide vous fait installer quatre choses, puis les contrôle
+une par une, avant le chapitre 1. Comptez 30 minutes, plus le temps de
+téléchargement du modèle.
 
 - **Docker Desktop** : fait tourner les TP et la base de données dans des
   conteneurs. Vous n'avez pas besoin d'installer PHP ni Composer : les dépôts
