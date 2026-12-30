@@ -14,7 +14,8 @@ Usage :
   scripts/duree_video.py --debits                    # débits mesurés
   scripts/duree_video.py --verifier                  # écart sur les vidéos tournées
 
-Recaler : ajouter une ligne au CSV à chaque vidéo montée.
+Recaler : ajouter une ligne au CSV à chaque vidéo montée, avec la durée du
+fichier déposé dans le Drive (dossier « Vidéos »).
 """
 import argparse
 import csv

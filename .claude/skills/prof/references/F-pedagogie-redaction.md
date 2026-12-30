@@ -346,8 +346,8 @@ la durée, transcriptions automatiques, donc ordre de grandeur seulement) :
 | Fireship, Laravel in 100 Seconds | en | 471 | 2:21 | ~200 mots/min |
 | Karpathy, Intro to LLMs | en | 12 151 | 59:48 | ~205 mots/min |
 
-Les vidéos montées du groupe sont dans le même ordre de grandeur : 224 mots/min
-en moyenne sur 16 vidéos (relevé du 30/12/2026). Un script de 840 mots dure donc
+Les vidéos montées du groupe sont dans le même ordre de grandeur : 229 mots/min
+en moyenne sur 19 vidéos (relevé du 30/12/2026). Un script de 840 mots dure donc
 un peu moins de 4 minutes, pas 6. En screencast, on compte uniquement le texte
 parlé ; les attentes sont coupées ou accélérées au montage.
 

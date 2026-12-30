@@ -235,8 +235,9 @@ scripts/duree_video.py cours/NN-slug/videos/fichier.md
   trop longues de 60 à 100 %.
 - Les pauses s'écrivent en chiffres entre crochets, `[Pause de 6 secondes]`,
   pour être comptées.
-- Un dessin fait en direct ou une démonstration avec des silences dure plus
-  longtemps que l'estimation : le dire dans l'en-tête.
+- Une démonstration avec des silences non écrits dure plus longtemps que
+  l'estimation (18 % de plus pour la vidéo sur le recall) : le dire dans
+  l'en-tête.
 - Si l'estimation est loin de la durée prévue au budget, le signaler dans la PR.
   Ne pas rallonger le texte pour l'atteindre.
 - Après le montage, ajouter la durée réelle dans `scripts/durees-videos.csv` et
