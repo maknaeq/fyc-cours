@@ -108,7 +108,7 @@ Sur une question, les notes pertinentes sont A, B et C. La recherche renvoie dan
 - A : Il faut compter A et B, toutes deux dans les cinq premiers résultats.
 - B : A et B sont dans les cinq premières, soit 2 sur 3. C est sixième.
 - C : Les trois notes ne sont présentes qu'à partir de k = 6.
-- D : C'est 2 sur 5, la précision des cinq résultats, pas le rappel.
+- D : C'est 2 sur 5, la part des résultats affichés qui sont pertinents. Le recall@5 compte la part des notes pertinentes retrouvées : 2 sur 3.
 
 ## Question 7
 
@@ -340,7 +340,7 @@ Un collègue met le jeu de référence, avec le vrai modèle et la clé d'API, d
 **Explications :**
 
 - A : La réponse d'un modèle varie d'un essai à l'autre.
-- B : Ce niveau se lance à part : planifié ou à la main, avec un résultat à analyser.
+- B : Cet étage se lance à part : planifié ou à la main, avec un résultat à analyser.
 - C : Un appel réseau est plus lent qu'une doublure.
 - D : Une _pull request_ venant d'un fork ne reçoit pas les secrets.
 
@@ -604,14 +604,14 @@ Un cas difficile ajouté à votre jeu de référence réussit 3 fois sur 10. Où
 
 - [ ] Dans les tests avec la doublure, pour qu'il réussisse à coup sûr
 - [ ] Nulle part pour l'instant, puisqu'un cas qui échoue sept fois sur dix fausse la mesure d'ensemble
-- [ ] Dans la suite de régression, qui bloquera toute fusion
+- [ ] Dans la suite de régression, dont le taux doit rester proche de 100 %
 - [x] Dans la suite de capacité, et il passera en régression quand son taux sera élevé
 
 **Explications :**
 
 - A : La doublure fixe la réponse : on ne mesurerait plus le modèle.
 - B : Il mesure justement ce que l'agent ne sait pas encore faire.
-- C : La suite bloquerait sans qu'aucune modification n'ait rien cassé.
+- C : La suite signalerait une casse alors qu'aucune modification n'a rien cassé.
 - D : La régression contient ce qui réussit déjà, la capacité ce qu'on veut faire progresser.
 
 ## Question 35

@@ -56,7 +56,8 @@ cet argument. Que faites-vous ?
 <!-- obj: S2.1 / appliquer -->
 
 Les notes du projet Infra ne doivent jamais apparaître dans les réponses que
-l'agent donne à un membre de l'équipe produit. Quelle mesure le garantit ?
+l'agent donne à un utilisateur qui n'a pas accès au projet Infra, comme Alice.
+Quelle mesure le garantit ?
 
 - [ ] Une phrase dans la consigne qui l'interdit
 - [ ] Une mise en garde dans la description de l'outil
@@ -80,7 +81,7 @@ Pour lequel de ces besoins de NoteFlow faut-il un agent plutôt qu'un workflow ?
 
 - [ ] Résumer chaque note quand elle est enregistrée
 - [x] Répondre à une question libre sur les projets
-- [ ] Ranger chaque note dans l'un des cinq projets
+- [ ] Ranger chaque note dans l'un des trois projets
 - [ ] Traduire chaque note avant un export
 
 **Explications :**
@@ -88,7 +89,7 @@ Pour lequel de ces besoins de NoteFlow faut-il un agent plutôt qu'un workflow ?
 - A : les étapes sont toujours les mêmes. Un seul appel au modèle suffit.
 - B : juste. On ne sait pas à l'avance combien de recherches il faudra, ni
   dans quel ordre. C'est le modèle qui décide de la suite (section 2.1).
-- C : le modèle classe la note, mais le code connaît déjà les cinq cas
+- C : le modèle classe la note, mais le code connaît déjà les trois cas
   possibles. C'est un aiguillage, donc un workflow.
 - D : comme pour le résumé, un appel par note suffit, toujours de la même
   façon.
@@ -155,8 +156,8 @@ appel au tour suivant ?
 
 - A : le modèle ne peut rien y faire. La boucle s'arrête et l'application
   affiche une erreur (section 2.3).
-- B : c'est une panne du fournisseur, que l'application gère elle-même. La
-  séance 3 y revient.
+- B : c'est une panne du fournisseur, que l'application gère elle-même. S3.2
+  y revient.
 - C : seul l'utilisateur peut régler ça, en se reconnectant.
 - D : juste. Le modèle peut corriger la date si le message lui dit quel
   format est attendu.
@@ -258,7 +259,7 @@ décidé pour la base de données ? ». Quel comportement attendu est le mieux
 
 **Explications :**
 
-- A : un modèle ne répond jamais deux fois exactement pareil. Ce cas
+- A : rien ne garantit qu'un modèle réponde deux fois pareil. Ce cas
   échouerait souvent alors que l'agent fonctionne bien.
 - B : juste. Le code peut le vérifier sans lire la réponse mot à mot : la
   note citée, et les notes absentes. C'est le format du modèle de cas de

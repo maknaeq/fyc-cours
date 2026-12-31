@@ -156,18 +156,17 @@ récupère un dépôt. Chaque TP vous demandera de commiter votre travail.
 
 ## Question 10 : Git
 
-Chaque TP part d'un dépôt fourni. Vous voulez travailler dessus sans toucher
+Un TP part d'un dépôt Git fourni. Vous voulez travailler dessus sans toucher
 à la version de référence. Que faites-vous ?
 
 - [ ] Vous modifiez directement les fichiers sur GitHub
-- [x] Vous clonez le dépôt puis vous créez une branche pour votre travail
+- [x] Vous créez une branche à partir de la branche de départ, pour y faire votre travail
 - [ ] Vous téléchargez le zip et vous supprimez le dossier `.git`
 - [ ] Vous copiez les fichiers dans un autre projet sans Git
 - [ ] Je ne sais pas
 
-**Explication :** cloner puis créer une branche garde l'historique et permet
-de comparer votre travail au corrigé, qui sera lui aussi une branche du même
-dépôt.
+**Explication :** travailler sur sa propre branche garde l'historique, laisse la
+version de départ intacte et permet de comparer votre travail au corrigé.
 
 ## Questions 11 à 14 : le contenu du cours
 
@@ -181,7 +180,7 @@ température réglée à zéro. Que pouvez-vous attendre ?
 
 - [ ] Mille réponses identiques : la température zéro supprime le hasard
 - [ ] Des réponses toujours différentes : un modèle ne se répète jamais
-- [x] Des réponses le plus souvent identiques, mais pas toutes : rien ne garantit l'égalité
+- [x] Des réponses qui peuvent se répéter, mais pas forcément toutes identiques : rien ne garantit l'égalité
 - [ ] Je ne sais pas
 
 **Explications :**
@@ -189,8 +188,8 @@ température réglée à zéro. Que pouvez-vous attendre ?
 - A : c'est l'idée reçue. Dans une expérience de Thinking Machines (2025), mille
   envois du même prompt à température zéro ont donné 80 réponses différentes,
   parce que le calcul dépend de la charge du serveur.
-- B : trop fort dans l'autre sens. La plupart des réponses sont identiques, mais
-  pas toutes, et on ne peut pas prévoir lesquelles.
+- B : trop fort dans l'autre sens. Un modèle peut redonner exactement la même
+  réponse, mais rien ne le garantit.
 - C : juste. Conséquence pour vos tests : une assertion d'égalité sur le texte
   généré est fragile. On y revient dans S1.2 (section 2.2)
   et dans S4.1.

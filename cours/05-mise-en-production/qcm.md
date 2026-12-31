@@ -66,7 +66,7 @@ Pourquoi l'évaluation avec le vrai modèle ne bloque-t-elle pas chaque _pull re
 **Explications :**
 
 - A : Un workflow peut appeler une API avec un secret du dépôt.
-- B : Une doublure rejoue des réponses écrites par vous (section 2.1 de S5.2).
+- B : Une doublure rejoue des réponses écrites par vous (S4.1) : elle ne dit rien de la qualité du modèle.
 - C : On le rejoue à chaque changement de modèle ou de prompt.
 - D : On la planifie ou on la lance à la main, puis on lit le résultat (section 2.1 de S5.2).
 
