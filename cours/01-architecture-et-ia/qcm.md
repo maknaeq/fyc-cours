@@ -44,7 +44,7 @@ local avec Ollama. Où doit se prendre la décision de brancher l'un ou l'autre 
 - A : le contrôleur connaîtrait toutes les classes concrètes : le couplage que
   l'architecture hexagonale cherche à supprimer revient par la présentation.
 - B : c'est une stratégie de repli (que faire quand le service tombe), pas un
-  choix de branchement. Le repli est un autre sujet, en séance 3.
+  choix de branchement. Le repli est un autre sujet, traité dans S3.2.
 - C : le service connaîtrait les adaptateurs. Il ne doit connaître que le port.
 - D : juste. Le branchement est un détail de configuration, et le conteneur est
   le seul endroit qui connaît à la fois le port et les adaptateurs.
@@ -67,10 +67,10 @@ qu'elle a reçus. Qu'est-ce que ce test peut vérifier ?
   vérifier le prompt, la doublure doit enregistrer ce qu'elle reçoit : une
   doublure qui renvoie seulement une chaîne fixe ne le permettrait pas.
 - B : croyance courante. La doublure répond toujours la même chose : elle ne
-  dit rien de la qualité du modèle (séance 4).
+  dit rien de la qualité du modèle (S4.1).
 - C : aucun appel réseau n'a lieu. L'adaptateur HTTP se teste ailleurs.
 - D : la doublure répond instantanément. La latence se mesure sur le vrai
-  appel (séance 3).
+  appel (S3.3).
 
 ## Question 4
 <!-- obj: S1.2 / analyser -->
@@ -98,8 +98,8 @@ constate-t-elle ?
   pendant toute l'attente réseau. Les six processus attendent l'IA, la septième
   requête attend son tour, quel que soit son contenu.
 
-Si vous vous êtes trompé, relisez l'incident de 9 h dans la section 2.1. La
-parade, le traitement en arrière-plan, se construit en séance 3.
+Si vous vous êtes trompé, relisez l'incident de 9 h dans la section 2.1 de S1.2. La
+parade, le traitement en arrière-plan, se construit dans S3.1.
 
 ## Question 5
 <!-- obj: S1.2 / analyser -->
@@ -123,7 +123,7 @@ plus probablement en cause ?
   le met à jour, vos réponses changent sans déploiement de votre part. Les
   parades : appeler un identifiant de modèle figé plutôt qu'un alias, mesurer
   la qualité des réponses dans le temps et préparer la migration, car un modèle
-  figé est retiré un jour (séance 5).
+  figé est retiré un jour (S5.1).
 - C : le plus tentant, car le non-déterminisme aussi fait varier les réponses.
   Mais il fait varier deux appels identiques, au hasard. Ici le niveau
   d'erreur change d'un coup et reste à son nouveau niveau : c'est un
@@ -170,9 +170,9 @@ valeur retenez-vous, et pourquoi ?
 
 - A : juste. Un identifiant daté désigne un modèle précis, ce qui rend les
   régressions attribuables et les tests plus stables. Cela ne suffit pas : le
-  modèle sera retiré un jour, il faudra migrer (séance 5).
+  modèle sera retiré un jour, il faudra migrer (S5.1).
 - B : la dernière version peut être moins bonne pour votre usage, et elle arrive sans que vous l'ayez testée.
 - C : faux. Chaque modèle a une date de retrait, après laquelle les requêtes
   échouent.
 - D : la version change le style, la qualité et parfois le format des réponses.
-  C'est la leçon de l'incident de mardi (section 2.1).
+  C'est la leçon de l'incident de mardi (section 2.1 de S1.2).

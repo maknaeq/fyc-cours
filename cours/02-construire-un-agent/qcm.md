@@ -24,7 +24,7 @@ faut-il en conclure ?
 - B : le mode strict a fait son travail, puisque la réponse a la bonne forme.
   Il ne vérifie pas le sens des valeurs.
 - C : juste. Le schéma fixe la forme, et c'est le code qui vérifie le
-  contenu, comme pour un formulaire (section 1.1).
+  contenu, comme pour un formulaire (section 1.1 de S2.1).
 - D : une consigne est suivie la plupart du temps, pas toujours. Il faut
   vérifier dans le code de toute façon.
 
@@ -44,7 +44,7 @@ cet argument. Que faites-vous ?
 
 - A : juste. Un argument est rempli par le modèle, donc il n'est pas fiable.
   L'utilisateur vient de la session et il est passé à `run()` par le code
-  (section 1.5).
+  (section 1.5 de S2.1).
 - B : la description reste une consigne. Le modèle peut quand même y mettre
   l'identifiant d'un autre utilisateur.
 - C : un entier valide peut très bien être l'identifiant de quelqu'un d'autre.
@@ -88,7 +88,7 @@ Pour lequel de ces besoins de NoteFlow faut-il un agent plutôt qu'un workflow ?
 
 - A : les étapes sont toujours les mêmes. Un seul appel au modèle suffit.
 - B : juste. On ne sait pas à l'avance combien de recherches il faudra, ni
-  dans quel ordre. C'est le modèle qui décide de la suite (section 2.1).
+  dans quel ordre. C'est le modèle qui décide de la suite (section 2.1 de S2.2).
 - C : le modèle classe la note, mais le code connaît déjà les trois cas
   possibles. C'est un aiguillage, donc un workflow.
 - D : comme pour le résumé, un appel par note suffit, toujours de la même
@@ -114,7 +114,7 @@ Que faites-vous en premier ?
 - B : le modèle tourne en rond. Avec 20 étapes, il tournerait plus longtemps
   et coûterait plus cher.
 - C : sans plafond, un modèle qui se répète ne s'arrête plus jamais
-  (section 2.2).
+  (section 2.2 de S2.2).
 - D : la question passera peut-être une fois, par hasard. Le problème sera
   toujours là pour les utilisateurs.
 
@@ -137,7 +137,7 @@ cliqué. Quelle correction règle le problème ?
 - B : un modèle plus gros se trompe moins souvent, mais il peut encore se
   tromper.
 - C : juste. La boucle n'exécute plus l'outil. Elle enregistre l'action,
-  s'arrête, et la tâche n'est créée qu'après le clic (section 2.4).
+  s'arrête, et la tâche n'est créée qu'après le clic (section 2.4 de S2.2).
 - D : c'est encore le modèle qui décide. Il peut appeler l'outil sans
   attendre la réponse.
 
@@ -155,7 +155,7 @@ appel au tour suivant ?
 **Explications :**
 
 - A : le modèle ne peut rien y faire. La boucle s'arrête et l'application
-  affiche une erreur (section 2.3).
+  affiche une erreur (section 2.3 de S2.2).
 - B : c'est une panne du fournisseur, que l'application gère elle-même. S3.2
   y revient.
 - C : seul l'utilisateur peut régler ça, en se reconnectant.
@@ -182,7 +182,7 @@ Que se passe-t-il ?
   modèle et celui de la question du nouveau : ils ne se comparent pas.
 - C : juste. Aucune erreur n'apparaît, parce que les dimensions coïncident.
   Pour s'en protéger, on garde le nom du modèle avec chaque vecteur et on
-  réindexe à chaque changement (section 3.3).
+  réindexe à chaque changement (section 3.3 de S2.3).
 - D : les vecteurs ont la même taille, donc la comparaison coûte autant. La
   recherche va aussi vite qu'avant, mais ses résultats ne veulent plus rien
   dire.
@@ -204,7 +204,7 @@ ordre. Les notes pertinentes sont 11, 8, 30 et 5. Quel est le recall@5 ?
   par rapport aux notes pertinentes : 2 notes trouvées sur 4.
 - B : juste. Les cinq premières notes sont 4, 11, 2, 30, 15. Deux sont
   pertinentes (11 et 30), sur quatre notes pertinentes au total : 2 / 4 = 0,5
-  (section 3.5).
+  (section 3.5 de S2.3).
 - C : ce calcul compte la note 8, qui est au rang 6. Ce serait le recall@6.
 - D : la note 5 n'est jamais renvoyée, donc le recall ne peut pas valoir 1.
 
