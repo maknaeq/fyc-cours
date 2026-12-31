@@ -90,7 +90,7 @@ Le fournisseur répond 429 avec `Retry-After: 6`. Le tirage avec jitter donne 1,
 ## Question 6
 <!-- obj: S3.2 / appliquer -->
 
-Le job a `$tries` à 3 et le décorateur fait 3 essais. Le fournisseur est en panne. Combien d'appels une question peut-elle envoyer, sans coupe-circuit ?
+Le job a `$tries` à 3 et le décorateur fait 3 essais. Le fournisseur est en panne et il n'y a ni repli ni coupe-circuit. Combien d'appels une question peut-elle lui envoyer ?
 
 - [ ] 3
 - [ ] 6

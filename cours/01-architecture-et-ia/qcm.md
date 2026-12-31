@@ -161,7 +161,7 @@ appels partent vers la doublure. Pourquoi ?
 Dans `config/llm.php`, vous choisissez le modèle en ligne à utiliser. Quelle
 valeur retenez-vous, et pourquoi ?
 
-- [x] L'identifiant daté (`mistral-small-2603`), parce que le fournisseur ne change pas ce qu'il désigne sans prévenir
+- [x] L'identifiant daté (`mistral-small-2603`), parce qu'il désigne un instantané précis du modèle, alors que le fournisseur décide seul ce que désigne un alias
 - [ ] L'alias `mistral-small-latest`, parce qu'il donne toujours la dernière version, donc la meilleure
 - [ ] L'alias `mistral-small-latest`, parce qu'un identifiant daté n'est jamais retiré
 - [ ] Peu importe : la version du modèle n'a pas d'effet sur les réponses
